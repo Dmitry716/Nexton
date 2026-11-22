@@ -20,6 +20,7 @@ export default function Footer() {
     { name: "Главная", href: "/" },
     { name: "Автосервис Полоцк", href: "/polotsk" },
     { name: "Автосервис Новополоцк", href: "/novopolotsk" },
+    { name: "Автосервис Глубокое", href: "/glubokoe" },
     { name: "Услуги", href: "/#services" },
     { name: "О нас", href: "/#about" },
     { name: "Кузовной ремонт", href: "/polotsk/kuzovnoy-remont" },

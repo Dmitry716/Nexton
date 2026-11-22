@@ -622,7 +622,8 @@ export default async function CityServicePage({
               {cityData.country !== "BY" && (
                 <p className="mt-3 text-sm text-gray-500 dark:text-gray-400">
                   Работы выполняются в автосервисе Nexton в Полоцке (Беларусь).
-                  Обслуживаем клиентов из {cityPrep}.
+                  Обслуживаем клиентов из{" "}
+                  {cityData.nameGenitive || cityData.name}.
                 </p>
               )}
 

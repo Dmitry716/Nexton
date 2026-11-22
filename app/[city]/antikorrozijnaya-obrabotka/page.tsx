@@ -309,7 +309,7 @@ export default async function AntikorrozijnayaObrabotkaPage({
             начала работ. Адрес сервиса: Полоцк, ул. Строительная 21в/3.
             {cityData.country === "BY"
               ? " Обслуживаем Полоцк и Новополоцк."
-              : ` Обслуживаем клиентов из ${cityPrep}.`}
+              : ` Обслуживаем клиентов из ${cityData.nameGenitive || cityData.name}.`}
           </p>
 
           <h3>Варианты антикора в {geo}</h3>
