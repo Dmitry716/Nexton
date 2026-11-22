@@ -7,6 +7,7 @@ import {
   getExchangeRates,
   localizePricesInHtml,
 } from "@/lib/nbrb-rates";
+import { replaceCityInText } from "@/lib/seo-geo";
 
 interface ServiceCardProps {
   service: Service;
@@ -20,8 +21,16 @@ export default async function ServiceCard({ service, city }: ServiceCardProps) {
 
   const cityData = city ? cities.find((c) => c.slug === city) : undefined;
   const rates = await getExchangeRates();
+  const localizedCity = cityData
+    ? replaceCityInText(
+        service.description,
+        cityData.name,
+        cityData.namePrepositional || cityData.name,
+        city,
+      )
+    : service.description;
   const description = localizePricesInHtml(
-    service.description,
+    localizedCity,
     cityData?.currency ?? "BYN",
     rates,
   );
