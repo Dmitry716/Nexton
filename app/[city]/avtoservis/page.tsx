@@ -16,7 +16,12 @@ import {
   ScanSearch,
   Shield,
 } from "lucide-react";
-import { geoPhrase, landingKeywords } from "@/lib/seo-geo";
+import {
+  geoPhrase,
+  isMajorByGeo,
+  isTwinCity,
+  landingKeywords,
+} from "@/lib/seo-geo";
 
 interface PageProps {
   params: Promise<{ city: string }>;
@@ -36,28 +41,32 @@ export async function generateMetadata({
   const cityPrep = cityData.namePrepositional || cityData.name;
   const geo = geoPhrase(city, cityPrep);
 
-  const isPrimaryMarket = city === "polotsk" || city === "novopolotsk";
-  const title = isPrimaryMarket
-    ? `Автосервис ${cityData.name} — услуги Nexton | климат, кузов, ходовая`
+  const isPrimaryMarket = isTwinCity(city);
+  const isMajor = isPrimaryMarket || isMajorByGeo(city);
+  const title = isMajor
+    ? city === "minsk"
+      ? `Услуги автосервиса для Минска — Nexton в Полоцке`
+      : `Автосервис ${cityData.name} — услуги Nexton | климат, кузов, ходовая`
     : `Услуги автосервиса Nexton в ${geo}`;
 
   return {
     title: {
       absolute: title,
     },
-    description: isPrimaryMarket
-      ? `Автосервис ${cityData.name}: заправка кондиционера, антикор, вебасто, кузовной, вибростенд. Каталог услуг Nexton. +375 (29) 711-50-91`
+    description: isMajor
+      ? `Каталог услуг для клиентов из ${cityData.nameGenitive || cityData.name}: заправка кондиционера, антикор, вебасто, кузовной, вибростенд. Работы в Полоцке. +375 (29) 711-50-91`
       : `Каталог услуг автосервиса Nexton в ${geo}: климат, кузов, ходовая, антикор, вебасто. С 2010 года. +375297115091`,
     keywords: landingKeywords(city, [
       "автосервис",
       "СТО",
       "услуги автосервиса",
       "автоклимат",
+      "вибростенд",
       "ремонт авто каталог",
     ]),
     openGraph: {
       title,
-      description: `Каталог услуг: климат, кузов и ходовая в ${geo}.`,
+      description: `Каталог услуг: климат, кузов и ходовая для ${cityData.name}.`,
       url: `https://nexton.vip/${city}/avtoservis`,
       images: [{ url: "/og-image.jpg", width: 1200, height: 630 }],
     },
@@ -93,7 +102,13 @@ export default async function AvtoservisPage({ params }: PageProps) {
       href: `${city}/antikorrozijnaya-obrabotka`,
       aria: `Антикоррозийная обработка в ${cityPrep}`,
     },
-    { id: "avtokondicionery", name: "Автокондиционеры", icon: Wind },
+    {
+      id: "avtokondicionery",
+      name: "Автокондиционеры",
+      icon: Wind,
+      href: `${city}/avtokondicionery`,
+      aria: `Автокондиционеры в ${cityPrep}`,
+    },
     {
       id: "otopiteli",
       name: "Автономные отопители",

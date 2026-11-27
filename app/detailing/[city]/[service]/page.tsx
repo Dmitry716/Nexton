@@ -38,8 +38,13 @@ export async function generateMetadata({
   if (!cityData || !service) return { title: "Страница не найдена" };
 
   const cityPrep = cityData.namePrepositional || cityData.name;
-  const title = `${service.name} в ${cityPrep} — от ${service.priceFrom} ${cityData.currency} | Nexton`;
-  const description = `${service.description} Цена от ${service.priceFrom} ${cityData.currency}. Гарантия до 5 лет. Звоните: +375297115091`;
+  const isHimchistka = service.slug === "himchistka";
+  const title = isHimchistka
+    ? `Химчистка салона авто в ${cityPrep} — от ${service.priceFrom} ${cityData.currency} | Nexton`
+    : `${service.name} в ${cityPrep} — от ${service.priceFrom} ${cityData.currency} | Nexton`;
+  const description = isHimchistka
+    ? `Химчистка салона авто в ${cityPrep}: ткань, кожа, алькантара — пятна, запахи, бактерии. От ${service.priceFrom} ${cityData.currency}. Студия Nexton. +375 (29) 711-50-91`
+    : `${service.description} Цена от ${service.priceFrom} ${cityData.currency}. Гарантия до 5 лет. Звоните: +375297115091`;
 
   return {
     title,
@@ -48,6 +53,13 @@ export async function generateMetadata({
       `${service.name.toLowerCase()} ${cityData.name}`,
       `${service.name.toLowerCase()} ${cityPrep}`,
       `${service.name.toLowerCase()} цена ${cityData.name}`,
+      ...(isHimchistka
+        ? [
+            "химчистка салона авто",
+            `химчистка салона ${cityData.name}`,
+            `химчистка авто ${cityData.name}`,
+          ]
+        : []),
       ...service.keywords
         .filter(
           (k) => !/Витебск|Полоцк|Минск|Могилёв|Гомель|Брест|Гродно/i.test(k),

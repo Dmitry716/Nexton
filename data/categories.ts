@@ -22,6 +22,7 @@ const CATEGORY_LANDING_PATHS: Record<string, string> = {
   kitayskie_avto: "remont-kitayskih-avto",
   otopiteli: "remont-vebasto",
   antikor: "antikorrozijnaya-obrabotka",
+  avtokondicionery: "avtokondicionery",
 };
 
 export function hasCategoryLandingPage(categoryId: string): boolean {

@@ -35,7 +35,7 @@ export default function Footer() {
   ];
 
   const services = [
-    { name: "Автокондиционеры", href: "/#avtokondicionery" },
+    { name: "Автокондиционеры", href: "/polotsk/avtokondicionery" },
     { name: "Ремонт вебасто", href: "/polotsk/remont-vebasto" },
     { name: "Ремонт радиаторов", href: "/#radiatory" },
     {

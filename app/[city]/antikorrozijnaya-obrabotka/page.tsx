@@ -12,7 +12,12 @@ import {
   localizePricesInHtml,
   ratesDisclaimer,
 } from "@/lib/nbrb-rates";
-import { geoPhrase, landingKeywords } from "@/lib/seo-geo";
+import {
+  geoPhrase,
+  isMajorByGeo,
+  isTwinCity,
+  landingKeywords,
+} from "@/lib/seo-geo";
 
 interface PageProps {
   params: Promise<{ city: string }>;
@@ -31,34 +36,41 @@ export async function generateMetadata({
 
   const cityPrep = cityData.namePrepositional || cityData.name;
   const geo = geoPhrase(city, cityPrep);
-  const isTwin = city === "polotsk" || city === "novopolotsk";
+  const isTwin = isTwinCity(city);
+  const isMajor = isTwin || isMajorByGeo(city);
   const rates = await getExchangeRates();
   const p1 = formatPriceAmount(700, cityData.currency, rates);
   const p2 = formatPriceAmount(1500, cityData.currency, rates);
   const p3 = formatPriceAmount(2500, cityData.currency, rates);
 
   const title = isTwin
-    ? `Антикор ${cityData.name} — от ${p1} | Dinitrol, Noxudol | Nexton`
-    : `Антикоррозийная обработка в ${geo} — Dinitrol, Noxudol | Nexton`;
+    ? `Антикор ${cityData.name} — от ${p1} | скрытые полости, днище | Nexton`
+    : isMajor
+      ? city === "minsk"
+        ? `Антикор для Минска — от ${p1} | Nexton в Полоцке`
+        : `Антикор ${cityData.name} — от ${p1} | Dinitrol, Noxudol | Nexton`
+      : `Антикоррозийная обработка в ${geo} — Dinitrol, Noxudol | Nexton`;
 
   return {
     title: {
       absolute: title,
     },
     description: isTwin
-      ? `Антикор в ${cityData.name}: скрытые полости ${p1}, + днище ${p2}, комплекс с грунтом ${p3}. Dinitrol, Noxudol. Гарантия до 3 лет. Ул. Строительная 21в/3. +375 (29) 711-50-91`
-      : `Антикоррозийная обработка в ${geo}. 3 варианта: скрытые полости ${p1}, + днище ${p2}, с грунтованием ${p3}. Dinitrol, Noxudol. Nexton. +375297115091`,
+      ? `Антикор в ${geo}: скрытые полости ${p1}, + днище ${p2}, комплекс с грунтом ${p3}. Dinitrol, Noxudol, Body. Гарантия до 3 лет. Nexton, ул. Строительная 21в/3. +375 (29) 711-50-91`
+      : isMajor
+        ? `Антикор для клиентов из ${cityData.nameGenitive || cityData.name}: скрытые полости ${p1}, + днище ${p2}, комплекс ${p3}. Dinitrol, Noxudol. Работы в Полоцке. +375 (29) 711-50-91`
+        : `Антикоррозийная обработка в ${geo}. 3 варианта: скрытые полости ${p1}, + днище ${p2}, с грунтованием ${p3}. Dinitrol, Noxudol. Nexton. +375297115091`,
     keywords: landingKeywords(city, [
       "антикоррозийная обработка",
       "антикор",
       "антикор днища",
       "антикоррозийная обработка автомобиля",
       "антикоррозийная обработка авто",
-      "антикор полоцк новополоцк",
+      "антикоррозийная обработка цена",
     ]).concat(["Dinitrol", "Noxudol", `антикор ${cityData.name}`]),
     openGraph: {
       title,
-      description: `Антикор в ${isTwin ? cityData.name : geo}: скрытые полости ${p1}, + днище ${p2}, с грунтованием ${p3}.`,
+      description: `Антикор ${cityData.name}: скрытые полости ${p1}, + днище ${p2}, с грунтованием ${p3}.`,
       url: `https://nexton.vip/${city}/antikorrozijnaya-obrabotka`,
       images: [
         {
@@ -84,7 +96,8 @@ export default async function AntikorrozijnayaObrabotkaPage({
   const cityPrep = cityData.namePrepositional || cityData.name;
   const cityName = cityData.name;
   const geo = geoPhrase(city, cityPrep);
-  const isTwin = city === "polotsk" || city === "novopolotsk";
+  const isTwin = isTwinCity(city);
+  const isMajor = isTwin || isMajorByGeo(city);
   const currency = cityData.currency;
   const rates = await getExchangeRates();
   const p1 = formatPriceAmount(700, currency, rates);
@@ -229,7 +242,7 @@ export default async function AntikorrozijnayaObrabotkaPage({
             id="main-title"
             className="text-3xl sm:text-4xl md:text-5xl font-bold text-black dark:text-white mb-3"
           >
-            {isTwin
+            {isMajor
               ? `Антикор ${cityName} — антикоррозийная обработка`
               : `Антикоррозийная обработка в ${geo}`}
           </h1>
@@ -314,13 +327,13 @@ export default async function AntikorrozijnayaObrabotkaPage({
 
         <article className="prose prose-lg max-w-none dark:prose-invert mb-10">
           <h2>
-            {isTwin
-              ? `Антикоррозийная обработка в ${cityName}: защита на годы`
+            {isMajor
+              ? `Антикоррозийная обработка для ${cityName}: защита на годы`
               : `Антикоррозийная обработка в ${geo}: защита на годы`}
           </h2>
           <p>
             Зимой соль и реагенты ускоряют коррозию днища и арок.{" "}
-            {isTwin ? (
+            {isMajor ? (
               <>
                 Ищете <strong>антикор {cityName}</strong>? В{" "}
                 <Link
@@ -331,8 +344,10 @@ export default async function AntikorrozijnayaObrabotkaPage({
                 </Link>{" "}
                 делаем антикоррозийную обработку составами Dinitrol и Noxudol:
                 скрытые полости, днище и арки. Смету озвучиваем до старта.
-                Адрес: Полоцк, ул. Строительная 21в/3 — удобно из Полоцка и
-                Новополоцка.
+                Адрес: Полоцк, ул. Строительная 21в/3
+                {isTwin
+                  ? " — удобно из Полоцка и Новополоцка."
+                  : ` — принимаем клиентов из ${cityData.nameGenitive || cityName}.`}
               </>
             ) : (
               <>
@@ -345,9 +360,7 @@ export default async function AntikorrozijnayaObrabotkaPage({
                 </Link>{" "}
                 делаем антикор составами премиум-класса и озвучиваем смету до
                 начала работ. Адрес сервиса: Полоцк, ул. Строительная 21в/3.
-                {cityData.country === "BY"
-                  ? ` Обслуживаем клиентов из ${cityData.nameGenitive || cityData.name}.`
-                  : ` Обслуживаем клиентов из ${cityData.nameGenitive || cityData.name}.`}
+                {` Обслуживаем клиентов из ${cityData.nameGenitive || cityData.name}.`}
               </>
             )}
           </p>

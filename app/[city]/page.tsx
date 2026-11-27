@@ -8,7 +8,7 @@ import { getCategoryPageHref, hasCategoryLandingPage } from "@/data/categories";
 import CategoryCover from "@/components/CategoryCover";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { geoPhrase } from "@/lib/seo-geo";
+import { cityHubSeo, geoPhrase, isMajorByGeo, isTwinCity } from "@/lib/seo-geo";
 import {
   Wind,
   Flame,
@@ -73,42 +73,29 @@ export async function generateMetadata({
   const cityPrep = cityData.namePrepositional || cityData.name;
   const cityGen = cityData.nameGenitive || cityData.name;
   const geo = geoPhrase(city, cityPrep);
-  const isTwin = city === "polotsk" || city === "novopolotsk";
-
-  const twinTitle =
-    city === "polotsk"
-      ? "Автосервис Полоцк — Nexton | кондиционер, антикор, вебасто, кузов"
-      : "Автосервис Новополоцк — Nexton | кондиционер, антикор, вебасто, кузов";
+  const isTwin = isTwinCity(city);
+  const hub = cityHubSeo(city, cityData.name, cityGen, cityPrep);
 
   return {
     title: {
-      absolute:
-        city === "glubokoe"
-          ? "Автосервис Глубокое — Nexton | кондиционер, вебасто, кузов"
-          : isTwin
-            ? twinTitle
-            : `Автосервис Nexton в ${geo}`,
+      absolute: hub.title,
     },
-    description: isTwin
-      ? `Автосервис Nexton в ${cityData.name}: заправка автокондиционера от 50 Br, антикор от 700 Br, ремонт вебасто, кузовной, вибростенд. Ул. Строительная 21в/3, Полоцк. С 2010. +375 (29) 711-50-91`
-      : city === "glubokoe"
-        ? "Автосервис Nexton для клиентов из Глубокого: заправка автокондиционера, вебасто, кузовной, антикор, радиаторы. Работы в Полоцке. +375 (29) 711-50-91"
-        : `Автосервис Nexton для клиентов из ${cityGen}: климат, кузов и ходовая. Работы в Полоцке. Запись: +375 (29) 711-50-91`,
+    description: hub.description,
     keywords: [
       ...cityData.keywords,
-      ...(isTwin
+      ...(isTwin || isMajorByGeo(city)
         ? [
             `СТО ${cityData.name}`,
             `автоклимат ${cityData.name}`,
+            `вибростенд ${cityData.name}`,
+            `ремонт вебасто ${cityData.name}`,
             `детейлинг ${cityData.name}`,
           ]
         : []),
     ],
     openGraph: {
-      title: isTwin ? twinTitle : `Автосервис Nexton в ${geo}`,
-      description: isTwin
-        ? `Заправка кондиционера, антикор, вебасто, кузовной в ${cityData.name}. +375 (29) 711-50-91`
-        : `Климат, кузов и ходовая в одном сервисе. С 2010 года.`,
+      title: hub.title,
+      description: hub.description,
       url: `https://nexton.vip/${city}`,
       images: [{ url: "/og-image.jpg", width: 1200, height: 630 }],
     },
@@ -128,7 +115,7 @@ export default async function CityPage({
   const cityPrep = cityData.namePrepositional || `${cityData.name}`;
   const cityGen = cityData.nameGenitive || cityData.name;
   const geo = geoPhrase(city, cityPrep);
-  const isTwin = city === "polotsk" || city === "novopolotsk";
+  const isTwin = isTwinCity(city);
   const isForeign = cityData.country !== "BY";
   const priceCurrencyLabel =
     cityData.currency === "RUB"

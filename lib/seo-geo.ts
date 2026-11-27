@@ -7,6 +7,62 @@ export function isTwinCity(citySlug: string): boolean {
   return citySlug === "polotsk" || citySlug === "novopolotsk";
 }
 
+/**
+ * Priority GEO from GSC (for analytics / future partner rollout order).
+ * Ranking phase: все города в `cities` усиливаем как service-area
+ * («работы в Полоцке»), партнёров подключаем после позиций.
+ */
+export const MAJOR_BY_GEO = [
+  "vitebsk",
+  "minsk",
+  "gomel",
+  "mogilev",
+  "brest",
+  "grodno",
+  "orsha",
+  "glubokoe",
+  "braslav",
+] as const;
+
+/** Пока нет локального партнёра — любой город = service-area SEO. */
+export function isMajorByGeo(_citySlug: string): boolean {
+  return true;
+}
+
+/** City-first title for hubs; Minsk = honest «для Минска, работы в Полоцке». */
+export function cityHubSeo(
+  citySlug: string,
+  cityName: string,
+  cityGen: string,
+  _cityPrep: string,
+): { title: string; description: string } {
+  if (citySlug === "polotsk") {
+    return {
+      title:
+        "Автосервис Полоцк — кондиционер от 50 Br, антикор от 700 | Nexton",
+      description: `СТО Nexton в Полоцке: заправка автокондиционера от 50 Br, антикор от 700 Br, ремонт вебасто/Eberspacher, кузовной, вибростенд от 70 Br. Ул. Строительная 21в/3. С 2010. Запись +375 (29) 711-50-91`,
+    };
+  }
+  if (citySlug === "novopolotsk") {
+    return {
+      title:
+        "Автосервис Новополоцк — кондиционер от 50 Br, антикор от 700 | Nexton",
+      description: `СТО Nexton для Новополоцка: заправка автокондиционера от 50 Br, антикор от 700 Br, ремонт вебасто/Eberspacher, кузовной, вибростенд от 70 Br. Работы в Полоцке, ул. Строительная 21в/3. +375 (29) 711-50-91`,
+    };
+  }
+  if (citySlug === "minsk") {
+    return {
+      title:
+        "Автосервис для Минска — Nexton в Полоцке | кондиционер, вебасто, кузов",
+      description: `Принимаем клиентов из Минска в Nexton (Полоцк): заправка автокондиционера, ремонт вебасто, антикор, кузовной, вибростенд. Ул. Строительная 21в/3. +375 (29) 711-50-91`,
+    };
+  }
+  return {
+    title: `Автосервис ${cityName} — Nexton | кондиционер, вебасто, вибростенд, кузов`,
+    description: `Для клиентов из ${cityGen}: заправка автокондиционера, ремонт вебасто, вибростенд, кузовной, антикор. Работы в Полоцке, ул. Строительная 21в/3. +375 (29) 711-50-91`,
+  };
+}
+
 /** «Полоцке и Новополоцке» for home market; otherwise city prepositional. */
 export function geoPhrase(citySlug: string, cityPrep: string): string {
   return isTwinCity(citySlug) ? "Полоцке и Новополоцке" : cityPrep;
@@ -75,8 +131,8 @@ export function serviceSeoForSlug(
 
   const map: Record<string, SeoDraft> = {
     "zapravka-kondicionera": {
-      title: `Заправка автокондиционера в ${geo} — от 50 Br, цена`,
-      description: `Заправка автокондиционера в ${geo}: вакуум, фреон, масло, УФ. Легковые от 50 Br, внедорожники от 100 Br. Автоклимат Nexton, ул. Строительная 21в/3. +375 (29) 711-50-91`,
+      title: `Заправка автокондиционера в ${geo} — от 50 Br`,
+      description: `Заправка автокондиционера в ${geo}: вакуум, фреон R134a/1234yf, масло, УФ. Легковые от 50 Br, внедорожники от 100 Br. Автоклимат Nexton, ул. Строительная 21в/3. Запись +375 (29) 711-50-91`,
       h1: `Заправка автокондиционера в ${geo}`,
       kw: [
         "заправка автокондиционера",
@@ -88,11 +144,12 @@ export function serviceSeoForSlug(
         "перезаправка автокондиционера",
         "автоклимат",
         "заправка кондиционера авто",
+        "автокондиционер",
       ],
     },
     "remont-kondicionera-utechki": {
-      title: `Ремонт автокондиционеров в ${geo} — поиск утечек фреона`,
-      description: `Ремонт автокондиционера в ${geo}: поиск утечки фреона, пайка трубок, уплотнители, осушитель. Автоклимат Nexton. Гарантия до 6 месяцев. +375 (29) 711-50-91`,
+      title: `Ремонт автокондиционеров в ${geo} — утечки фреона`,
+      description: `Ремонт автокондиционеров в ${geo}: поиск утечки фреона, пайка трубок, уплотнители, осушитель. Гарантия до 6 месяцев. Автоклимат Nexton. +375 (29) 711-50-91`,
       h1: `Ремонт автокондиционеров в ${geo}`,
       kw: [
         "ремонт автокондиционеров",
@@ -100,6 +157,7 @@ export function serviceSeoForSlug(
         "утечка фреона автокондиционер",
         "поиск утечки фреона в автомобиле",
         "автоклимат",
+        "ремонт кондиционера авто",
       ],
     },
     "payka-trubok-kondicionera": {
@@ -166,16 +224,18 @@ export function serviceSeoForSlug(
       ],
     },
     "remont-otopiteley": {
-      title: `Ремонт вебасто в ${geo} — Webasto, Eberspacher, Планар`,
-      description: `Ремонт вебасто в ${geo}: Webasto, Eberspacher, Планар, Бинар — диагностика, свечи, камера, блоки. Гарантия до 6 месяцев. Nexton, ул. Строительная 21в/3. +375 (29) 711-50-91`,
-      h1: `Ремонт вебасто и автономных отопителей в ${geo}`,
+      title: `Ремонт вебасто и Eberspacher в ${geo}`,
+      description: `Ремонт вебасто и автономных отопителей Eberspacher в ${geo}: диагностика, свечи, камера, блоки Webasto/Планар/Бинар. Гарантия до 6 месяцев. Nexton. +375 (29) 711-50-91`,
+      h1: `Ремонт вебасто и Eberspacher в ${geo}`,
       kw: [
         "ремонт вебасто",
         "ремонт Webasto",
         "ремонт webasto",
         "ремонт автономных отопителей",
         "ремонт eberspacher",
+        "ремонт автономных отопителей eberspacher",
         "вебасто",
+        "eberspacher",
       ],
     },
     "obsluzhivanie-otopiteley": {
@@ -209,23 +269,26 @@ export function serviceSeoForSlug(
       ],
     },
     "remont-radiatora-pechki": {
-      title: `Ремонт радиатора печки в ${geo}`,
-      description: `Ремонт радиатора отопителя (печки) пайкой и аргоном в ${geo}. Nexton. +375 (29) 711-50-91`,
+      title: `Ремонт радиатора печки в ${geo} — пайка, аргон`,
+      description: `Ремонт радиатора печки (отопителя) в ${geo}: пайка и аргон, устранение течи. Промывка радиатора печки. Nexton. +375 (29) 711-50-91`,
       h1: `Ремонт радиатора печки в ${geo}`,
       kw: [
         "ремонт радиатора печки",
         "радиатор отопителя",
         "промывка радиатора печки",
+        "ремонт печки авто",
       ],
     },
     "promyvka-radiatorov": {
-      title: `Промывка радиаторов в ${geo}`,
-      description: `Промывка радиатора охлаждения и конденсатора в ${geo}. Nexton. +375 (29) 711-50-91`,
+      title: `Промывка радиаторов в ${geo} — охлаждение и печка`,
+      description: `Промывка радиатора охлаждения, конденсатора и радиатора печки в ${geo}. Nexton. Запись +375 (29) 711-50-91`,
       h1: `Промывка радиаторов в ${geo}`,
       kw: [
         "промывка радиатора",
         "промывка радиаторов",
         "чистка радиатора",
+        "промывка радиатора печки",
+        "промывка системы охлаждения",
       ],
     },
     "zamena-radiatora-ohlazhdeniya": {
@@ -359,9 +422,15 @@ export function serviceSeoForSlug(
       ],
     },
     "diagnostika-podveski-vibrostend": {
-      title: `Вибростенд в ${local} — диагностика подвески от 70 Br`,
-      description: `Вибростенд в ${local}: диагностика подвески и амортизаторов за 15–20 мин, отчёт. Легковые 70 Br, кроссоверы 90 Br. Запись: +375 (29) 711-50-91. Nexton, Полоцк`,
-      h1: `Вибростенд в ${local} — диагностика подвески`,
+      title: isTwinCity(citySlug)
+        ? `Диагностика подвески на вибростенде — от 70 Br | Nexton`
+        : `Диагностика подвески в ${local} — вибростенд от 70 Br`,
+      description: isTwinCity(citySlug)
+        ? `Диагностика подвески на вибростенде в Полоцке: 15–20 мин, отчёт по амортизаторам. Легковые 70 Br, кроссоверы 90 Br. Запись +375 (29) 711-50-91`
+        : `Диагностика подвески в ${local} на вибростенде: 15–20 мин, отчёт. Легковые 70 Br, кроссоверы 90 Br. Работы в Полоцке. +375 (29) 711-50-91`,
+      h1: isTwinCity(citySlug)
+        ? `Диагностика подвески на вибростенде`
+        : `Вибростенд в ${local} — диагностика подвески`,
       kw: [
         "вибростенд",
         "диагностика подвески",
@@ -369,6 +438,7 @@ export function serviceSeoForSlug(
         "проверка подвески на вибростенде",
         "вибростенд для диагностики подвески",
         "диагностика подвески цена",
+        "вибростенд Полоцк",
       ],
     },
     "remont-kitayskih-avtomobiley": {
@@ -440,26 +510,62 @@ export function serviceSeoForSlug(
 
   const block = map[slug];
   if (block) {
-    return {
-      title: block.title,
-      description: block.description,
-      h1: block.h1,
-      keywords: twinCityKeywords(citySlug, block.kw),
-    };
+    return finalizeServiceSeo(
+      {
+        title: block.title,
+        description: block.description,
+        h1: block.h1,
+        keywords: twinCityKeywords(citySlug, block.kw),
+      },
+      citySlug,
+      geo,
+    );
   }
 
   const service = services.find((s) => s.slug === slug);
   if (!service) return null;
 
   const nameLower = service.name.toLowerCase();
+  return finalizeServiceSeo(
+    {
+      title: `${service.name} в ${geo}`,
+      description: `${service.name} в ${geo}. Гарантия до 6 месяцев. Nexton, ул. Строительная 21в/3. Запись: +375 (29) 711-50-91`,
+      h1: `${service.name} в ${geo}`,
+      keywords: twinCityKeywords(citySlug, [
+        nameLower,
+        nameLower.replace(/автокондиционеров?/g, "автокондиционера"),
+      ]),
+    },
+    citySlug,
+    geo,
+  );
+}
+
+/** Мinsk = service-area: не обещаем «в Минске», а «для Минска / работы в Полоцке». */
+function finalizeServiceSeo(
+  seo: ServiceSeoBlock,
+  citySlug: string,
+  geo: string,
+): ServiceSeoBlock {
+  if (citySlug !== "minsk") return seo;
+  const inGeo = ` в ${geo}`;
   return {
-    title: `${service.name} в ${geo}`,
-    description: `${service.name} в ${geo}. Гарантия до 6 месяцев. Nexton, ул. Строительная 21в/3. Запись: +375 (29) 711-50-91`,
-    h1: `${service.name} в ${geo}`,
-    keywords: twinCityKeywords(citySlug, [
-      nameLower,
-      nameLower.replace(/автокондиционеров?/g, "автокондиционера"),
-    ]),
+    title: seo.title.includes("для Минска")
+      ? seo.title
+      : seo.title.replace(inGeo, " для Минска"),
+    description: seo.description.includes("Полоцк")
+      ? seo.description.replace(inGeo, " для клиентов из Минска")
+      : seo.description.replace(inGeo, " в Полоцке для клиентов из Минска"),
+    h1: seo.h1.includes("для Минска")
+      ? seo.h1
+      : seo.h1.replace(inGeo, " для Минска (работы в Полоцке)"),
+    keywords: [
+      ...seo.keywords,
+      ...seo.keywords
+        .filter((k) => !/минск/i.test(k))
+        .slice(0, 6)
+        .map((k) => `${k} Минск`),
+    ],
   };
 }
 

@@ -5,7 +5,12 @@ import Link from "next/link";
 import { Wrench, Car, Hammer, Paintbrush, Sparkles } from "lucide-react";
 import type { Metadata } from "next";
 import ReviewsSection from "@/components/ReviewsSection";
-import { geoPhrase, landingKeywords } from "@/lib/seo-geo";
+import {
+  geoPhrase,
+  isMajorByGeo,
+  isTwinCity,
+  landingKeywords,
+} from "@/lib/seo-geo";
 
 interface PageProps {
   params: Promise<{ city: string }>;
@@ -24,17 +29,23 @@ export async function generateMetadata({
 
   const cityPrep = cityData.namePrepositional || cityData.name;
   const geo = geoPhrase(city, cityPrep);
-  const isTwin = city === "polotsk" || city === "novopolotsk";
-  const title = isTwin
-    ? `Кузовной ремонт ${cityData.name} — покраска авто, PDR | Nexton`
+  const isMajor = isTwinCity(city) || isMajorByGeo(city);
+  const title = isMajor
+    ? city === "minsk"
+      ? `Кузовной ремонт для Минска — покраска, PDR | Nexton в Полоцке`
+      : city === "orsha"
+        ? `Покраска авто и кузовной ремонт Орша | Nexton`
+        : `Кузовной ремонт ${cityData.name} — покраска авто, PDR | Nexton`
     : `Кузовной ремонт в ${geo} — покраска авто, рихтовка, PDR | Nexton`;
 
   return {
     title: {
       absolute: title,
     },
-    description: isTwin
-      ? `Кузовной ремонт и покраска авто в ${cityData.name}: стапель, PDR, споттер, рихтовка. Гарантия 12 месяцев. Ул. Строительная 21в/3. +375 (29) 711-50-91`
+    description: isMajor
+      ? city === "orsha"
+        ? `Покраска авто и кузовной ремонт для Орши: локальная и полная покраска, PDR, рихтовка, стапель. Работы в Полоцке. Nexton. +375 (29) 711-50-91`
+        : `Кузовной ремонт и покраска авто для клиентов из ${cityData.nameGenitive || cityData.name}: стапель, PDR, споттер. Работы в Полоцке. +375 (29) 711-50-91`
       : `Кузовной ремонт и покраска авто в ${geo}: стапель, PDR, споттер, алюминий. Авто до 15 лет. Гарантия 12 месяцев. Nexton. +375 (29) 711-50-91`,
     keywords: landingKeywords(city, [
       "кузовной ремонт",
@@ -46,6 +57,7 @@ export async function generateMetadata({
       "покраска кузова",
       "ремонт кузова",
       "стапель",
+      "ремонт бамперов",
     ]),
     openGraph: {
       title,

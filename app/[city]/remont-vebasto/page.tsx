@@ -5,7 +5,12 @@ import Link from "next/link";
 import { Flame, Wrench, ScanSearch, Settings } from "lucide-react";
 import type { Metadata } from "next";
 import ReviewsSection from "@/components/ReviewsSection";
-import { geoPhrase, landingKeywords } from "@/lib/seo-geo";
+import {
+  geoPhrase,
+  isMajorByGeo,
+  isTwinCity,
+  landingKeywords,
+} from "@/lib/seo-geo";
 
 interface PageProps {
   params: Promise<{ city: string }>;
@@ -24,18 +29,20 @@ export async function generateMetadata({
 
   const cityPrep = cityData.namePrepositional || cityData.name;
   const geo = geoPhrase(city, cityPrep);
-  const isTwin = city === "polotsk" || city === "novopolotsk";
-  const title = isTwin
-    ? `Ремонт вебасто ${cityData.name} — Webasto, Eberspacher | Nexton`
-    : `Ремонт вебасто в ${geo} — Webasto, Eberspacher, Планар | Nexton`;
+  const isMajor = isTwinCity(city) || isMajorByGeo(city);
+  const title = isMajor
+    ? city === "minsk"
+      ? `Ремонт вебасто и Eberspacher для Минска | Nexton в Полоцке`
+      : `Ремонт вебасто ${cityData.name} — Webasto, Eberspacher | Nexton`
+    : `Ремонт вебасто и Eberspacher в ${geo} | Nexton`;
 
   return {
     title: {
       absolute: title,
     },
-    description: isTwin
-      ? `Ремонт вебасто в ${cityData.name}: диагностика, свечи, камера, блоки Webasto/Eberspacher/Планар. Гарантия до 6 мес. Ул. Строительная 21в/3. +375 (29) 711-50-91`
-      : `Ремонт вебасто в ${geo}: диагностика, свечи, чистка камеры, блоки Webasto, Eberspacher, Планар, Бинар. Гарантия до 6 месяцев. Nexton. +375297115091`,
+    description: isMajor
+      ? `Ремонт вебасто и Eberspacher для клиентов из ${cityData.nameGenitive || cityData.name}: диагностика, свечи, камера, блоки. Работы в Полоцке. +375 (29) 711-50-91`
+      : `Ремонт вебасто и автономных отопителей Eberspacher в ${geo}: диагностика, свечи, чистка камеры, блоки Webasto, Планар, Бинар. Гарантия до 6 месяцев. Nexton. +375297115091`,
     keywords: landingKeywords(city, [
       "ремонт вебасто",
       "ремонт Webasto",
@@ -43,6 +50,8 @@ export async function generateMetadata({
       "диагностика вебасто",
       "ремонт автономных отопителей",
       "ремонт webasto",
+      "ремонт eberspacher",
+      "eberspacher",
     ]),
     openGraph: {
       title,

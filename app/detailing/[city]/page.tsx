@@ -7,6 +7,7 @@ import WhyChooseUsDetailing from "@/components/WhyChooseUsDetailing";
 import DetailingServicesLinks from "@/components/DetailingServicesLinks";
 import DetailingContacts from "@/components/DetailingContacts";
 import DetailingServiceCard from "@/components/DetailingServiceCard";
+import { isMajorByGeo, isTwinCity } from "@/lib/seo-geo";
 
 interface PageProps {
   params: Promise<{ city: string }>;
@@ -24,16 +25,21 @@ export async function generateMetadata({
   if (!cityData) return { title: "Страница не найдена" };
 
   const cityPrep = cityData.namePrepositional || cityData.name;
-  const isTwin = city === "polotsk" || city === "novopolotsk";
+  const isTwin = isTwinCity(city);
+  const isMajor = isTwin || isMajorByGeo(city);
   const title = isTwin
-    ? `Детейлинг ${cityData.name} — студия Nexton | оклейка, тонировка, химчистка`
-    : `Детейлинг-студия Nexton в ${cityPrep} — оклейка, тонировка, химчистка`;
+    ? `Детейлинг ${cityData.name} — оклейка от 660, тонировка от 330, химчистка | Nexton`
+    : isMajor
+      ? `Детейлинг ${cityData.name} — оклейка, тонировка, химчистка | Nexton`
+      : `Детейлинг-студия Nexton в ${cityPrep} — оклейка, тонировка, химчистка`;
 
   return {
     title: { absolute: title },
     description: isTwin
-      ? `Детейлинг в ${cityData.name}: оклейка плёнкой от 660 BYN, тонировка по ГОСТ от 330 BYN, химчистка, полировка, керамика. Студия Nexton. +375 (29) 711-50-91`
-      : `Детейлинг-студия Nexton в ${cityPrep}: оклейка авто защитной плёнкой от 660 BYN, тонировка по ГОСТ от 330 BYN, химчистка салона, полировка, керамика, антикор. Звоните: +375297115091`,
+      ? `Детейлинг в ${cityPrep}: оклейка плёнкой от 660 BYN, тонировка по ГОСТ от 330 BYN, химчистка салона, полировка, керамика. Студия Nexton. Запись +375 (29) 711-50-91`
+      : isMajor
+        ? `Детейлинг для клиентов из ${cityData.nameGenitive || cityData.name}: оклейка плёнкой от 660 BYN, тонировка от 330 BYN, химчистка салона. Студия Nexton. +375 (29) 711-50-91`
+        : `Детейлинг-студия Nexton в ${cityPrep}: оклейка авто защитной плёнкой от 660 BYN, тонировка по ГОСТ от 330 BYN, химчистка салона, полировка, керамика, антикор. Звоните: +375297115091`,
     keywords: [
       `детейлинг ${cityData.name}`,
       `детейлинг-студия ${cityData.name}`,
@@ -42,6 +48,7 @@ export async function generateMetadata({
       `тонировка авто ${cityData.name}`,
       `тонировка ${cityData.name}`,
       `химчистка авто ${cityData.name}`,
+      `химчистка салона авто`,
       `полировка кузова ${cityData.name}`,
     ],
     alternates: {

@@ -101,6 +101,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const kitayskiePages = landing("remont-kitayskih-avto", 0.88);
   const vebastoPages = landing("remont-vebasto", 0.92);
   const antikorPages = landing("antikorrozijnaya-obrabotka", 0.92);
+  const acPages = landing("avtokondicionery", 0.92);
   // Catalog page — city hub owns «автосервис» intent
   const avtoservisPages = landing("avtoservis", 0.45);
 
@@ -160,6 +161,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...kitayskiePages,
     ...vebastoPages,
     ...antikorPages,
+    ...acPages,
     ...avtoservisPages,
     ...cityServicePages,
     ...serviceRedirectPages,

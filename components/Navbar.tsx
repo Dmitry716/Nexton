@@ -27,6 +27,7 @@ export default function Navbar() {
   const desktopItems = [
     { name: "Кузовной ремонт", href: "/polotsk/kuzovnoy-remont" },
     { name: "Детейлинг", href: "/detailing" },
+    { name: "Кондиционер", href: "/polotsk/avtokondicionery" },
     { name: "Вебасто", href: "/polotsk/remont-vebasto" },
     { name: "Китайские авто", href: "/polotsk/remont-kitayskih-avto" },
     { name: "Антикор", href: "/polotsk/antikorrozijnaya-obrabotka" },
@@ -39,6 +40,7 @@ export default function Navbar() {
     { name: "Услуги", href: "/#services" },
     { name: "Кузовной ремонт", href: "/polotsk/kuzovnoy-remont" },
     { name: "Детейлинг", href: "/detailing" },
+    { name: "Автокондиционеры", href: "/polotsk/avtokondicionery" },
     { name: "Ремонт вебасто", href: "/polotsk/remont-vebasto" },
     { name: "Китайские авто", href: "/polotsk/remont-kitayskih-avto" },
     {
