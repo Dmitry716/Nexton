@@ -23,9 +23,10 @@ export default function Footer() {
     { name: "Автосервис Глубокое", href: "/glubokoe" },
     { name: "Услуги", href: "/#services" },
     { name: "О нас", href: "/#about" },
+    { name: "Ремонт вебасто", href: "/remont-vebasto" },
+    { name: "Заправка и ремонт автокондиционера", href: "/avtokondicionery" },
     { name: "Кузовной ремонт", href: "/kuzovnoy-remont" },
     { name: "Детейлинг Полоцк", href: "/detailing" },
-    { name: "Ремонт вебасто", href: "/remont-vebasto" },
     { name: "Китайские авто", href: "/remont-kitayskih-avto" },
     { name: "Антикоррозийная обработка", href: "/antikorrozijnaya-obrabotka" },
     { name: "Блог", href: "/blog" },
@@ -35,8 +36,11 @@ export default function Footer() {
   ];
 
   const services = [
-    { name: "Автокондиционеры", href: "/avtokondicionery" },
     { name: "Ремонт вебасто", href: "/remont-vebasto" },
+    {
+      name: "Заправка и ремонт автокондиционера",
+      href: "/avtokondicionery",
+    },
     {
       name: "Ремонт радиаторов",
       href: "/usluga/remont-radiatora-ohlazhdeniya",

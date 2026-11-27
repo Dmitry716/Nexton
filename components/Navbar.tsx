@@ -13,6 +13,7 @@ import TikTokIcon from "@/components/icons/TikTokIcon";
 import WorkTimeStatus from "@/components/WorkTimeStatus";
 
 const desktopLinks = [
+  { name: "Вебасто", href: "/remont-vebasto" },
   { name: "Детейлинг", href: "/detailing" },
   { name: "Блог", href: "/blog" },
   { name: "Контакты", href: "/#contacts" },
@@ -29,10 +30,10 @@ const mobileSections = [
   {
     title: "Направления",
     items: [
-      { name: "Детейлинг", href: "/detailing" },
-      { name: "Автокондиционеры", href: "/avtokondicionery" },
-      { name: "Кузовной ремонт", href: "/kuzovnoy-remont" },
       { name: "Ремонт вебасто", href: "/remont-vebasto" },
+      { name: "Заправка и ремонт автокондиционера", href: "/avtokondicionery" },
+      { name: "Детейлинг", href: "/detailing" },
+      { name: "Кузовной ремонт", href: "/kuzovnoy-remont" },
       { name: "Антикор", href: "/antikorrozijnaya-obrabotka" },
       { name: "Китайские авто", href: "/remont-kitayskih-avto" },
       { name: "Все услуги", href: "/#services" },

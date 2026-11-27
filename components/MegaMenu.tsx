@@ -14,16 +14,16 @@ import {
 
 const DIRECTIONS: { name: string; href: string }[] = [
   {
-    name: "Автокондиционеры",
+    name: "Ремонт вебасто",
+    href: categoryLandingHref("polotsk", "remont-vebasto"),
+  },
+  {
+    name: "Заправка и ремонт автокондиционера",
     href: categoryLandingHref("polotsk", "avtokondicionery"),
   },
   {
     name: "Кузовной ремонт",
     href: categoryLandingHref("polotsk", "kuzovnoy-remont"),
-  },
-  {
-    name: "Ремонт вебасто",
-    href: categoryLandingHref("polotsk", "remont-vebasto"),
   },
   {
     name: "Антикор",

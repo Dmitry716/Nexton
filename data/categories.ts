@@ -1,8 +1,11 @@
 import { categoryLandingHref } from "@/lib/paths";
 
 export const categories = [
-  { id: "avtokondicionery", name: "Автокондиционеры" },
   { id: "otopiteli", name: "Автономные отопители" },
+  {
+    id: "avtokondicionery",
+    name: "Заправка и ремонт автокондиционера",
+  },
   { id: "radiatory", name: "Ремонт радиаторов" },
   { id: "svarka", name: "Аргонная сварка" },
   {

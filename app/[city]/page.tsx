@@ -30,8 +30,12 @@ import InstagramIcon from "@/components/icons/InstagramIcon";
 import TikTokIcon from "@/components/icons/TikTokIcon";
 
 const categories = [
-  { id: "avtokondicionery", name: "Автокондиционеры", icon: Wind },
   { id: "otopiteli", name: "Автономные отопители", icon: Flame },
+  {
+    id: "avtokondicionery",
+    name: "Заправка и ремонт автокондиционера",
+    icon: Wind,
+  },
   { id: "radiatory", name: "Ремонт радиаторов", icon: Thermometer },
   { id: "svarka", name: "Аргонная сварка", icon: Zap },
   {
@@ -211,16 +215,16 @@ export default async function CityPage({
                 Детейлинг
               </Link>
               <Link
-                href={categoryLandingHref(city, "avtokondicionery")}
-                className="font-semibold text-[#1e3a5f] dark:text-[#7a9bcb] underline-offset-4 hover:underline"
-              >
-                Кондиционер
-              </Link>
-              <Link
                 href={categoryLandingHref(city, "remont-vebasto")}
                 className="font-semibold text-[#1e3a5f] dark:text-[#7a9bcb] underline-offset-4 hover:underline"
               >
                 Вебасто
+              </Link>
+              <Link
+                href={categoryLandingHref(city, "avtokondicionery")}
+                className="font-semibold text-[#1e3a5f] dark:text-[#7a9bcb] underline-offset-4 hover:underline"
+              >
+                Автокондиционер
               </Link>
               <Link
                 href={uslugaHref(city, "diagnostika-podveski-vibrostend")}
