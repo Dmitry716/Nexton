@@ -24,16 +24,23 @@ export async function generateMetadata({
   if (!cityData) return { title: "Страница не найдена" };
 
   const cityPrep = cityData.namePrepositional || cityData.name;
+  const isTwin = city === "polotsk" || city === "novopolotsk";
+  const title = isTwin
+    ? `Детейлинг ${cityData.name} — студия Nexton | оклейка, тонировка, химчистка`
+    : `Детейлинг-студия Nexton в ${cityPrep} — оклейка, тонировка, химчистка`;
 
   return {
-    title: `Детейлинг-студия Nexton в ${cityPrep} — оклейка, тонировка, химчистка`,
-    description: `Детейлинг-студия Nexton в ${cityPrep}: оклейка авто защитной плёнкой от 660 BYN, тонировка по ГОСТ от 330 BYN, химчистка салона, полировка, керамика, антикор. Звоните: +375297115091`,
+    title: { absolute: title },
+    description: isTwin
+      ? `Детейлинг в ${cityData.name}: оклейка плёнкой от 660 BYN, тонировка по ГОСТ от 330 BYN, химчистка, полировка, керамика. Студия Nexton. +375 (29) 711-50-91`
+      : `Детейлинг-студия Nexton в ${cityPrep}: оклейка авто защитной плёнкой от 660 BYN, тонировка по ГОСТ от 330 BYN, химчистка салона, полировка, керамика, антикор. Звоните: +375297115091`,
     keywords: [
+      `детейлинг ${cityData.name}`,
       `детейлинг-студия ${cityData.name}`,
       `детейлинг студия ${cityPrep}`,
-      `детейлинг ${cityData.name}`,
       `оклейка авто ${cityData.name}`,
       `тонировка авто ${cityData.name}`,
+      `тонировка ${cityData.name}`,
       `химчистка авто ${cityData.name}`,
       `полировка кузова ${cityData.name}`,
     ],
@@ -41,8 +48,8 @@ export async function generateMetadata({
       canonical: `https://nexton.vip/detailing/${city}`,
     },
     openGraph: {
-      title: `Детейлинг-студия Nexton в ${cityPrep}`,
-      description: `Оклейка, тонировка, химчистка, полировка, керамика, антикор в детейлинг-студии Nexton в ${cityPrep}.`,
+      title,
+      description: `Оклейка, тонировка, химчистка, полировка, керамика в детейлинг-студии Nexton в ${cityPrep}.`,
       url: `https://nexton.vip/detailing/${city}`,
       siteName: "Nexton",
       images: [

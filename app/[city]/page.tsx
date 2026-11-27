@@ -75,22 +75,40 @@ export async function generateMetadata({
   const geo = geoPhrase(city, cityPrep);
   const isTwin = city === "polotsk" || city === "novopolotsk";
 
+  const twinTitle =
+    city === "polotsk"
+      ? "Автосервис Полоцк — Nexton | кондиционер, антикор, вебасто, кузов"
+      : "Автосервис Новополоцк — Nexton | кондиционер, антикор, вебасто, кузов";
+
   return {
     title: {
       absolute:
         city === "glubokoe"
           ? "Автосервис Глубокое — Nexton | кондиционер, вебасто, кузов"
-          : `Автосервис Nexton в ${geo}`,
+          : isTwin
+            ? twinTitle
+            : `Автосервис Nexton в ${geo}`,
     },
     description: isTwin
-      ? `СТО Nexton в ${cityData.name}: заправка автокондиционера, кузовной, антикор, вебасто, вибростенд. С 2010 года. Запись: +375 (29) 711-50-91`
+      ? `Автосервис Nexton в ${cityData.name}: заправка автокондиционера от 50 Br, антикор от 700 Br, ремонт вебасто, кузовной, вибростенд. Ул. Строительная 21в/3, Полоцк. С 2010. +375 (29) 711-50-91`
       : city === "glubokoe"
         ? "Автосервис Nexton для клиентов из Глубокого: заправка автокондиционера, вебасто, кузовной, антикор, радиаторы. Работы в Полоцке. +375 (29) 711-50-91"
         : `Автосервис Nexton для клиентов из ${cityGen}: климат, кузов и ходовая. Работы в Полоцке. Запись: +375 (29) 711-50-91`,
-    keywords: cityData.keywords,
+    keywords: [
+      ...cityData.keywords,
+      ...(isTwin
+        ? [
+            `СТО ${cityData.name}`,
+            `автоклимат ${cityData.name}`,
+            `детейлинг ${cityData.name}`,
+          ]
+        : []),
+    ],
     openGraph: {
-      title: `Автосервис Nexton в ${geo}`,
-      description: `Климат, кузов и ходовая в одном сервисе. С 2010 года.`,
+      title: isTwin ? twinTitle : `Автосервис Nexton в ${geo}`,
+      description: isTwin
+        ? `Заправка кондиционера, антикор, вебасто, кузовной в ${cityData.name}. +375 (29) 711-50-91`
+        : `Климат, кузов и ходовая в одном сервисе. С 2010 года.`,
       url: `https://nexton.vip/${city}`,
       images: [{ url: "/og-image.jpg", width: 1200, height: 630 }],
     },

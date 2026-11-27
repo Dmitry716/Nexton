@@ -31,25 +31,34 @@ export async function generateMetadata({
 
   const cityPrep = cityData.namePrepositional || cityData.name;
   const geo = geoPhrase(city, cityPrep);
+  const isTwin = city === "polotsk" || city === "novopolotsk";
   const rates = await getExchangeRates();
   const p1 = formatPriceAmount(700, cityData.currency, rates);
   const p2 = formatPriceAmount(1500, cityData.currency, rates);
   const p3 = formatPriceAmount(2500, cityData.currency, rates);
 
+  const title = isTwin
+    ? `Антикор ${cityData.name} — от ${p1} | Dinitrol, Noxudol | Nexton`
+    : `Антикоррозийная обработка в ${geo} — Dinitrol, Noxudol | Nexton`;
+
   return {
     title: {
-      absolute: `Антикоррозийная обработка в ${geo} — Dinitrol, Noxudol | Nexton`,
+      absolute: title,
     },
-    description: `Антикоррозийная обработка в ${geo}. 3 варианта: скрытые полости ${p1}, + днище ${p2}, с грунтованием ${p3}. Dinitrol, Noxudol. Nexton. +375297115091`,
+    description: isTwin
+      ? `Антикор в ${cityData.name}: скрытые полости ${p1}, + днище ${p2}, комплекс с грунтом ${p3}. Dinitrol, Noxudol. Гарантия до 3 лет. Ул. Строительная 21в/3. +375 (29) 711-50-91`
+      : `Антикоррозийная обработка в ${geo}. 3 варианта: скрытые полости ${p1}, + днище ${p2}, с грунтованием ${p3}. Dinitrol, Noxudol. Nexton. +375297115091`,
     keywords: landingKeywords(city, [
       "антикоррозийная обработка",
       "антикор",
       "антикор днища",
       "антикоррозийная обработка автомобиля",
-    ]).concat(["Dinitrol", "Noxudol"]),
+      "антикоррозийная обработка авто",
+      "антикор полоцк новополоцк",
+    ]).concat(["Dinitrol", "Noxudol", `антикор ${cityData.name}`]),
     openGraph: {
-      title: `Антикоррозийная обработка в ${geo} | Nexton`,
-      description: `Антикор в ${geo}: скрытые полости ${p1}, + днище ${p2}, с грунтованием ${p3}.`,
+      title,
+      description: `Антикор в ${isTwin ? cityData.name : geo}: скрытые полости ${p1}, + днище ${p2}, с грунтованием ${p3}.`,
       url: `https://nexton.vip/${city}/antikorrozijnaya-obrabotka`,
       images: [
         {
@@ -75,6 +84,7 @@ export default async function AntikorrozijnayaObrabotkaPage({
   const cityPrep = cityData.namePrepositional || cityData.name;
   const cityName = cityData.name;
   const geo = geoPhrase(city, cityPrep);
+  const isTwin = city === "polotsk" || city === "novopolotsk";
   const currency = cityData.currency;
   const rates = await getExchangeRates();
   const p1 = formatPriceAmount(700, currency, rates);
@@ -93,8 +103,8 @@ export default async function AntikorrozijnayaObrabotkaPage({
 
   const faqItems = [
     {
-      question: "Сколько стоит антикоррозийная обработка?",
-      answer: `Три фиксированных варианта: 1 — только скрытые полости — ${p1}; 2 — скрытые полости + антикор по днищу — ${p2}; 3 — грунтование + скрытые полости + антикор по днищу — ${p3}.`,
+      question: `Сколько стоит антикор в ${cityName}?`,
+      answer: `В Nexton три фиксированных варианта антикора для ${cityName}: скрытые полости — ${p1}; полости + днище — ${p2}; грунт + полости + днище — ${p3}.`,
     },
     {
       question: "Чем отличаются варианты?",
@@ -110,6 +120,11 @@ export default async function AntikorrozijnayaObrabotkaPage({
       question: "Какая гарантия на антикор?",
       answer:
         "До 3 лет при соблюдении рекомендаций и ежегодном осмотре покрытия.",
+    },
+    {
+      question: `Где делают антикор для ${cityName}?`,
+      answer:
+        "Работы выполняем в автосервисе Nexton в Полоцке, ул. Строительная 21в/3, блок 9, бокс 3. Принимаем авто из Полоцка и Новополоцка.",
     },
   ];
 
@@ -214,7 +229,9 @@ export default async function AntikorrozijnayaObrabotkaPage({
             id="main-title"
             className="text-3xl sm:text-4xl md:text-5xl font-bold text-black dark:text-white mb-3"
           >
-            Антикоррозийная обработка в {geo}
+            {isTwin
+              ? `Антикор ${cityName} — антикоррозийная обработка`
+              : `Антикоррозийная обработка в ${geo}`}
           </h1>
           <div className="overflow-x-auto mb-3">
             <table className="w-full min-w-[320px] text-sm sm:text-base border-collapse border border-gray-200 dark:border-gray-800">
@@ -296,20 +313,43 @@ export default async function AntikorrozijnayaObrabotkaPage({
         </div>
 
         <article className="prose prose-lg max-w-none dark:prose-invert mb-10">
-          <h2>Антикоррозийная обработка в {geo}: защита на годы</h2>
+          <h2>
+            {isTwin
+              ? `Антикоррозийная обработка в ${cityName}: защита на годы`
+              : `Антикоррозийная обработка в ${geo}: защита на годы`}
+          </h2>
           <p>
-            Зимой соль и реагенты ускоряют коррозию днища и арок. В{" "}
-            <Link
-              href={`/${city}`}
-              className="font-semibold text-[#1e3a5f] dark:text-[#7a9bcb] underline hover:no-underline"
-            >
-              Nexton в {geo}
-            </Link>{" "}
-            делаем антикор составами премиум-класса и озвучиваем смету до
-            начала работ. Адрес сервиса: Полоцк, ул. Строительная 21в/3.
-            {cityData.country === "BY"
-              ? " Обслуживаем Полоцк и Новополоцк."
-              : ` Обслуживаем клиентов из ${cityData.nameGenitive || cityData.name}.`}
+            Зимой соль и реагенты ускоряют коррозию днища и арок.{" "}
+            {isTwin ? (
+              <>
+                Ищете <strong>антикор {cityName}</strong>? В{" "}
+                <Link
+                  href={`/${city}`}
+                  className="font-semibold text-[#1e3a5f] dark:text-[#7a9bcb] underline hover:no-underline"
+                >
+                  автосервисе Nexton
+                </Link>{" "}
+                делаем антикоррозийную обработку составами Dinitrol и Noxudol:
+                скрытые полости, днище и арки. Смету озвучиваем до старта.
+                Адрес: Полоцк, ул. Строительная 21в/3 — удобно из Полоцка и
+                Новополоцка.
+              </>
+            ) : (
+              <>
+                В{" "}
+                <Link
+                  href={`/${city}`}
+                  className="font-semibold text-[#1e3a5f] dark:text-[#7a9bcb] underline hover:no-underline"
+                >
+                  Nexton в {geo}
+                </Link>{" "}
+                делаем антикор составами премиум-класса и озвучиваем смету до
+                начала работ. Адрес сервиса: Полоцк, ул. Строительная 21в/3.
+                {cityData.country === "BY"
+                  ? ` Обслуживаем клиентов из ${cityData.nameGenitive || cityData.name}.`
+                  : ` Обслуживаем клиентов из ${cityData.nameGenitive || cityData.name}.`}
+              </>
+            )}
           </p>
 
           <h3>Варианты антикора в {geo}</h3>

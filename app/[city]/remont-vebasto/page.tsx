@@ -24,21 +24,28 @@ export async function generateMetadata({
 
   const cityPrep = cityData.namePrepositional || cityData.name;
   const geo = geoPhrase(city, cityPrep);
+  const isTwin = city === "polotsk" || city === "novopolotsk";
+  const title = isTwin
+    ? `Ремонт вебасто ${cityData.name} — Webasto, Eberspacher | Nexton`
+    : `Ремонт вебасто в ${geo} — Webasto, Eberspacher, Планар | Nexton`;
 
   return {
     title: {
-      absolute: `Ремонт вебасто в ${geo} — Webasto, Eberspacher, Планар | Nexton`,
+      absolute: title,
     },
-    description: `Ремонт вебасто в ${geo}: диагностика, свечи, чистка камеры, блоки Webasto, Eberspacher, Планар, Бинар. Гарантия до 6 месяцев. Nexton. +375297115091`,
+    description: isTwin
+      ? `Ремонт вебасто в ${cityData.name}: диагностика, свечи, камера, блоки Webasto/Eberspacher/Планар. Гарантия до 6 мес. Ул. Строительная 21в/3. +375 (29) 711-50-91`
+      : `Ремонт вебасто в ${geo}: диагностика, свечи, чистка камеры, блоки Webasto, Eberspacher, Планар, Бинар. Гарантия до 6 месяцев. Nexton. +375297115091`,
     keywords: landingKeywords(city, [
       "ремонт вебасто",
       "ремонт Webasto",
       "вебасто",
       "диагностика вебасто",
       "ремонт автономных отопителей",
+      "ремонт webasto",
     ]),
     openGraph: {
-      title: `Ремонт вебасто в ${geo} | Nexton`,
+      title,
       description: `Ремонт Webasto, Eberspacher, Планар в ${geo}. Гарантия до 6 месяцев.`,
       url: `https://nexton.vip/${city}/remont-vebasto`,
       images: [{ url: "/og-image.jpg", width: 1200, height: 630 }],

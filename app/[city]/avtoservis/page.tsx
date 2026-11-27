@@ -36,21 +36,27 @@ export async function generateMetadata({
   const cityPrep = cityData.namePrepositional || cityData.name;
   const geo = geoPhrase(city, cityPrep);
 
-  // City hub owns «автосервис {city}»; this page is a services catalog.
   const isPrimaryMarket = city === "polotsk" || city === "novopolotsk";
+  const title = isPrimaryMarket
+    ? `Автосервис ${cityData.name} — услуги Nexton | климат, кузов, ходовая`
+    : `Услуги автосервиса Nexton в ${geo}`;
 
   return {
     title: {
-      absolute: `Услуги автосервиса Nexton в ${geo}`,
+      absolute: title,
     },
-    description: `Каталог услуг автосервиса Nexton в ${geo}: климат, кузов, ходовая, антикор, вебасто. С 2010 года. +375297115091`,
+    description: isPrimaryMarket
+      ? `Автосервис ${cityData.name}: заправка кондиционера, антикор, вебасто, кузовной, вибростенд. Каталог услуг Nexton. +375 (29) 711-50-91`
+      : `Каталог услуг автосервиса Nexton в ${geo}: климат, кузов, ходовая, антикор, вебасто. С 2010 года. +375297115091`,
     keywords: landingKeywords(city, [
+      "автосервис",
+      "СТО",
       "услуги автосервиса",
-      "СТО услуги",
+      "автоклимат",
       "ремонт авто каталог",
     ]),
     openGraph: {
-      title: `Услуги автосервиса Nexton в ${geo}`,
+      title,
       description: `Каталог услуг: климат, кузов и ходовая в ${geo}.`,
       url: `https://nexton.vip/${city}/avtoservis`,
       images: [{ url: "/og-image.jpg", width: 1200, height: 630 }],

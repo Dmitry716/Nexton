@@ -24,12 +24,18 @@ export async function generateMetadata({
 
   const cityPrep = cityData.namePrepositional || cityData.name;
   const geo = geoPhrase(city, cityPrep);
+  const isTwin = city === "polotsk" || city === "novopolotsk";
+  const title = isTwin
+    ? `Кузовной ремонт ${cityData.name} — покраска авто, PDR | Nexton`
+    : `Кузовной ремонт в ${geo} — покраска авто, рихтовка, PDR | Nexton`;
 
   return {
     title: {
-      absolute: `Кузовной ремонт в ${geo} — покраска авто, рихтовка, PDR | Nexton`,
+      absolute: title,
     },
-    description: `Кузовной ремонт и покраска авто в ${geo}: стапель, PDR, споттер, алюминий. Авто до 15 лет. Гарантия 12 месяцев. Nexton. +375 (29) 711-50-91`,
+    description: isTwin
+      ? `Кузовной ремонт и покраска авто в ${cityData.name}: стапель, PDR, споттер, рихтовка. Гарантия 12 месяцев. Ул. Строительная 21в/3. +375 (29) 711-50-91`
+      : `Кузовной ремонт и покраска авто в ${geo}: стапель, PDR, споттер, алюминий. Авто до 15 лет. Гарантия 12 месяцев. Nexton. +375 (29) 711-50-91`,
     keywords: landingKeywords(city, [
       "кузовной ремонт",
       "покраска авто",
@@ -42,7 +48,7 @@ export async function generateMetadata({
       "стапель",
     ]),
     openGraph: {
-      title: `Кузовной ремонт в ${geo} | Nexton`,
+      title,
       description: `Кузовной ремонт в ${geo}: геометрия, PDR, покраска. Гарантия 12 месяцев.`,
       url: `https://nexton.vip/${city}/kuzovnoy-remont`,
       images: [{ url: "/og-image.jpg", width: 1200, height: 630 }],
