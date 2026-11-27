@@ -71,6 +71,9 @@ export const metadata: Metadata = {
     "диагностика подвески",
     "автоклимат Полоцк",
   ],
+  alternates: {
+    canonical: "https://nexton.vip",
+  },
   openGraph: {
     title: "Автосервис Полоцк — кондиционер от 50 Br, антикор от 700 | Nexton",
     description:

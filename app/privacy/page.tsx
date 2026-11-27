@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   title: "Политика конфиденциальности и cookies",
   description:
     "Политика обработки персональных данных и использования файлов cookie в автосервисе Nexton (Полоцк, Новополоцк).",
+  alternates: { canonical: "https://nexton.vip/privacy" },
 };
 
 export default function PrivacyPage() {

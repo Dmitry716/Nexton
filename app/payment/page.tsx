@@ -9,6 +9,7 @@ export const metadata: Metadata = {
     "Способы оплаты в автосервисе Nexton: карты, безналичный расчёт, работа с юридическими лицами. Все документы предоставляются.",
   keywords:
     "оплата картой, безналичный расчёт, Visa, MasterCard, Белкарт, МИР, оплата автосервиса Полоцк",
+  alternates: { canonical: "https://nexton.vip/payment" },
 };
 
 export default function PaymentPage() {

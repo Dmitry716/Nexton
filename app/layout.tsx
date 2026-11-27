@@ -35,9 +35,6 @@ export const metadata: Metadata = {
     "Nexton Полоцк Новополоцк",
   ],
   metadataBase: new URL("https://nexton.vip"),
-  alternates: {
-    canonical: "/",
-  },
   openGraph: {
     title: "Автосервис Nexton в Полоцке и Новополоцке",
     description:

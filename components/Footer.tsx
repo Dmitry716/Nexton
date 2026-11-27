@@ -45,7 +45,7 @@ export default function Footer() {
     // 👇 ЗАКОММЕНТИРОВАТЬ ЭТИ 2 СТРОКИ
     {
       name: "Обслуживание и ремонт пневмосистем",
-      href: "/usluga/obsluzhivanie-remont-pnevmosistem",
+      href: "/polotsk/usluga/obsluzhivanie-remont-pnevmosistem",
     },
     { name: "Ремонт автопластика", href: "/#plastik" },
     { name: "Кузовной ремонт", href: "/polotsk/kuzovnoy-remont" },
@@ -55,7 +55,10 @@ export default function Footer() {
       href: "/polotsk/antikorrozijnaya-obrabotka",
     },
     { name: "Ремонт китайских авто", href: "/polotsk/remont-kitayskih-avto" },
-    { name: "Диагностика подвески", href: "/#diagnostika_podveski" },
+    {
+      name: "Диагностика подвески",
+      href: "/polotsk/usluga/diagnostika-podveski-vibrostend",
+    },
   ];
 
   return (

@@ -243,7 +243,7 @@ export const articles: Article[] = [
         <li>🤧 Ухудшение самочувствия водителя и пассажиров</li>
       </ul>
 
-      <p>В <a href="/polotsk" class="font-semibold text-[#1e3a5f] dark:text-[#7a9bcb] underline hover:no-underline">Nexton в Полоцке</a> мы не только заменяем фильтры, но и проводим полную <a href="/polotsk/usluga/diagnostika-kondicionera" class="font-semibold text-[#1e3a5f] dark:text-[#7a9bcb] underline hover:no-underline">диагностику автокондиционера</a>.</p>
+      <p>В <a href="/polotsk" class="font-semibold text-[#1e3a5f] dark:text-[#7a9bcb] underline hover:no-underline">Nexton в Полоцке</a> мы не только заменяем фильтры, но и проводим <a href="/polotsk/usluga/remont-kondicionera-utechki" class="font-semibold text-[#1e3a5f] dark:text-[#7a9bcb] underline hover:no-underline">поиск утечек и ремонт автокондиционера</a>.</p>
     `,
   },
 

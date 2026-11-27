@@ -19,52 +19,32 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
-      // ===== РЕДИРЕКТЫ ДЛЯ ПНЕВМОСИСТЕМ (НА ГЛАВНУЮ) =====
-      // {
-      //   source: "/:city/usluga/obsluzhivanie-remont-pnevmosistem",
-      //   destination: "/",
-      //   permanent: true,
-      // },
-      // {
-      //   source: "/:city/usluga/remont-pnevmoballonov",
-      //   destination: "/",
-      //   permanent: true,
-      // },
-      // {
-      //   source: "/:city/usluga/remont-pnevmostoek",
-      //   destination: "/",
-      //   permanent: true,
-      // },
-      // {
-      //   source: "/:city/usluga/remont-pnevmo-podushek",
-      //   destination: "/",
-      //   permanent: true,
-      // },
-      // // Без города
-      // {
-      //   source: "/usluga/obsluzhivanie-remont-pnevmosistem",
-      //   destination: "/",
-      //   permanent: true,
-      // },
-      // {
-      //   source: "/usluga/remont-pnevmoballonov",
-      //   destination: "/",
-      //   permanent: true,
-      // },
-      // {
-      //   source: "/usluga/remont-pnevmostoek",
-      //   destination: "/",
-      //   permanent: true,
-      // },
-      // {
-      //   source: "/usluga/remont-pnevmo-podushek",
-      //   destination: "/",
-      //   permanent: true,
-      // },
-      // ===== РЕДИРЕКТ ДЛЯ КУЗОВНЫХ РАБОТ =====
+      // Старые URL без города → каноникал Полоцк (301/308, не 307)
+      {
+        source: "/usluga/:slug",
+        destination: "/polotsk/usluga/:slug",
+        permanent: true,
+      },
+      // Удалённый слаг → живая услуга (убирает 404 из Coverage)
+      {
+        source: "/:city/usluga/diagnostika-kondicionera",
+        destination: "/:city/usluga/remont-kondicionera-utechki",
+        permanent: true,
+      },
+      {
+        source: "/usluga/diagnostika-kondicionera",
+        destination: "/polotsk/usluga/remont-kondicionera-utechki",
+        permanent: true,
+      },
+      // Опечатка / старый слаг кузовного
       {
         source: "/:city/kuzovnye-remont",
         destination: "/:city/kuzovnoy-remont",
+        permanent: true,
+      },
+      {
+        source: "/kuzovnye-remont",
+        destination: "/polotsk/kuzovnoy-remont",
         permanent: true,
       },
     ];

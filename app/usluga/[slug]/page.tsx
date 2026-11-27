@@ -1,11 +1,11 @@
-import { redirect } from "next/navigation";
+import { permanentRedirect, notFound } from "next/navigation";
 import { services } from "@/data/services";
-import { notFound } from "next/navigation";
 
 interface ServicePageProps {
   params: Promise<{ slug: string }>;
 }
 
+/** Fallback, если next.config redirect не сработал — только 308. */
 export default async function ServicePage({ params }: ServicePageProps) {
   const { slug } = await params;
   const service = services.find((s) => s.slug === slug);
@@ -14,6 +14,5 @@ export default async function ServicePage({ params }: ServicePageProps) {
     notFound();
   }
 
-  // Редирект на Полоцк (город по умолчанию)
-  redirect(`/polotsk/usluga/${slug}`);
+  permanentRedirect(`/polotsk/usluga/${slug}`);
 }

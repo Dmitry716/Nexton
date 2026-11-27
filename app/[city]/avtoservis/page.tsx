@@ -70,11 +70,17 @@ export async function generateMetadata({
       url: `https://nexton.vip/${city}/avtoservis`,
       images: [{ url: "/og-image.jpg", width: 1200, height: 630 }],
     },
-    alternates: {
-      canonical: isPrimaryMarket
-        ? `https://nexton.vip/${city}`
-        : `https://nexton.vip/${city}/avtoservis`,
-    },
+    // Twin: каталог = дубль хаба города → canonical на хаб, не индексируем
+    ...(isPrimaryMarket
+      ? {
+          robots: { index: false, follow: true },
+          alternates: { canonical: `https://nexton.vip/${city}` },
+        }
+      : {
+          alternates: {
+            canonical: `https://nexton.vip/${city}/avtoservis`,
+          },
+        }),
   };
 }
 
