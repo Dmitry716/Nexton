@@ -33,8 +33,8 @@ export async function generateMetadata({
   const isMajor = isTwinCity(city) || isMajorByGeo(city);
   const title = isMajor
     ? city === "minsk"
-      ? `Автокондиционеры для Минска — заправка от 50 Br | Nexton в Полоцке`
-      : `Автокондиционеры ${cityData.name} — заправка от 50 Br, ремонт | Nexton`
+      ? `Заправка и ремонт автокондиционера для Минска | Nexton в Полоцке`
+      : `Заправка и ремонт автокондиционера в ${cityData.name} | Nexton`
     : `Заправка и ремонт автокондиционеров в ${geo} | Nexton`;
 
   return {
