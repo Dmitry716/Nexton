@@ -3,6 +3,12 @@ import { cities } from "@/data/cities";
 import { detailingServices, detailingCitySlugs } from "@/data/detailing";
 import { articles } from "@/app/blog/data/articles";
 import { isTwinCity } from "@/lib/seo-geo";
+import {
+  categoryLandingHref,
+  detailingCityHref,
+  detailingServiceHref,
+  uslugaHref,
+} from "@/lib/paths";
 import type { MetadataRoute } from "next";
 
 const BASE_URL = "https://nexton.vip";
@@ -33,9 +39,30 @@ const ANTIKOR_TIER_SLUGS = new Set([
 ]);
 
 function cityPriority(slug: string): number {
-  if (slug === "polotsk" || slug === "novopolotsk") return 0.95;
-  if (slug === "vitebsk" || slug === "minsk") return 0.85;
-  return 0.75;
+  // Домашний рынок выше дальнего GEO — crawl budget на twin
+  if (slug === "polotsk" || slug === "novopolotsk") return 1.0;
+  if (
+    slug === "vitebsk" ||
+    slug === "minsk" ||
+    slug === "brest" ||
+    slug === "grodno" ||
+    slug === "gomel" ||
+    slug === "mogilev" ||
+    slug === "orsha" ||
+    slug === "glubokoe"
+  )
+    return 0.7;
+  if (
+    slug === "riga" ||
+    slug === "vilnius" ||
+    slug === "kaunas" ||
+    slug === "daugavpils" ||
+    slug === "pskov" ||
+    slug === "smolensk" ||
+    slug === "velikie-luki"
+  )
+    return 0.4;
+  return 0.55;
 }
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -46,7 +73,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: BASE_URL,
       lastModified,
       changeFrequency: "daily",
-      priority: 1.0,
+      // Чуть ниже twin-хабов: «автосервис Полоцк» → /polotsk
+      priority: 0.9,
     },
     {
       url: `${BASE_URL}/privacy`,
@@ -99,7 +127,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     cities
       .filter((city) => !(opts?.skipTwin && isTwinCity(city.slug)))
       .map((city) => ({
-        url: `${BASE_URL}/${city.slug}/${path}`,
+        url: `${BASE_URL}${categoryLandingHref(city.slug, path)}`,
         lastModified,
         changeFrequency: "weekly" as const,
         priority:
@@ -126,7 +154,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
           ? -0.15
           : 0;
       cityServicePages.push({
-        url: `${BASE_URL}/${city.slug}/usluga/${service.slug}`,
+        url: `${BASE_URL}${uslugaHref(city.slug, service.slug)}`,
         lastModified,
         changeFrequency: "weekly",
         priority: Math.max(0.3, Math.min(0.95, base - 0.15 + boost)),
@@ -134,31 +162,23 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }
   }
 
-  const detailingHubPages: MetadataRoute.Sitemap = [
-    {
-      url: `${BASE_URL}/detailing`,
-      lastModified,
-      changeFrequency: "weekly" as const,
-      priority: 0.95,
-    },
-  ];
-
   const detailingCityPages: MetadataRoute.Sitemap =
     detailingCitySlugs.flatMap((slug) => {
       const city = cities.find((c) => c.slug === slug);
       if (!city) return [];
+      const twin = slug === "polotsk" || slug === "novopolotsk";
       return [
         {
-          url: `${BASE_URL}/detailing/${slug}`,
+          url: `${BASE_URL}${detailingCityHref(slug)}`,
           lastModified,
           changeFrequency: "weekly" as const,
-          priority: 0.9,
+          priority: twin ? 1.0 : 0.75,
         },
         ...detailingServices.map((service) => ({
-          url: `${BASE_URL}/detailing/${slug}/${service.slug}`,
+          url: `${BASE_URL}${detailingServiceHref(slug, service.slug)}`,
           lastModified,
           changeFrequency: "weekly" as const,
-          priority: 0.85,
+          priority: twin ? 0.95 : 0.7,
         })),
       ];
     });
@@ -175,7 +195,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...acPages,
     ...avtoservisPages,
     ...cityServicePages,
-    ...detailingHubPages,
     ...detailingCityPages,
   ];
 }

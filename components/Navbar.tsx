@@ -25,28 +25,31 @@ export default function Navbar() {
 
   // Убрали "Услуги", так как теперь за это отвечает MegaMenu
   const desktopItems = [
-    { name: "Кузовной ремонт", href: "/polotsk/kuzovnoy-remont" },
+    { name: "Полоцк", href: "/polotsk" },
+    { name: "Кузовной", href: "/kuzovnoy-remont" },
     { name: "Детейлинг", href: "/detailing" },
-    { name: "Кондиционер", href: "/polotsk/avtokondicionery" },
-    { name: "Вебасто", href: "/polotsk/remont-vebasto" },
-    { name: "Китайские авто", href: "/polotsk/remont-kitayskih-avto" },
-    { name: "Антикор", href: "/polotsk/antikorrozijnaya-obrabotka" },
+    { name: "Кондиционер", href: "/avtokondicionery" },
+    { name: "Вебасто", href: "/remont-vebasto" },
+    { name: "Антикор", href: "/antikorrozijnaya-obrabotka" },
     { name: "Блог", href: "/blog" },
     { name: "Контакты", href: "/#contacts" },
   ];
 
   const mobileItems = [
     { name: "Главная", href: "/" },
+    { name: "Автосервис Полоцк", href: "/polotsk" },
+    { name: "Автосервис Новополоцк", href: "/novopolotsk" },
     { name: "Услуги", href: "/#services" },
-    { name: "Кузовной ремонт", href: "/polotsk/kuzovnoy-remont" },
-    { name: "Детейлинг", href: "/detailing" },
-    { name: "Автокондиционеры", href: "/polotsk/avtokondicionery" },
-    { name: "Ремонт вебасто", href: "/polotsk/remont-vebasto" },
-    { name: "Китайские авто", href: "/polotsk/remont-kitayskih-avto" },
+    { name: "Кузовной ремонт", href: "/kuzovnoy-remont" },
+    { name: "Детейлинг Полоцк", href: "/detailing" },
+    { name: "Автокондиционеры", href: "/avtokondicionery" },
+    { name: "Ремонт вебасто", href: "/remont-vebasto" },
+    { name: "Китайские авто", href: "/remont-kitayskih-avto" },
     {
       name: "Антикоррозийная обработка",
-      href: "/polotsk/antikorrozijnaya-obrabotka",
+      href: "/antikorrozijnaya-obrabotka",
     },
+    { name: "Вибростенд", href: "/usluga/diagnostika-podveski-vibrostend" },
     { name: "Блог", href: "/blog" },
     { name: "О нас", href: "/#about" },
     { name: "Контакты", href: "/#contacts" },

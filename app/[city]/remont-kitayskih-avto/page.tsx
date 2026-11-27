@@ -6,6 +6,7 @@ import { Car, Wrench, ScanSearch, Hammer } from "lucide-react";
 import type { Metadata } from "next";
 import ReviewsSection from "@/components/ReviewsSection";
 import { geoPhrase, landingKeywords } from "@/lib/seo-geo";
+import { categoryLandingHref, uslugaHref } from "@/lib/paths";
 
 interface PageProps {
   params: Promise<{ city: string }>;
@@ -41,11 +42,11 @@ export async function generateMetadata({
     openGraph: {
       title: `Ремонт китайских автомобилей в ${geo} | Nexton`,
       description: `Диагностика и ремонт бензиновых Geely, Chery, Haval в ${geo}.`,
-      url: `https://nexton.vip/${city}/remont-kitayskih-avto`,
+      url: `https://nexton.vip${categoryLandingHref(city, "remont-kitayskih-avto")}`,
       images: [{ url: "/og-image.jpg", width: 1200, height: 630 }],
     },
     alternates: {
-      canonical: `https://nexton.vip/${city}/remont-kitayskih-avto`,
+      canonical: `https://nexton.vip${categoryLandingHref(city, "remont-kitayskih-avto")}`,
     },
   };
 }
@@ -253,7 +254,7 @@ export default async function RemontKitayskihAvtoPage({ params }: PageProps) {
             <li>
               <strong>
                 <Link
-                  href={`/${city}/usluga/remont-kitayskih-avtomobiley`}
+                  href={uslugaHref(city, "remont-kitayskih-avtomobiley")}
                   className="text-[#1e3a5f] dark:text-[#7a9bcb] underline hover:no-underline"
                 >
                   Комплексный ремонт китайских авто
@@ -264,7 +265,7 @@ export default async function RemontKitayskihAvtoPage({ params }: PageProps) {
             <li>
               <strong>
                 <Link
-                  href={`/${city}/usluga/diagnostika-kitayskogo-avto`}
+                  href={uslugaHref(city, "diagnostika-kitayskogo-avto")}
                   className="text-[#1e3a5f] dark:text-[#7a9bcb] underline hover:no-underline"
                 >
                   Компьютерная диагностика
@@ -275,7 +276,7 @@ export default async function RemontKitayskihAvtoPage({ params }: PageProps) {
             <li>
               <strong>
                 <Link
-                  href={`/${city}/usluga/vosstanovlenie-kitayskogo-avto`}
+                  href={uslugaHref(city, "vosstanovlenie-kitayskogo-avto")}
                   className="text-[#1e3a5f] dark:text-[#7a9bcb] underline hover:no-underline"
                 >
                   Восстановление после ДТП
@@ -286,7 +287,7 @@ export default async function RemontKitayskihAvtoPage({ params }: PageProps) {
             <li>
               <strong>
                 <Link
-                  href={`/${city}/usluga/remont-dvigatelya-hodovoy-kitayskogo-avto`}
+                  href={uslugaHref(city, "remont-dvigatelya-hodovoy-kitayskogo-avto")}
                   className="text-[#1e3a5f] dark:text-[#7a9bcb] underline hover:no-underline"
                 >
                   Двигатель и ходовая
@@ -334,7 +335,7 @@ export default async function RemontKitayskihAvtoPage({ params }: PageProps) {
               return (
                 <Link
                   key={service.id}
-                  href={`/${city}/usluga/${service.slug}`}
+                  href={uslugaHref(city, service.slug)}
                   className="group block rounded-2xl border-2 border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-950 p-6 hover:border-[#1e3a5f] dark:hover:border-[#7a9bcb] hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
                   role="listitem"
                   aria-label={`Подробнее об услуге: ${service.name}`}

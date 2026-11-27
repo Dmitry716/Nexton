@@ -23,11 +23,11 @@ export default function Footer() {
     { name: "Автосервис Глубокое", href: "/glubokoe" },
     { name: "Услуги", href: "/#services" },
     { name: "О нас", href: "/#about" },
-    { name: "Кузовной ремонт", href: "/polotsk/kuzovnoy-remont" },
-    { name: "Детейлинг", href: "/detailing" },
-    { name: "Ремонт вебасто", href: "/polotsk/remont-vebasto" },
-    { name: "Китайские авто", href: "/polotsk/remont-kitayskih-avto" },
-    { name: "Антикоррозийная обработка", href: "/polotsk/antikorrozijnaya-obrabotka" },
+    { name: "Кузовной ремонт", href: "/kuzovnoy-remont" },
+    { name: "Детейлинг Полоцк", href: "/detailing" },
+    { name: "Ремонт вебасто", href: "/remont-vebasto" },
+    { name: "Китайские авто", href: "/remont-kitayskih-avto" },
+    { name: "Антикоррозийная обработка", href: "/antikorrozijnaya-obrabotka" },
     { name: "Блог", href: "/blog" },
     { name: "Контакты", href: "/#contacts" },
     { name: "Оплата", href: "/payment" },
@@ -35,29 +35,34 @@ export default function Footer() {
   ];
 
   const services = [
-    { name: "Автокондиционеры", href: "/polotsk/avtokondicionery" },
-    { name: "Ремонт вебасто", href: "/polotsk/remont-vebasto" },
-    { name: "Ремонт радиаторов", href: "/#radiatory" },
+    { name: "Автокондиционеры", href: "/avtokondicionery" },
+    { name: "Ремонт вебасто", href: "/remont-vebasto" },
+    {
+      name: "Ремонт радиаторов",
+      href: "/usluga/remont-radiatora-ohlazhdeniya",
+    },
     {
       name: "Ремонт радиаторов и топливных баков для грузовиков",
-      href: "/#gruzovye",
+      href: "/usluga/remont-radiatora-gruzovika",
     },
-    // 👇 ЗАКОММЕНТИРОВАТЬ ЭТИ 2 СТРОКИ
     {
       name: "Обслуживание и ремонт пневмосистем",
-      href: "/polotsk/usluga/obsluzhivanie-remont-pnevmosistem",
+      href: "/usluga/obsluzhivanie-remont-pnevmosistem",
     },
-    { name: "Ремонт автопластика", href: "/#plastik" },
-    { name: "Кузовной ремонт", href: "/polotsk/kuzovnoy-remont" },
-    { name: "Детейлинг", href: "/detailing" },
+    {
+      name: "Ремонт автопластика",
+      href: "/usluga/remont-bampera",
+    },
+    { name: "Кузовной ремонт", href: "/kuzovnoy-remont" },
+    { name: "Детейлинг Полоцк", href: "/detailing" },
     {
       name: "Антикоррозийная обработка",
-      href: "/polotsk/antikorrozijnaya-obrabotka",
+      href: "/antikorrozijnaya-obrabotka",
     },
-    { name: "Ремонт китайских авто", href: "/polotsk/remont-kitayskih-avto" },
+    { name: "Ремонт китайских авто", href: "/remont-kitayskih-avto" },
     {
       name: "Диагностика подвески",
-      href: "/polotsk/usluga/diagnostika-podveski-vibrostend",
+      href: "/usluga/diagnostika-podveski-vibrostend",
     },
   ];
 

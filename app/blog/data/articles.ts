@@ -53,7 +53,7 @@ export const articles: Article[] = [
     content: `
       <h1>Как понять, что пора заправлять автокондиционер</h1>
       
-      <p>Заправка автокондиционера — сезонная услуга, но «просто долить фреон» без диагностики часто вредно. Ниже — признаки, этапы работ и когда ехать в сервис. Запись на услугу: <a href="/polotsk/usluga/zapravka-kondicionera" class="font-semibold text-[#1e3a5f] dark:text-[#7a9bcb] underline hover:no-underline">заправка автокондиционера в Полоцке</a>.</p>
+      <p>Заправка автокондиционера — сезонная услуга, но «просто долить фреон» без диагностики часто вредно. Ниже — признаки, этапы работ и когда ехать в сервис. Запись на услугу: <a href="/usluga/zapravka-kondicionera" class="font-semibold text-[#1e3a5f] dark:text-[#7a9bcb] underline hover:no-underline">заправка автокондиционера в Полоцке</a>.</p>
 
       <h2>Как понять, что автокондиционер пора заправлять?</h2>
       <p>Основные признаки того, что ваш автокондиционер нуждается в заправке:</p>
@@ -92,7 +92,7 @@ export const articles: Article[] = [
       <div class="bg-blue-50 dark:bg-gray-800 p-4 rounded-lg my-4 border-l-4 border-[#1e3a5f] dark:border-[#7a9bcb]">
         <p class="font-semibold text-[#1e3a5f] dark:text-[#7a9bcb]">💡 Нужна заправка автокондиционера?</p>
         <p class="text-gray-700 dark:text-gray-300">
-          <a href="/polotsk/usluga/zapravka-kondicionera" class="font-semibold text-[#1e3a5f] dark:text-[#7a9bcb] underline hover:no-underline">Заправка автокондиционера в Полоцке</a> — профессионально, с гарантией качества.
+          <a href="/usluga/zapravka-kondicionera" class="font-semibold text-[#1e3a5f] dark:text-[#7a9bcb] underline hover:no-underline">Заправка автокондиционера в Полоцке</a> — профессионально, с гарантией качества.
         </p>
       </div>
     `,
@@ -172,7 +172,7 @@ export const articles: Article[] = [
       <div class="bg-blue-50 dark:bg-gray-800 p-4 rounded-lg my-4 border-l-4 border-[#1e3a5f] dark:border-[#7a9bcb]">
         <p class="font-semibold text-[#1e3a5f] dark:text-[#7a9bcb]">🔧 Нужен ремонт автокондиционера?</p>
         <p class="text-gray-700 dark:text-gray-300">
-          <a href="/polotsk/usluga/remont-kondicionera-utechki" class="font-semibold text-[#1e3a5f] dark:text-[#7a9bcb] underline hover:no-underline">Ремонт утечек автокондиционера в Полоцке</a> — найдём и устраним любую утечку с гарантией.
+          <a href="/usluga/remont-kondicionera-utechki" class="font-semibold text-[#1e3a5f] dark:text-[#7a9bcb] underline hover:no-underline">Ремонт утечек автокондиционера в Полоцке</a> — найдём и устраним любую утечку с гарантией.
         </p>
       </div>
     `,
@@ -243,7 +243,7 @@ export const articles: Article[] = [
         <li>🤧 Ухудшение самочувствия водителя и пассажиров</li>
       </ul>
 
-      <p>В <a href="/polotsk" class="font-semibold text-[#1e3a5f] dark:text-[#7a9bcb] underline hover:no-underline">Nexton в Полоцке</a> мы не только заменяем фильтры, но и проводим <a href="/polotsk/usluga/remont-kondicionera-utechki" class="font-semibold text-[#1e3a5f] dark:text-[#7a9bcb] underline hover:no-underline">поиск утечек и ремонт автокондиционера</a>.</p>
+      <p>В <a href="/polotsk" class="font-semibold text-[#1e3a5f] dark:text-[#7a9bcb] underline hover:no-underline">Nexton в Полоцке</a> мы не только заменяем фильтры, но и проводим <a href="/usluga/remont-kondicionera-utechki" class="font-semibold text-[#1e3a5f] dark:text-[#7a9bcb] underline hover:no-underline">поиск утечек и ремонт автокондиционера</a>.</p>
     `,
   },
 
@@ -292,17 +292,17 @@ export const articles: Article[] = [
       <h3>1. Утечка фреона</h3>
       <p>Самая частая причина. Даже микротрещина в системе приводит к потере хладагента. Без фреона автокондиционер не может охлаждать воздух.</p>
       <p><strong>Признаки:</strong> автокондиционер дует теплым воздухом, компрессор часто включается и выключается.</p>
-      <p><strong>Решение:</strong> <a href="/polotsk/usluga/zapravka-kondicionera" class="font-semibold text-[#1e3a5f] dark:text-[#7a9bcb] underline hover:no-underline">Заправка автокондиционера в Полоцке</a> после устранения утечки.</p>
+      <p><strong>Решение:</strong> <a href="/usluga/zapravka-kondicionera" class="font-semibold text-[#1e3a5f] dark:text-[#7a9bcb] underline hover:no-underline">Заправка автокондиционера в Полоцке</a> после устранения утечки.</p>
 
       <h3>2. Неисправность компрессора</h3>
       <p>Компрессор — сердце системы. При его выходе из строя циркуляция фреона прекращается. Часто ломается из-за недостатка масла или износа.</p>
       <p><strong>Признаки:</strong> посторонние шумы при включении, отсутствие охлаждения.</p>
-      <p><strong>Решение:</strong> <a href="/polotsk/usluga/zamena-kompressora" class="font-semibold text-[#1e3a5f] dark:text-[#7a9bcb] underline hover:no-underline">Замена компрессора в Полоцке</a> с промывкой системы.</p>
+      <p><strong>Решение:</strong> <a href="/usluga/zamena-kompressora" class="font-semibold text-[#1e3a5f] dark:text-[#7a9bcb] underline hover:no-underline">Замена компрессора в Полоцке</a> с промывкой системы.</p>
 
       <h3>3. Забитый радиатор автокондиционера</h3>
       <p>Грязь, пыль, насекомые забивают соты радиатора, ухудшая теплообмен. Автокондиционер не может отводить тепло, и система перегревается.</p>
       <p><strong>Признаки:</strong> автокондиционер хуже охлаждает, вентилятор работает постоянно.</p>
-      <p><strong>Решение:</strong> <a href="/polotsk/usluga/promyvka-sistemy" class="font-semibold text-[#1e3a5f] dark:text-[#7a9bcb] underline hover:no-underline">Промывка системы в Полоцке</a> и чистка радиатора.</p>
+      <p><strong>Решение:</strong> <a href="/usluga/promyvka-sistemy" class="font-semibold text-[#1e3a5f] dark:text-[#7a9bcb] underline hover:no-underline">Промывка системы в Полоцке</a> и чистка радиатора.</p>
 
       <h3>4. Неисправность вентилятора</h3>
       <p>Вентилятор не обдувает радиатор, что приводит к перегреву системы. Без обдува радиатор не может отдавать тепло.</p>
@@ -400,7 +400,7 @@ export const articles: Article[] = [
       <div class="bg-green-50 dark:bg-gray-800 p-4 rounded-lg my-4 border-l-4 border-[#1e3a5f] dark:border-[#7a9bcb]">
         <p class="font-semibold text-[#1e3a5f] dark:text-[#7a9bcb]">🔧 Ремонт вебасто в Полоцке</p>
         <p class="text-gray-700 dark:text-gray-300">
-          <a href="/polotsk/remont-vebasto" class="font-semibold text-[#1e3a5f] dark:text-[#7a9bcb] underline hover:no-underline">Ремонт вебасто в Полоцке</a> — диагностика и восстановление Webasto с гарантией до 6 месяцев. Также см. <a href="/polotsk/usluga/remont-otopiteley" class="font-semibold text-[#1e3a5f] dark:text-[#7a9bcb] underline hover:no-underline">услугу ремонта отопителей</a>.
+          <a href="/remont-vebasto" class="font-semibold text-[#1e3a5f] dark:text-[#7a9bcb] underline hover:no-underline">Ремонт вебасто в Полоцке</a> — диагностика и восстановление Webasto с гарантией до 6 месяцев. Также см. <a href="/usluga/remont-otopiteley" class="font-semibold text-[#1e3a5f] dark:text-[#7a9bcb] underline hover:no-underline">услугу ремонта отопителей</a>.
         </p>
       </div>
     `,
@@ -477,7 +477,7 @@ export const articles: Article[] = [
       <div class="bg-blue-50 dark:bg-gray-800 p-4 rounded-lg my-4 border-l-4 border-[#1e3a5f] dark:border-[#7a9bcb]">
         <p class="font-semibold text-[#1e3a5f] dark:text-[#7a9bcb]">💡 Диагностика Webasto</p>
         <p class="text-gray-700 dark:text-gray-300">
-          <a href="/polotsk/usluga/diagnostika-otopiteley" class="font-semibold text-[#1e3a5f] dark:text-[#7a9bcb] underline hover:no-underline">Диагностика отопителей в Полоцке</a> — точное определение неисправности за 30-60 минут.
+          <a href="/usluga/diagnostika-otopiteley" class="font-semibold text-[#1e3a5f] dark:text-[#7a9bcb] underline hover:no-underline">Диагностика отопителей в Полоцке</a> — точное определение неисправности за 30-60 минут.
         </p>
       </div>
     `,
@@ -551,7 +551,7 @@ export const articles: Article[] = [
       <div class="bg-red-50 dark:bg-gray-800 p-4 rounded-lg my-4 border-l-4 border-[#1e3a5f] dark:border-[#7a9bcb]">
         <p class="font-semibold text-[#1e3a5f] dark:text-[#7a9bcb]">⚠️ Важно!</p>
         <p class="text-gray-700 dark:text-gray-300">
-          <a href="/polotsk/usluga/remont-radiatora-pechki" class="font-semibold text-[#1e3a5f] dark:text-[#7a9bcb] underline hover:no-underline">Ремонт радиатора печки в Полоцке</a> — не откладывайте ремонт, чтобы не остаться без тепла зимой.
+          <a href="/usluga/remont-radiatora-pechki" class="font-semibold text-[#1e3a5f] dark:text-[#7a9bcb] underline hover:no-underline">Ремонт радиатора печки в Полоцке</a> — не откладывайте ремонт, чтобы не остаться без тепла зимой.
         </p>
       </div>
     `,
@@ -629,7 +629,7 @@ export const articles: Article[] = [
       <div class="bg-red-50 dark:bg-gray-800 p-4 rounded-lg my-4 border-l-4 border-[#1e3a5f] dark:border-[#7a9bcb]">
         <p class="font-semibold text-[#1e3a5f] dark:text-[#7a9bcb]">⚠️ Срочная замена радиатора</p>
         <p class="text-gray-700 dark:text-gray-300">
-          <a href="/polotsk/usluga/zamena-radiatora-ohlazhdeniya" class="font-semibold text-[#1e3a5f] dark:text-[#7a9bcb] underline hover:no-underline">Замена радиатора охлаждения в Полоцке</a> — предотвращаем серьёзные поломки двигателя.
+          <a href="/usluga/zamena-radiatora-ohlazhdeniya" class="font-semibold text-[#1e3a5f] dark:text-[#7a9bcb] underline hover:no-underline">Замена радиатора охлаждения в Полоцке</a> — предотвращаем серьёзные поломки двигателя.
         </p>
       </div>
     `,
@@ -678,7 +678,7 @@ export const articles: Article[] = [
       <h3>1. Проверка отопителя и Webasto</h3>
       <ul>
         <li>Проверьте работу печки — греет ли она на всех режимах</li>
-        <li>Если есть Webasto — проведите <a href="/polotsk/usluga/diagnostika-otopiteley" class="text-[#1e3a5f] dark:text-[#7a9bcb] underline hover:no-underline">диагностику отопителей в Полоцке</a></li>
+        <li>Если есть Webasto — проведите <a href="/usluga/diagnostika-otopiteley" class="text-[#1e3a5f] dark:text-[#7a9bcb] underline hover:no-underline">диагностику отопителей в Полоцке</a></li>
         <li>Проверьте систему охлаждения на утечки</li>
         <li>Убедитесь, что воздуховоды не забиты</li>
       </ul>
@@ -687,7 +687,7 @@ export const articles: Article[] = [
       <ul>
         <li>Включайте автокондиционер зимой 2-3 раза в месяц для профилактики</li>
         <li>Проверьте систему на утечки</li>
-        <li>При необходимости — <a href="/polotsk/usluga/zapravka-kondicionera" class="text-[#1e3a5f] dark:text-[#7a9bcb] underline hover:no-underline">заправка автокондиционера в Полоцке</a></li>
+        <li>При необходимости — <a href="/usluga/zapravka-kondicionera" class="text-[#1e3a5f] dark:text-[#7a9bcb] underline hover:no-underline">заправка автокондиционера в Полоцке</a></li>
         <li>Проверьте работу вентилятора</li>
       </ul>
 
@@ -838,13 +838,13 @@ export const articles: Article[] = [
     <ul>
       <li>Восстановление геометрии кузова на стапеле</li>
       <li>Удаление вмятин споттером под покраску</li>
-      <li><a href="/polotsk/usluga/pokraska-kuzova" class="font-semibold text-[#1e3a5f] dark:text-[#7a9bcb] underline hover:no-underline">Покраска кузова</a></li>
+      <li><a href="/usluga/pokraska-kuzova" class="font-semibold text-[#1e3a5f] dark:text-[#7a9bcb] underline hover:no-underline">Покраска кузова</a></li>
       <li>Сварка кузова</li>
     </ul>
     <div class="bg-blue-50 dark:bg-gray-800 p-4 rounded-lg my-4 border-l-4 border-[#1e3a5f] dark:border-[#7a9bcb]">
       <p class="font-semibold text-[#1e3a5f] dark:text-[#7a9bcb]">🔧 Кузовной ремонт</p>
       <p class="text-gray-700 dark:text-gray-300">
-        <a href="/polotsk/kuzovnoy-remont" class="font-semibold text-[#1e3a5f] dark:text-[#7a9bcb] underline hover:no-underline">Кузовной ремонт в Полоцке</a> — качественно и с гарантией.
+        <a href="/kuzovnoy-remont" class="font-semibold text-[#1e3a5f] dark:text-[#7a9bcb] underline hover:no-underline">Кузовной ремонт в Полоцке</a> — качественно и с гарантией.
       </p>
     </div>
   `,
@@ -887,7 +887,7 @@ export const articles: Article[] = [
     <div class="bg-green-50 dark:bg-gray-800 p-4 rounded-lg my-4 border-l-4 border-[#1e3a5f] dark:border-[#7a9bcb]">
       <p class="font-semibold text-[#1e3a5f] dark:text-[#7a9bcb]">🔧 Споттер + покраска</p>
       <p class="text-gray-700 dark:text-gray-300">
-        <a href="/polotsk/usluga/rihtovka-kuzova" class="font-semibold text-[#1e3a5f] dark:text-[#7a9bcb] underline hover:no-underline">Удаление вмятин споттером в Полоцке</a> — вытяжка металла и подготовка под покраску.
+        <a href="/usluga/rihtovka-kuzova" class="font-semibold text-[#1e3a5f] dark:text-[#7a9bcb] underline hover:no-underline">Удаление вмятин споттером в Полоцке</a> — вытяжка металла и подготовка под покраску.
       </p>
     </div>
   `,

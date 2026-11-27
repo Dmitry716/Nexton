@@ -53,29 +53,29 @@ function formatDate(dateString: string) {
 
 // Метаданные для главной страницы
 export const metadata: Metadata = {
+  // Главная = бренд + оба города; «Автосервис Полоцк» отдаём /polotsk
   title: {
     absolute:
-      "Автосервис Полоцк — кондиционер от 50 Br, антикор от 700 | Nexton",
+      "Nexton — автосервис в Полоцке и Новополоцке | кондиционер от 50 Br",
   },
   description:
-    "СТО Nexton в Полоцке и Новополоцке: заправка автокондиционера от 50 Br, антикор от 700 Br, ремонт вебасто и Eberspacher, кузовной, вибростенд от 70 Br. Ул. Строительная 21в/3. С 2010. Запись +375 (29) 711-50-91",
+    "Автосервис Nexton в Полоцке и Новополоцке: заправка автокондиционера от 50 Br, антикор от 700 Br, вебасто/Eberspacher, кузовной, вибростенд от 70 Br. Ул. Строительная 21в/3. С 2010. +375 (29) 711-50-91",
   keywords: [
-    "автосервис Полоцк",
-    "автосервис Новополоцк",
-    "заправка автокондиционера Полоцк",
-    "антикор Полоцк",
-    "ремонт вебасто Полоцк",
-    "ремонт eberspacher",
-    "кузовной ремонт Полоцк",
-    "вибростенд Полоцк",
-    "диагностика подвески",
-    "автоклимат Полоцк",
+    "Nexton",
+    "автосервис Полоцк Новополоцк",
+    "СТО Полоцк Новополоцк",
+    "заправка автокондиционера",
+    "антикор",
+    "ремонт вебасто",
+    "вибростенд",
+    "кузовной ремонт",
   ],
   alternates: {
     canonical: "https://nexton.vip",
   },
   openGraph: {
-    title: "Автосервис Полоцк — кондиционер от 50 Br, антикор от 700 | Nexton",
+    title:
+      "Nexton — автосервис в Полоцке и Новополоцке | кондиционер от 50 Br",
     description:
       "Заправка кондиционера от 50 Br, антикор от 700 Br, вебасто, кузовной, вибростенд. С 2010. +375 (29) 711-50-91",
     url: "https://nexton.vip",
@@ -219,53 +219,54 @@ export default function Home() {
             >
               Автосервис Полоцк
             </Link>
-            <span
-              className="text-gray-300 dark:text-gray-700"
-              aria-hidden="true"
-            >
-              |
-            </span>
+            <span className="text-gray-300 dark:text-gray-700" aria-hidden="true">|</span>
             <Link
               href="/novopolotsk"
               className="font-semibold text-[#1e3a5f] dark:text-[#7a9bcb] underline-offset-4 hover:underline"
             >
               Автосервис Новополоцк
             </Link>
-            <span
-              className="text-gray-300 dark:text-gray-700"
-              aria-hidden="true"
-            >
-              |
-            </span>
+            <span className="text-gray-300 dark:text-gray-700" aria-hidden="true">|</span>
             <Link
-              href="/polotsk/usluga/zapravka-kondicionera"
+              href="/avtokondicionery"
               className="font-semibold text-[#1e3a5f] dark:text-[#7a9bcb] underline-offset-4 hover:underline"
             >
-              Заправка автокондиционера
+              Кондиционер
             </Link>
-            <span
-              className="text-gray-300 dark:text-gray-700"
-              aria-hidden="true"
-            >
-              |
-            </span>
+            <span className="text-gray-300 dark:text-gray-700" aria-hidden="true">|</span>
             <Link
-              href="/novopolotsk/antikorrozijnaya-obrabotka"
+              href="/antikorrozijnaya-obrabotka"
               className="font-semibold text-[#1e3a5f] dark:text-[#7a9bcb] underline-offset-4 hover:underline"
             >
-              Антикор
+              Антикор Полоцк
             </Link>
-            <span
-              className="text-gray-300 dark:text-gray-700"
-              aria-hidden="true"
-            >
-              |
-            </span>
+            <span className="text-gray-300 dark:text-gray-700" aria-hidden="true">|</span>
             <Link
-              href="/polotsk/kuzovnoy-remont"
+              href="/detailing"
               className="font-semibold text-[#1e3a5f] dark:text-[#7a9bcb] underline-offset-4 hover:underline"
             >
-              Кузовной ремонт
+              Детейлинг Полоцк
+            </Link>
+            <span className="text-gray-300 dark:text-gray-700" aria-hidden="true">|</span>
+            <Link
+              href="/usluga/diagnostika-podveski-vibrostend"
+              className="font-semibold text-[#1e3a5f] dark:text-[#7a9bcb] underline-offset-4 hover:underline"
+            >
+              Вибростенд
+            </Link>
+            <span className="text-gray-300 dark:text-gray-700" aria-hidden="true">|</span>
+            <Link
+              href="/kuzovnoy-remont"
+              className="font-semibold text-[#1e3a5f] dark:text-[#7a9bcb] underline-offset-4 hover:underline"
+            >
+              Кузовной
+            </Link>
+            <span className="text-gray-300 dark:text-gray-700" aria-hidden="true">|</span>
+            <Link
+              href="/remont-vebasto"
+              className="font-semibold text-[#1e3a5f] dark:text-[#7a9bcb] underline-offset-4 hover:underline"
+            >
+              Вебасто
             </Link>
           </div>
         </div>

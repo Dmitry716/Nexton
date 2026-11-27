@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { MapPin } from "lucide-react";
 import { detailingServices, detailingCitySlugs } from "@/data/detailing";
 import { cities } from "@/data/cities";
 import WhyChooseUsDetailing from "@/components/WhyChooseUsDetailing";
@@ -8,6 +9,11 @@ import DetailingServicesLinks from "@/components/DetailingServicesLinks";
 import DetailingContacts from "@/components/DetailingContacts";
 import DetailingServiceCard from "@/components/DetailingServiceCard";
 import { isMajorByGeo, isTwinCity } from "@/lib/seo-geo";
+import {
+  detailingCityHref,
+  detailingServiceHref,
+  isHomeCity,
+} from "@/lib/paths";
 
 interface PageProps {
   params: Promise<{ city: string }>;
@@ -28,10 +34,11 @@ export async function generateMetadata({
   const isTwin = isTwinCity(city);
   const isMajor = isTwin || isMajorByGeo(city);
   const title = isTwin
-    ? `Детейлинг ${cityData.name} — оклейка от 660, тонировка от 330, химчистка | Nexton`
+    ? `Детейлинг ${cityData.name} — студия Nexton | оклейка от 660, тонировка от 330, химчистка`
     : isMajor
       ? `Детейлинг ${cityData.name} — оклейка, тонировка, химчистка | Nexton`
       : `Детейлинг-студия Nexton в ${cityPrep} — оклейка, тонировка, химчистка`;
+  const canonical = `https://nexton.vip${detailingCityHref(city)}`;
 
   return {
     title: { absolute: title },
@@ -51,13 +58,11 @@ export async function generateMetadata({
       `химчистка салона авто`,
       `полировка кузова ${cityData.name}`,
     ],
-    alternates: {
-      canonical: `https://nexton.vip/detailing/${city}`,
-    },
+    alternates: { canonical },
     openGraph: {
       title,
       description: `Оклейка, тонировка, химчистка, полировка, керамика в детейлинг-студии Nexton в ${cityPrep}.`,
-      url: `https://nexton.vip/detailing/${city}`,
+      url: canonical,
       siteName: "Nexton",
       images: [
         { url: "/detailing-hero-poster.jpg", width: 1920, height: 1080 },
@@ -78,6 +83,25 @@ export default async function DetailingCityPage({ params }: PageProps) {
     notFound();
 
   const cityPrep = cityData.namePrepositional || cityData.name;
+  const home = isHomeCity(city);
+  const twinFirst = ["polotsk", "novopolotsk"];
+  const otherCities = home
+    ? cities
+        .filter((c) =>
+          detailingCitySlugs.includes(
+            c.slug as (typeof detailingCitySlugs)[number],
+          ),
+        )
+        .filter((c) => c.slug !== city)
+        .sort((a, b) => {
+          const ai = twinFirst.indexOf(a.slug);
+          const bi = twinFirst.indexOf(b.slug);
+          if (ai === -1 && bi === -1) return 0;
+          if (ai === -1) return 1;
+          if (bi === -1) return -1;
+          return ai - bi;
+        })
+    : [];
 
   return (
     <main className="min-h-screen bg-white dark:bg-black pb-20">
@@ -90,12 +114,16 @@ export default async function DetailingCityPage({ params }: PageProps) {
             name: `Детейлинг-студия Nexton в ${cityData.name}`,
             alternateName: `Nexton Detailing ${cityData.name}`,
             description: `Детейлинг-студия Nexton в ${cityPrep}: оклейка, тонировка, химчистка, полировка, керамика, антикор.`,
-            url: `https://nexton.vip/detailing/${city}`,
+            url: `https://nexton.vip${detailingCityHref(city)}`,
             telephone: "+375297115091",
             priceRange: "$$",
             address: {
               "@type": "PostalAddress",
+              streetAddress: home
+                ? "ул. Строительная 21в/3, блок 9, бокс 3"
+                : undefined,
               addressLocality: cityData.name,
+              addressRegion: home ? "Витебская область" : undefined,
               addressCountry: cityData.country,
             },
             areaServed: { "@type": "City", name: cityData.name },
@@ -113,7 +141,6 @@ export default async function DetailingCityPage({ params }: PageProps) {
         }}
       />
 
-      {/* Хлебные крошки — в контейнере */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-3 sm:pt-4">
         <nav
           className="text-sm text-gray-500 dark:text-gray-400 mb-3 sm:mb-4"
@@ -128,34 +155,39 @@ export default async function DetailingCityPage({ params }: PageProps) {
           <span className="mx-2" aria-hidden="true">
             /
           </span>
-          <Link
-            href="/detailing"
-            className="hover:text-black dark:hover:text-white transition-colors focus:outline-none focus-visible:underline"
-          >
-            Детейлинг-студия
-          </Link>
-          <span className="mx-2" aria-hidden="true">
-            /
-          </span>
-          <span className="text-black dark:text-white font-medium">
-            {cityData.name}
-          </span>
+          {home ? (
+            <span className="text-black dark:text-white font-medium">
+              Детейлинг-студия
+            </span>
+          ) : (
+            <>
+              <Link
+                href="/detailing"
+                className="hover:text-black dark:hover:text-white transition-colors focus:outline-none focus-visible:underline"
+              >
+                Детейлинг-студия
+              </Link>
+              <span className="mx-2" aria-hidden="true">
+                /
+              </span>
+              <span className="text-black dark:text-white font-medium">
+                {cityData.name}
+              </span>
+            </>
+          )}
         </nav>
       </div>
 
-      {/* HERO — на всю ширину */}
       <header className="relative w-full overflow-hidden mb-16">
         <div
           aria-hidden="true"
           className="absolute inset-0 bg-cover bg-[center_70%] sm:bg-center"
           style={{ backgroundImage: "url(/detailing-hero-poster.jpg?v=m5)" }}
         />
-
         <div
           aria-hidden="true"
           className="absolute inset-0 bg-[#1e3a5f]/40 dark:bg-black/50"
         />
-
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 md:py-32 text-center">
           <p className="text-sm sm:text-base font-semibold tracking-[0.2em] uppercase text-[#a8c4e8] mb-4 hero-fade-in">
             Nexton Detailing
@@ -174,7 +206,6 @@ export default async function DetailingCityPage({ params }: PageProps) {
             Оклейка защитной плёнкой, тонировка по ГОСТ, химчистка салона,
             полировка, керамика и антикор — услуги студии Nexton.
           </p>
-
           <div
             className="mt-10 flex flex-wrap justify-center gap-4 hero-fade-in"
             style={{ animationDelay: "240ms" }}
@@ -199,7 +230,6 @@ export default async function DetailingCityPage({ params }: PageProps) {
         </div>
       </header>
 
-      {/* Услуги города — в контейнере */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <section aria-labelledby="services-title" className="mb-16">
           <h2
@@ -213,7 +243,7 @@ export default async function DetailingCityPage({ params }: PageProps) {
               <DetailingServiceCard
                 key={service.slug}
                 service={service}
-                href={`/detailing/${city}/${service.slug}`}
+                href={detailingServiceHref(city, service.slug)}
                 currency={cityData.currency}
                 ariaLabel={`${service.name} в ${cityPrep} — от ${service.priceFrom} ${cityData.currency}`}
               />
@@ -222,10 +252,8 @@ export default async function DetailingCityPage({ params }: PageProps) {
         </section>
       </div>
 
-      {/* WhyChooseUsDetailing — НА ВСЮ ШИРИНУ, как на главной */}
       <WhyChooseUsDetailing />
 
-      {/* Остальное — в контейнере */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16">
         <DetailingServicesLinks
           city={city}
@@ -233,19 +261,60 @@ export default async function DetailingCityPage({ params }: PageProps) {
         />
       </div>
 
-      {/* Контакты — без карты (карта только на hub) */}
-      <DetailingContacts cityName={cityData.name} showMap={false} />
+      <DetailingContacts cityName={cityData.name} showMap={home} />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16">
-        <div className="text-center pb-16">
-          <Link
-            href="/detailing"
-            className="inline-flex items-center gap-2 text-[#1e3a5f] dark:text-[#7a9bcb] hover:underline font-medium focus:outline-none focus-visible:underline"
-          >
-            ← Все города детейлинга
-          </Link>
+      {home && otherCities.length > 0 && (
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-8">
+          <section aria-labelledby="cities-title">
+            <div className="text-center mb-10">
+              <h2
+                id="cities-title"
+                className="text-3xl sm:text-4xl font-bold text-black dark:text-white mb-3"
+              >
+                Детейлинг по городам
+              </h2>
+              <p className="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
+                Услуги студии Nexton для клиентов из других городов.
+              </p>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              {otherCities.map((c) => (
+                <Link
+                  key={c.slug}
+                  href={detailingCityHref(c.slug)}
+                  className="group relative flex items-center gap-4 p-5 rounded-2xl border-2 border-gray-200 dark:border-gray-800 bg-gradient-to-br from-white to-gray-50 dark:from-gray-950 dark:to-gray-900 hover:border-[#1e3a5f] dark:hover:border-[#7a9bcb] hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1e3a5f] dark:focus-visible:ring-[#7a9bcb] focus-visible:ring-offset-2"
+                  aria-label={`Детейлинг-студия Nexton в ${c.namePrepositional || c.name}`}
+                >
+                  <span
+                    aria-hidden="true"
+                    className="flex items-center justify-center w-11 h-11 rounded-xl bg-[#1e3a5f]/10 dark:bg-[#7a9bcb]/15 text-[#1e3a5f] dark:text-[#7a9bcb] shrink-0 group-hover:scale-110 transition-transform duration-300"
+                  >
+                    <MapPin className="w-5 h-5" />
+                  </span>
+                  <span className="flex-1 min-w-0">
+                    <span className="block text-lg font-bold text-black dark:text-white group-hover:text-[#1e3a5f] dark:group-hover:text-[#7a9bcb] transition-colors">
+                      {c.name}
+                    </span>
+                  </span>
+                </Link>
+              ))}
+            </div>
+          </section>
         </div>
-      </div>
+      )}
+
+      {!home && (
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16">
+          <div className="text-center pb-16">
+            <Link
+              href="/detailing"
+              className="inline-flex items-center gap-2 text-[#1e3a5f] dark:text-[#7a9bcb] hover:underline font-medium focus:outline-none focus-visible:underline"
+            >
+              ← Детейлинг в Полоцке и другие города
+            </Link>
+          </div>
+        </div>
+      )}
     </main>
   );
 }

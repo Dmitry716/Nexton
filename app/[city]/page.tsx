@@ -10,6 +10,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { cityHubSeo, geoPhrase, isMajorByGeo, isTwinCity } from "@/lib/seo-geo";
 import {
+  categoryLandingHref,
+  detailingCityHref,
+  uslugaHref,
+} from "@/lib/paths";
+import {
   Wind,
   Flame,
   Thermometer,
@@ -160,43 +165,77 @@ export default async function CityPage({
         }}
       />
 
-      <HeroSection city={geo} />
+      {/* H1 = конкретный город (не twin-фраза), иначе каннибализация с главной */}
+      <HeroSection city={cityPrep} />
 
       {isTwin && (
         <div className="border-b border-gray-200 dark:border-gray-800 bg-white dark:bg-black">
-          <p className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 text-sm text-gray-700 dark:text-gray-300 text-center">
-            {city === "polotsk" ? (
-              <>
-                Также обслуживаем{" "}
-                <Link
-                  href="/novopolotsk"
-                  className="font-semibold text-[#1e3a5f] dark:text-[#7a9bcb] underline-offset-4 hover:underline"
-                >
-                  Новополоцк
-                </Link>
-                {" — "}
-                один сервис на оба города. Клиенты из{" "}
-                <Link
-                  href="/glubokoe"
-                  className="font-semibold text-[#1e3a5f] dark:text-[#7a9bcb] underline-offset-4 hover:underline"
-                >
-                  Глубокого
-                </Link>{" "}
-                — тоже к нам в Полоцк.
-              </>
-            ) : (
-              <>
-                Сервис в Полоцке рядом — также страница{" "}
-                <Link
-                  href="/polotsk"
-                  className="font-semibold text-[#1e3a5f] dark:text-[#7a9bcb] underline-offset-4 hover:underline"
-                >
-                  автосервис Полоцк
-                </Link>
-                .
-              </>
-            )}
-          </p>
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 text-sm text-gray-700 dark:text-gray-300 text-center space-y-2">
+            <p>
+              {city === "polotsk" ? (
+                <>
+                  Также обслуживаем{" "}
+                  <Link
+                    href="/novopolotsk"
+                    className="font-semibold text-[#1e3a5f] dark:text-[#7a9bcb] underline-offset-4 hover:underline"
+                  >
+                    Новополоцк
+                  </Link>
+                  {" — "}
+                  один сервис на оба города.
+                </>
+              ) : (
+                <>
+                  Сервис рядом —{" "}
+                  <Link
+                    href="/polotsk"
+                    className="font-semibold text-[#1e3a5f] dark:text-[#7a9bcb] underline-offset-4 hover:underline"
+                  >
+                    автосервис Полоцк
+                  </Link>
+                  .
+                </>
+              )}
+            </p>
+            <p className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
+              <Link
+                href={categoryLandingHref(city, "antikorrozijnaya-obrabotka")}
+                className="font-semibold text-[#1e3a5f] dark:text-[#7a9bcb] underline-offset-4 hover:underline"
+              >
+                Антикор
+              </Link>
+              <Link
+                href={detailingCityHref(city)}
+                className="font-semibold text-[#1e3a5f] dark:text-[#7a9bcb] underline-offset-4 hover:underline"
+              >
+                Детейлинг
+              </Link>
+              <Link
+                href={categoryLandingHref(city, "avtokondicionery")}
+                className="font-semibold text-[#1e3a5f] dark:text-[#7a9bcb] underline-offset-4 hover:underline"
+              >
+                Кондиционер
+              </Link>
+              <Link
+                href={categoryLandingHref(city, "remont-vebasto")}
+                className="font-semibold text-[#1e3a5f] dark:text-[#7a9bcb] underline-offset-4 hover:underline"
+              >
+                Вебасто
+              </Link>
+              <Link
+                href={uslugaHref(city, "diagnostika-podveski-vibrostend")}
+                className="font-semibold text-[#1e3a5f] dark:text-[#7a9bcb] underline-offset-4 hover:underline"
+              >
+                Вибростенд
+              </Link>
+              <Link
+                href={categoryLandingHref(city, "kuzovnoy-remont")}
+                className="font-semibold text-[#1e3a5f] dark:text-[#7a9bcb] underline-offset-4 hover:underline"
+              >
+                Кузовной
+              </Link>
+            </p>
+          </div>
         </div>
       )}
 

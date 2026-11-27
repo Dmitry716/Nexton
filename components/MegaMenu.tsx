@@ -5,6 +5,11 @@ import Link from "next/link";
 import { ChevronDown, Send } from "lucide-react";
 import { detailingServices } from "@/data/detailing";
 import { services } from "@/data/services";
+import {
+  detailingCityHref,
+  detailingServiceHref,
+  uslugaHref,
+} from "@/lib/paths";
 
 export default function MegaMenu() {
   const [isOpen, setIsOpen] = useState(false);
@@ -78,7 +83,7 @@ export default function MegaMenu() {
               {mainServices.map((service) => (
                 <li key={service.id}>
                   <Link
-                    href={`/polotsk/usluga/${service.slug}`}
+                    href={uslugaHref("polotsk", service.slug)}
                     onClick={() => setIsOpen(false)}
                     className="block text-base font-medium text-gray-700 dark:text-gray-300 hover:text-[#1e3a5f] dark:hover:text-[#7a9bcb] transition-colors leading-snug"
                   >
@@ -107,7 +112,7 @@ export default function MegaMenu() {
               {detailing.map((service) => (
                 <li key={service.slug}>
                   <Link
-                    href={`/detailing/polotsk/${service.slug}`}
+                    href={detailingServiceHref("polotsk", service.slug)}
                     prefetch={false}
                     onClick={() => setIsOpen(false)}
                     className="block text-base font-medium text-gray-700 dark:text-gray-300 hover:text-[#1e3a5f] dark:hover:text-[#7a9bcb] transition-colors leading-snug"
@@ -118,7 +123,7 @@ export default function MegaMenu() {
               ))}
               <li>
                 <Link
-                  href="/detailing"
+                  href={detailingCityHref("polotsk")}
                   onClick={() => setIsOpen(false)}
                   className="inline-block mt-4 text-base font-bold text-[#1e3a5f] dark:text-[#7a9bcb] hover:underline"
                 >

@@ -14,17 +14,11 @@ const nextConfig: NextConfig = {
         hostname: "images.unsplash.com",
         pathname: "/**",
       },
-      { protocol: "https", hostname: "i.ytimg.com" }, // ← ДОБАВИТЬ
+      { protocol: "https", hostname: "i.ytimg.com" },
     ],
   },
   async redirects() {
     return [
-      // Старые URL без города → каноникал Полоцк (301/308, не 307)
-      {
-        source: "/usluga/:slug",
-        destination: "/polotsk/usluga/:slug",
-        permanent: true,
-      },
       // Удалённый слаг → живая услуга (убирает 404 из Coverage)
       {
         source: "/:city/usluga/diagnostika-kondicionera",
@@ -33,7 +27,7 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/usluga/diagnostika-kondicionera",
-        destination: "/polotsk/usluga/remont-kondicionera-utechki",
+        destination: "/usluga/remont-kondicionera-utechki",
         permanent: true,
       },
       // Опечатка / старый слаг кузовного
@@ -44,7 +38,7 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/kuzovnye-remont",
-        destination: "/polotsk/kuzovnoy-remont",
+        destination: "/kuzovnoy-remont",
         permanent: true,
       },
     ];

@@ -22,6 +22,7 @@ import {
   isTwinCity,
   landingKeywords,
 } from "@/lib/seo-geo";
+import { categoryLandingHref, uslugaHref } from "@/lib/paths";
 
 interface PageProps {
   params: Promise<{ city: string }>;
@@ -67,7 +68,7 @@ export async function generateMetadata({
     openGraph: {
       title,
       description: `Каталог услуг: климат, кузов и ходовая для ${cityData.name}.`,
-      url: `https://nexton.vip/${city}/avtoservis`,
+      url: `https://nexton.vip${categoryLandingHref(city, "avtoservis")}`,
       images: [{ url: "/og-image.jpg", width: 1200, height: 630 }],
     },
     // Twin: каталог = дубль хаба города → canonical на хаб, не индексируем
@@ -78,7 +79,7 @@ export async function generateMetadata({
         }
       : {
           alternates: {
-            canonical: `https://nexton.vip/${city}/avtoservis`,
+            canonical: `https://nexton.vip${categoryLandingHref(city, "avtoservis")}`,
           },
         }),
   };
@@ -175,7 +176,7 @@ export default async function AvtoservisPage({ params }: PageProps) {
             "@type": "AutoRepair",
             name: `Автосервис Nexton в ${cityName}`,
             description: `Автосервис в ${cityPrep}. Полный спектр услуг по ремонту автомобилей. Работаем с 2010 года.`,
-            url: `https://nexton.vip/${city}/avtoservis`,
+            url: `https://nexton.vip${categoryLandingHref(city, "avtoservis")}`,
             telephone: "+375297115091",
             priceRange: "$$",
             address: {

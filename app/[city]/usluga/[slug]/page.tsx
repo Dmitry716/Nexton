@@ -23,6 +23,7 @@ import {
   getCategoryPageHref,
   hasCategoryLandingPage,
 } from "@/data/categories";
+import { uslugaHref } from "@/lib/paths";
 
 interface CityServicePageProps {
   params: Promise<{ city: string; slug: string }>;
@@ -137,7 +138,7 @@ export async function generateMetadata({
       prioritySeo?.description ??
       `Профессиональный ${service.name.toLowerCase()} в ${geo} (${cityData.region}). ${description}. Гарантия до 6 месяцев. Звоните: +375 (29) 711-50-91`,
     alternates: {
-      canonical: `https://nexton.vip/${city}/usluga/${service.slug}`,
+      canonical: `https://nexton.vip${uslugaHref(city, service.slug)}`,
     },
     keywords: [
       ...(prioritySeo?.keywords ?? []),
@@ -160,7 +161,7 @@ export async function generateMetadata({
     openGraph: {
       title: ogTitle,
       description: ogDescription,
-      url: `https://nexton.vip/${city}/usluga/${service.slug}`,
+      url: `https://nexton.vip${uslugaHref(city, service.slug)}`,
       siteName: "Nexton",
       images: [
         {
@@ -399,7 +400,7 @@ export default async function CityServicePage({
         "@type": "ListItem",
         position: 4,
         name: service.name,
-        item: `https://nexton.vip/${city}/usluga/${service.slug}`,
+        item: `https://nexton.vip${uslugaHref(city, service.slug)}`,
       },
     ],
   };
@@ -596,14 +597,14 @@ export default async function CityServicePage({
                   Смотрите также:{" "}
                   {service.slug === "zapravka-kondicionera" ? (
                     <Link
-                      href={`/${city}/usluga/remont-kondicionera-utechki`}
+                      href={uslugaHref(city, "remont-kondicionera-utechki")}
                       className="font-semibold text-[#1e3a5f] dark:text-[#7a9bcb] underline hover:no-underline"
                     >
                       ремонт автокондиционера и устранение утечек в {geo}
                     </Link>
                   ) : (
                     <Link
-                      href={`/${city}/usluga/zapravka-kondicionera`}
+                      href={uslugaHref(city, "zapravka-kondicionera")}
                       className="font-semibold text-[#1e3a5f] dark:text-[#7a9bcb] underline hover:no-underline"
                     >
                       заправка автокондиционера в {geo}

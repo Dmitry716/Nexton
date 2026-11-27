@@ -8,6 +8,10 @@ import {
   getDetailingServiceHero,
 } from "@/data/detailing";
 import { cities } from "@/data/cities";
+import {
+  detailingCityHref,
+  detailingServiceHref,
+} from "@/lib/paths";
 import WhyChooseUsDetailing from "@/components/WhyChooseUsDetailing";
 import DetailingServicesLinks from "@/components/DetailingServicesLinks";
 import DetailingServiceSteps from "@/components/DetailingServiceSteps";
@@ -67,12 +71,12 @@ export async function generateMetadata({
         .map((k) => `${k} ${cityData.name}`),
     ],
     alternates: {
-      canonical: `https://nexton.vip/detailing/${city}/${serviceSlug}`,
+      canonical: `https://nexton.vip${detailingServiceHref(city, serviceSlug)}`,
     },
     openGraph: {
       title,
       description,
-      url: `https://nexton.vip/detailing/${city}/${serviceSlug}`,
+      url: `https://nexton.vip${detailingServiceHref(city, serviceSlug)}`,
       siteName: "Nexton",
       images: [
         {
@@ -133,7 +137,7 @@ export default async function DetailingServicePage({ params }: PageProps) {
               name: `${service.name} в ${cityPrep} — Nexton Detailing`,
               alternateName: `Nexton Detailing ${cityData.name}`,
               description: service.longDescription,
-              url: `https://nexton.vip/detailing/${city}/${service.slug}`,
+              url: `https://nexton.vip${detailingServiceHref(city, service.slug)}`,
               image: `https://nexton.vip${getDetailingServiceHero(service.slug)}`,
               telephone: "+375297115091",
               priceRange: `от ${service.priceFrom} ${cityData.currency}`,
@@ -176,13 +180,13 @@ export default async function DetailingServicePage({ params }: PageProps) {
                   "@type": "ListItem",
                   position: 3,
                   name: cityData.name,
-                  item: `https://nexton.vip/detailing/${city}`,
+                  item: `https://nexton.vip${detailingCityHref(city)}`,
                 },
                 {
                   "@type": "ListItem",
                   position: 4,
                   name: service.name,
-                  item: `https://nexton.vip/detailing/${city}/${service.slug}`,
+                  item: `https://nexton.vip${detailingServiceHref(city, service.slug)}`,
                 },
               ],
             },
@@ -214,7 +218,7 @@ export default async function DetailingServicePage({ params }: PageProps) {
             /
           </span>
           <Link
-            href={`/detailing/${city}`}
+            href={detailingCityHref(city)}
             className="hover:text-black dark:hover:text-white transition-colors focus:outline-none focus-visible:underline"
           >
             {cityData.name}
@@ -465,7 +469,7 @@ export default async function DetailingServicePage({ params }: PageProps) {
                 return (
                   <Link
                     key={slug}
-                    href={`/detailing/${slug}/${service.slug}`}
+                    href={detailingServiceHref(slug, service.slug)}
                     className="px-3 py-1.5 text-sm rounded-lg border border-gray-200 dark:border-gray-800 text-gray-700 dark:text-gray-300 hover:border-[#1e3a5f] dark:hover:border-[#7a9bcb] hover:text-[#1e3a5f] dark:hover:text-[#7a9bcb] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1e3a5f] dark:focus-visible:ring-[#7a9bcb] focus-visible:ring-offset-2"
                     aria-label={`${service.name} в ${c.namePrepositional}`}
                   >
@@ -478,7 +482,7 @@ export default async function DetailingServicePage({ params }: PageProps) {
 
         <div className="flex flex-wrap gap-4">
           <Link
-            href={`/detailing/${city}`}
+            href={detailingCityHref(city)}
             className="inline-flex items-center gap-2 text-[#1e3a5f] dark:text-[#7a9bcb] hover:underline font-medium focus:outline-none focus-visible:underline"
           >
             ← Все услуги детейлинга в {cityPrep}

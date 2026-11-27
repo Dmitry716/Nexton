@@ -15,6 +15,16 @@ export default function HeroSection({
 }: HeroSectionProps) {
   const cityText = city || "Полоцке и Новополоцке";
   const isHomeTwin = cityText === "Полоцке и Новополоцке";
+  const isPolotsk = cityText === "Полоцке";
+  const isNovopolotsk = cityText === "Новополоцке";
+
+  const subtitle = isHomeTwin
+    ? "Климат, кузов и ходовая — в одном сервисе. Кондиционер от 50 Br, антикор от 700 Br. С 2010 года, гарантия до 6 месяцев."
+    : isPolotsk
+      ? "СТО в Полоцке: кондиционер от 50 Br, антикор от 700 Br, вебасто, кузовной, вибростенд от 70 Br. Ул. Строительная 21в/3."
+      : isNovopolotsk
+        ? "Для Новополоцка: кондиционер от 50 Br, антикор от 700 Br, вебасто, кузовной, вибростенд. Работы в Полоцке, ул. Строительная 21в/3."
+        : "Климат, кузов и ходовая — в одном сервисе. С 2010 года, гарантия до 6 месяцев. Работы в Полоцке.";
 
   return (
     <section className="relative bg-white dark:bg-black min-h-[560px] sm:min-h-[620px] flex items-center border-b border-gray-200 dark:border-gray-800 overflow-hidden">
@@ -28,15 +38,18 @@ export default function HeroSection({
       <div className="relative z-10 max-w-4xl mx-auto px-6 sm:px-8 lg:px-10 py-16 sm:py-20">
         <div className="text-center">
           <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold mb-5 text-black dark:text-white tracking-tight animate-slide-left leading-[1.1]">
-            Автосервис Nexton в {cityText}
+            {isPolotsk
+              ? "Автосервис Полоцк — Nexton"
+              : isNovopolotsk
+                ? "Автосервис Новополоцк — Nexton"
+                : `Автосервис Nexton в ${cityText}`}
           </h1>
 
           <p
             className="text-lg sm:text-xl text-gray-700 dark:text-gray-300 mb-10 max-w-2xl mx-auto leading-relaxed animate-slide-right"
             style={{ animationDelay: "0.15s" }}
           >
-            Климат, кузов и ходовая — в одном сервисе. С 2010 года, гарантия до
-            6 месяцев.
+            {subtitle}
           </p>
 
           <div

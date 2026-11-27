@@ -11,6 +11,7 @@ import {
   isTwinCity,
   landingKeywords,
 } from "@/lib/seo-geo";
+import { categoryLandingHref, uslugaHref } from "@/lib/paths";
 
 interface PageProps {
   params: Promise<{ city: string }>;
@@ -62,11 +63,11 @@ export async function generateMetadata({
     openGraph: {
       title,
       description: `Кузовной ремонт в ${geo}: геометрия, PDR, покраска. Гарантия 12 месяцев.`,
-      url: `https://nexton.vip/${city}/kuzovnoy-remont`,
+      url: `https://nexton.vip${categoryLandingHref(city, "kuzovnoy-remont")}`,
       images: [{ url: "/og-image.jpg", width: 1200, height: 630 }],
     },
     alternates: {
-      canonical: `https://nexton.vip/${city}/kuzovnoy-remont`,
+      canonical: `https://nexton.vip${categoryLandingHref(city, "kuzovnoy-remont")}`,
     },
   };
 }
@@ -274,7 +275,7 @@ export default async function KuzovnoyRemontPage({ params }: PageProps) {
             <li>
               <strong>
                 <Link
-                  href={`/${city}/usluga/vosstanovlenie-geometrii-kuzova`}
+                  href={uslugaHref(city, "vosstanovlenie-geometrii-kuzova")}
                   className="text-[#1e3a5f] dark:text-[#7a9bcb] underline hover:no-underline"
                 >
                   Восстановление геометрии кузова на стапеле
@@ -285,7 +286,7 @@ export default async function KuzovnoyRemontPage({ params }: PageProps) {
             <li>
               <strong>
                 <Link
-                  href={`/${city}/usluga/bespokrasochnoe-udalenie-vmyatin`}
+                  href={uslugaHref(city, "bespokrasochnoe-udalenie-vmyatin")}
                   className="text-[#1e3a5f] dark:text-[#7a9bcb] underline hover:no-underline"
                 >
                   Беспокрасочное удаление вмятин (PDR)
@@ -296,7 +297,7 @@ export default async function KuzovnoyRemontPage({ params }: PageProps) {
             <li>
               <strong>
                 <Link
-                  href={`/${city}/usluga/rihtovka-kuzova`}
+                  href={uslugaHref(city, "rihtovka-kuzova")}
                   className="text-[#1e3a5f] dark:text-[#7a9bcb] underline hover:no-underline"
                 >
                   Удаление вмятин споттером
@@ -307,7 +308,7 @@ export default async function KuzovnoyRemontPage({ params }: PageProps) {
             <li>
               <strong>
                 <Link
-                  href={`/${city}/usluga/remont-alyuminievyh-paneley`}
+                  href={uslugaHref(city, "remont-alyuminievyh-paneley")}
                   className="text-[#1e3a5f] dark:text-[#7a9bcb] underline hover:no-underline"
                 >
                   Ремонт алюминиевых кузовных панелей
@@ -318,7 +319,7 @@ export default async function KuzovnoyRemontPage({ params }: PageProps) {
             <li>
               <strong>
                 <Link
-                  href={`/${city}/usluga/pokraska-kuzova`}
+                  href={uslugaHref(city, "pokraska-kuzova")}
                   className="text-[#1e3a5f] dark:text-[#7a9bcb] underline hover:no-underline"
                 >
                   Покраска кузова
@@ -375,7 +376,7 @@ export default async function KuzovnoyRemontPage({ params }: PageProps) {
               return (
                 <Link
                   key={service.id}
-                  href={`/${city}/usluga/${service.slug}`}
+                  href={uslugaHref(city, service.slug)}
                   className="group block rounded-2xl border-2 border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-950 p-6 hover:border-[#1e3a5f] dark:hover:border-[#7a9bcb] hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
                   role="listitem"
                   aria-label={`Подробнее об услуге: ${service.name}`}

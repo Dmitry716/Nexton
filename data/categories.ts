@@ -1,3 +1,5 @@
+import { categoryLandingHref } from "@/lib/paths";
+
 export const categories = [
   { id: "avtokondicionery", name: "Автокондиционеры" },
   { id: "otopiteli", name: "Автономные отопители" },
@@ -8,7 +10,6 @@ export const categories = [
     name: "Ремонт радиаторов и топливных баков для грузовиков",
   },
   { id: "plastik", name: "Ремонт автопластика" },
-  // 👇 ЗАКОММЕНТИРОВАТЬ ЭТУ СТРОКУ
   { id: "pnevmosistemy_legkovyh", name: "Пневмосистемы легковых авто" },
   { id: "kuzovnye", name: "Кузовной ремонт" },
   { id: "antikor", name: "Антикоррозийная обработка" },
@@ -35,7 +36,7 @@ export function getCategoryPageHref(
 ): string {
   const landingPath = CATEGORY_LANDING_PATHS[categoryId];
   if (landingPath) {
-    return `/${city}/${landingPath}`;
+    return categoryLandingHref(city, landingPath);
   }
   return `#${categoryId}`;
 }

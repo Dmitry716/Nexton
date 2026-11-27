@@ -53,7 +53,7 @@ export const services: Service[] = [
       </ol>
 
       <div class="bg-blue-50 dark:bg-gray-800 p-4 rounded-lg my-4">
-        <p class="font-semibold">⚠️ Важно! Потеря фреона более 15% в год указывает на утечку. Сначала нужен <a href="/polotsk/usluga/remont-kondicionera-utechki" class="underline font-semibold">ремонт автокондиционера и устранение утечек</a>, затем заправка.</p>
+        <p class="font-semibold">⚠️ Важно! Потеря фреона более 15% в год указывает на утечку. Сначала нужен <a href="/usluga/remont-kondicionera-utechki" class="underline font-semibold">ремонт автокондиционера и устранение утечек</a>, затем заправка.</p>
       </div>
 
       <h3 class="text-xl font-semibold mt-6 mb-3">Стоимость заправки автокондиционера:</h3>
@@ -85,7 +85,7 @@ export const services: Service[] = [
     ],
     detailedDescription: `
       <h2 class="text-2xl font-bold mb-4">Ремонт автокондиционера в Полоцке и Новополоцке</h2>
-      <p class="mb-4">Если нужен <strong>ремонт автокондиционера в Полоцке</strong> или Новополоцке — ищем и устраняем утечки хладагента, паяем трубки, меняем уплотнители и осушитель. После ремонта выполняем <a href="/polotsk/usluga/zapravka-kondicionera" class="underline font-semibold">заправку автокондиционера</a>.</p>
+      <p class="mb-4">Если нужен <strong>ремонт автокондиционера в Полоцке</strong> или Новополоцке — ищем и устраняем утечки хладагента, паяем трубки, меняем уплотнители и осушитель. После ремонта выполняем <a href="/usluga/zapravka-kondicionera" class="underline font-semibold">заправку автокондиционера</a>.</p>
 
       <h3 class="text-xl font-semibold mt-6 mb-3">Признаки неисправности автокондиционера:</h3>
       <ul class="list-disc pl-6 space-y-2 mb-4">

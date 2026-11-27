@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { detailingServices } from "@/data/detailing";
+import { detailingServiceHref } from "@/lib/paths";
 
 interface Props {
   /** Текущий город (slug) — ссылки будут на этот город */
@@ -29,7 +30,7 @@ export default function DetailingServicesLinks({
         {services.map((service) => (
           <Link
             key={service.slug}
-            href={`/detailing/${city}/${service.slug}`}
+            href={detailingServiceHref(city, service.slug)}
             prefetch={false}
             className="px-4 py-2 text-sm rounded-xl border border-gray-200 dark:border-gray-800 text-gray-700 dark:text-gray-300 hover:border-[#1e3a5f] dark:hover:border-[#7a9bcb] hover:text-[#1e3a5f] dark:hover:text-[#7a9bcb] hover:shadow-sm transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1e3a5f] dark:focus-visible:ring-[#7a9bcb] focus-visible:ring-offset-2"
           >

@@ -18,6 +18,7 @@ import {
   isTwinCity,
   landingKeywords,
 } from "@/lib/seo-geo";
+import { categoryLandingHref, uslugaHref } from "@/lib/paths";
 
 interface PageProps {
   params: Promise<{ city: string }>;
@@ -71,7 +72,7 @@ export async function generateMetadata({
     openGraph: {
       title,
       description: `Антикор ${cityData.name}: скрытые полости ${p1}, + днище ${p2}, с грунтованием ${p3}.`,
-      url: `https://nexton.vip/${city}/antikorrozijnaya-obrabotka`,
+      url: `https://nexton.vip${categoryLandingHref(city, "antikorrozijnaya-obrabotka")}`,
       images: [
         {
           url: "/images/categories/antikor.jpg",
@@ -81,7 +82,7 @@ export async function generateMetadata({
       ],
     },
     alternates: {
-      canonical: `https://nexton.vip/${city}/antikorrozijnaya-obrabotka`,
+      canonical: `https://nexton.vip${categoryLandingHref(city, "antikorrozijnaya-obrabotka")}`,
     },
   };
 }
@@ -155,7 +156,7 @@ export default async function AntikorrozijnayaObrabotkaPage({
             "@type": "AutoRepair",
             name: `Антикоррозийная обработка Nexton в ${cityName}`,
             description: `Антикоррозийная обработка кузова в ${geo}. Dinitrol, Noxudol, Body. Гарантия до 3 лет.`,
-            url: `https://nexton.vip/${city}/antikorrozijnaya-obrabotka`,
+            url: `https://nexton.vip${categoryLandingHref(city, "antikorrozijnaya-obrabotka")}`,
             telephone: "+375297115091",
             address: {
               "@type": "PostalAddress",
@@ -370,7 +371,7 @@ export default async function AntikorrozijnayaObrabotkaPage({
             <li>
               <strong>
                 <Link
-                  href={`/${city}/usluga/obrabotka-skrytyh-polostej`}
+                  href={uslugaHref(city, "obrabotka-skrytyh-polostej")}
                   className="text-[#1e3a5f] dark:text-[#7a9bcb] underline hover:no-underline"
                 >
                   Вариант 1 — скрытые полости
@@ -381,7 +382,7 @@ export default async function AntikorrozijnayaObrabotkaPage({
             <li>
               <strong>
                 <Link
-                  href={`/${city}/usluga/antikor-dnishcha-arok`}
+                  href={uslugaHref(city, "antikor-dnishcha-arok")}
                   className="text-[#1e3a5f] dark:text-[#7a9bcb] underline hover:no-underline"
                 >
                   Вариант 2 — скрытые + антикор по днищу
@@ -392,7 +393,7 @@ export default async function AntikorrozijnayaObrabotkaPage({
             <li>
               <strong>
                 <Link
-                  href={`/${city}/usluga/antikorrozijnaya-obrabotka-kompleks`}
+                  href={uslugaHref(city, "antikorrozijnaya-obrabotka-kompleks")}
                   className="text-[#1e3a5f] dark:text-[#7a9bcb] underline hover:no-underline"
                 >
                   Вариант 3 — грунтование + полости + днище
@@ -502,7 +503,7 @@ export default async function AntikorrozijnayaObrabotkaPage({
               return (
                 <Link
                   key={service.id}
-                  href={`/${city}/usluga/${service.slug}`}
+                  href={uslugaHref(city, service.slug)}
                   className="group block rounded-2xl border-2 border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-950 p-6 hover:border-[#1e3a5f] dark:hover:border-[#7a9bcb] hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
                   role="listitem"
                 >

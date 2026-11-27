@@ -11,6 +11,7 @@ import {
   isTwinCity,
   landingKeywords,
 } from "@/lib/seo-geo";
+import { categoryLandingHref, uslugaHref } from "@/lib/paths";
 
 interface PageProps {
   params: Promise<{ city: string }>;
@@ -52,11 +53,11 @@ export async function generateMetadata({
     openGraph: {
       title,
       description: `Заправка от 50 Br, ремонт утечек фреона в ${geo}. Nexton.`,
-      url: `https://nexton.vip/${city}/avtokondicionery`,
+      url: `https://nexton.vip${categoryLandingHref(city, "avtokondicionery")}`,
       images: [{ url: "/og-image.jpg", width: 1200, height: 630 }],
     },
     alternates: {
-      canonical: `https://nexton.vip/${city}/avtokondicionery`,
+      canonical: `https://nexton.vip${categoryLandingHref(city, "avtokondicionery")}`,
     },
   };
 }
@@ -115,7 +116,7 @@ export default async function AvtokondicioneryPage({ params }: PageProps) {
             "@type": "AutoRepair",
             name: `Автокондиционеры Nexton — ${cityName}`,
             description: `Заправка и ремонт автокондиционеров в ${geo}. От 50 Br.`,
-            url: `https://nexton.vip/${city}/avtokondicionery`,
+            url: `https://nexton.vip${categoryLandingHref(city, "avtokondicionery")}`,
             telephone: "+375297115091",
             address: {
               "@type": "PostalAddress",
@@ -192,7 +193,7 @@ export default async function AvtokondicioneryPage({ params }: PageProps) {
           <ul>
             <li>
               <strong>
-                <Link href={`/${city}/usluga/zapravka-kondicionera`}>
+                <Link href={uslugaHref(city, "zapravka-kondicionera")}>
                   Заправка автокондиционера
                 </Link>
               </strong>{" "}
@@ -200,7 +201,7 @@ export default async function AvtokondicioneryPage({ params }: PageProps) {
             </li>
             <li>
               <strong>
-                <Link href={`/${city}/usluga/remont-kondicionera-utechki`}>
+                <Link href={uslugaHref(city, "remont-kondicionera-utechki")}>
                   Ремонт автокондиционеров
                 </Link>
               </strong>{" "}
@@ -208,7 +209,7 @@ export default async function AvtokondicioneryPage({ params }: PageProps) {
             </li>
             <li>
               <strong>
-                <Link href={`/${city}/usluga/payka-trubok-kondicionera`}>
+                <Link href={uslugaHref(city, "payka-trubok-kondicionera")}>
                   Пайка трубок
                 </Link>
               </strong>{" "}
@@ -216,7 +217,7 @@ export default async function AvtokondicioneryPage({ params }: PageProps) {
             </li>
             <li>
               <strong>
-                <Link href={`/${city}/usluga/bakterialnaya-ochistka`}>
+                <Link href={uslugaHref(city, "bakterialnaya-ochistka")}>
                   Бактериальная очистка
                 </Link>
               </strong>{" "}
@@ -238,7 +239,7 @@ export default async function AvtokondicioneryPage({ params }: PageProps) {
               return (
                 <Link
                   key={service.id}
-                  href={`/${city}/usluga/${service.slug}`}
+                  href={uslugaHref(city, service.slug)}
                   className="group block rounded-2xl border-2 border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-950 p-6 hover:border-[#1e3a5f] dark:hover:border-[#7a9bcb] hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
                   role="listitem"
                 >

@@ -11,6 +11,7 @@ import {
   isTwinCity,
   landingKeywords,
 } from "@/lib/seo-geo";
+import { categoryLandingHref, uslugaHref } from "@/lib/paths";
 
 interface PageProps {
   params: Promise<{ city: string }>;
@@ -56,11 +57,11 @@ export async function generateMetadata({
     openGraph: {
       title,
       description: `Ремонт Webasto, Eberspacher, Планар в ${geo}. Гарантия до 6 месяцев.`,
-      url: `https://nexton.vip/${city}/remont-vebasto`,
+      url: `https://nexton.vip${categoryLandingHref(city, "remont-vebasto")}`,
       images: [{ url: "/og-image.jpg", width: 1200, height: 630 }],
     },
     alternates: {
-      canonical: `https://nexton.vip/${city}/remont-vebasto`,
+      canonical: `https://nexton.vip${categoryLandingHref(city, "remont-vebasto")}`,
     },
   };
 }
@@ -117,7 +118,7 @@ export default async function RemontVebastoPage({ params }: PageProps) {
             "@type": "AutoRepair",
             name: `Ремонт вебасто Nexton в ${cityName}`,
             description: `Ремонт вебасто и автономных отопителей в ${geo}. Webasto, Eberspacher, Планар, Бинар.`,
-            url: `https://nexton.vip/${city}/remont-vebasto`,
+            url: `https://nexton.vip${categoryLandingHref(city, "remont-vebasto")}`,
             telephone: "+375297115091",
             address: {
               "@type": "PostalAddress",
@@ -275,7 +276,7 @@ export default async function RemontVebastoPage({ params }: PageProps) {
             <li>
               <strong>
                 <Link
-                  href={`/${city}/usluga/diagnostika-otopiteley`}
+                  href={uslugaHref(city, "diagnostika-otopiteley")}
                   className="text-[#1e3a5f] dark:text-[#7a9bcb] underline hover:no-underline"
                 >
                   Диагностика вебасто
@@ -286,7 +287,7 @@ export default async function RemontVebastoPage({ params }: PageProps) {
             <li>
               <strong>
                 <Link
-                  href={`/${city}/usluga/remont-otopiteley`}
+                  href={uslugaHref(city, "remont-otopiteley")}
                   className="text-[#1e3a5f] dark:text-[#7a9bcb] underline hover:no-underline"
                 >
                   Ремонт вебасто
@@ -297,7 +298,7 @@ export default async function RemontVebastoPage({ params }: PageProps) {
             <li>
               <strong>
                 <Link
-                  href={`/${city}/usluga/remont-blokov-upravleniya`}
+                  href={uslugaHref(city, "remont-blokov-upravleniya")}
                   className="text-[#1e3a5f] dark:text-[#7a9bcb] underline hover:no-underline"
                 >
                   Ремонт блоков управления
@@ -308,7 +309,7 @@ export default async function RemontVebastoPage({ params }: PageProps) {
             <li>
               <strong>
                 <Link
-                  href={`/${city}/usluga/obsluzhivanie-otopiteley`}
+                  href={uslugaHref(city, "obsluzhivanie-otopiteley")}
                   className="text-[#1e3a5f] dark:text-[#7a9bcb] underline hover:no-underline"
                 >
                   Обслуживание перед зимой
@@ -358,7 +359,7 @@ export default async function RemontVebastoPage({ params }: PageProps) {
               return (
                 <Link
                   key={service.id}
-                  href={`/${city}/usluga/${service.slug}`}
+                  href={uslugaHref(city, service.slug)}
                   className="group block rounded-2xl border-2 border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-950 p-6 hover:border-[#1e3a5f] dark:hover:border-[#7a9bcb] hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
                   role="listitem"
                   aria-label={`Подробнее об услуге: ${service.name}`}
