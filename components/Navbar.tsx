@@ -1,6 +1,7 @@
 "use client";
 
 import MegaMenu from "./MegaMenu";
+import CitiesMenu from "./CitiesMenu";
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import ThemeSwitcher from "./ThemeSwitcher";
@@ -10,6 +11,42 @@ import InstagramIcon from "@/components/icons/InstagramIcon";
 import YoutubeIcon from "@/components/icons/YoutubeIcon";
 import TikTokIcon from "@/components/icons/TikTokIcon";
 import WorkTimeStatus from "@/components/WorkTimeStatus";
+
+const desktopLinks = [
+  { name: "Детейлинг", href: "/detailing" },
+  { name: "Блог", href: "/blog" },
+  { name: "Контакты", href: "/#contacts" },
+] as const;
+
+const mobileSections = [
+  {
+    title: "Города",
+    items: [
+      { name: "Автосервис Полоцк", href: "/polotsk" },
+      { name: "Автосервис Новополоцк", href: "/novopolotsk" },
+    ],
+  },
+  {
+    title: "Направления",
+    items: [
+      { name: "Детейлинг", href: "/detailing" },
+      { name: "Автокондиционеры", href: "/avtokondicionery" },
+      { name: "Кузовной ремонт", href: "/kuzovnoy-remont" },
+      { name: "Ремонт вебасто", href: "/remont-vebasto" },
+      { name: "Антикор", href: "/antikorrozijnaya-obrabotka" },
+      { name: "Китайские авто", href: "/remont-kitayskih-avto" },
+      { name: "Все услуги", href: "/#services" },
+    ],
+  },
+  {
+    title: "Ещё",
+    items: [
+      { name: "Блог", href: "/blog" },
+      { name: "О нас", href: "/#about" },
+      { name: "Контакты", href: "/#contacts" },
+    ],
+  },
+] as const;
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -23,44 +60,12 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Убрали "Услуги", так как теперь за это отвечает MegaMenu
-  const desktopItems = [
-    { name: "Полоцк", href: "/polotsk" },
-    { name: "Кузовной", href: "/kuzovnoy-remont" },
-    { name: "Детейлинг", href: "/detailing" },
-    { name: "Кондиционер", href: "/avtokondicionery" },
-    { name: "Вебасто", href: "/remont-vebasto" },
-    { name: "Антикор", href: "/antikorrozijnaya-obrabotka" },
-    { name: "Блог", href: "/blog" },
-    { name: "Контакты", href: "/#contacts" },
-  ];
-
-  const mobileItems = [
-    { name: "Главная", href: "/" },
-    { name: "Автосервис Полоцк", href: "/polotsk" },
-    { name: "Автосервис Новополоцк", href: "/novopolotsk" },
-    { name: "Услуги", href: "/#services" },
-    { name: "Кузовной ремонт", href: "/kuzovnoy-remont" },
-    { name: "Детейлинг Полоцк", href: "/detailing" },
-    { name: "Автокондиционеры", href: "/avtokondicionery" },
-    { name: "Ремонт вебасто", href: "/remont-vebasto" },
-    { name: "Китайские авто", href: "/remont-kitayskih-avto" },
-    {
-      name: "Антикоррозийная обработка",
-      href: "/antikorrozijnaya-obrabotka",
-    },
-    { name: "Вибростенд", href: "/usluga/diagnostika-podveski-vibrostend" },
-    { name: "Блог", href: "/blog" },
-    { name: "О нас", href: "/#about" },
-    { name: "Контакты", href: "/#contacts" },
-  ];
-
   return (
     <nav
       className={`fixed top-[36px] w-full z-50 transition-all duration-500 border-b ${
         scrolled
           ? "bg-white/95 dark:bg-black/95 backdrop-blur-md border-gray-200 dark:border-gray-800 py-3"
-          : "bg-white dark:bg-black border-gray-200 dark:border-gray-800 py-5"
+          : "bg-white dark:bg-black border-gray-200 dark:border-gray-800 py-4"
       }`}
       role="navigation"
       aria-label="Главное меню"
@@ -73,28 +78,36 @@ export default function Navbar() {
             aria-label="Автосервис Nexton — главная страница"
           >
             <div className="absolute -inset-2 bg-gradient-to-r from-gray-300 to-gray-100 dark:from-gray-400 dark:to-gray-600 rounded-lg blur-xl opacity-0 group-hover:opacity-40 transition-all duration-700" />
-            <span className="relative text-2xl md:text-3xl font-bold text-black dark:text-white transition-all duration-500 transform group-hover:scale-110 inline-block">
+            <span className="relative text-2xl md:text-3xl font-bold text-black dark:text-white transition-all duration-500 transform group-hover:scale-105 inline-block">
               NEXTON
             </span>
             <span className="sr-only">Автосервис в Полоцке и Новополоцке</span>
           </Link>
 
-          <div className="hidden lg:flex items-center gap-3 xl:gap-4 2xl:gap-5 min-w-0">
-            {/* Вставляем MegaMenu первым элементом */}
+          <div className="hidden lg:flex items-center gap-1 xl:gap-2 min-w-0">
             <MegaMenu />
-
-            {desktopItems.map((item) => (
+            {desktopLinks.map((item) => (
               <Link
                 key={item.name}
                 href={item.href}
-                className="whitespace-nowrap text-[14px] xl:text-[15px] 2xl:text-base font-medium text-black dark:text-white hover:text-gray-600 dark:hover:text-gray-300 transition-colors duration-300 relative group"
+                className="whitespace-nowrap px-2.5 text-[14px] xl:text-[15px] font-medium text-black dark:text-white hover:text-gray-600 dark:hover:text-gray-300 transition-colors duration-300 relative group"
               >
                 {item.name}
-                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-black dark:bg-white group-hover:w-full transition-all duration-300" />
+                <span className="absolute -bottom-1 left-2.5 w-0 h-0.5 bg-black dark:bg-white group-hover:w-[calc(100%-1.25rem)] transition-all duration-300" />
               </Link>
             ))}
+            <CitiesMenu />
 
-            <div className="flex items-center gap-1 xl:gap-1.5 ml-1 pl-2 xl:pl-4 border-l border-gray-200 dark:border-gray-700 shrink-0">
+            <div className="flex items-center gap-1 ml-2 pl-3 border-l border-gray-200 dark:border-gray-700 shrink-0">
+              <a
+                href="tel:+375297115091"
+                className="inline-flex items-center gap-2 px-3 py-2 mr-1 rounded-lg bg-[#1e3a5f] text-white text-sm font-semibold hover:bg-[#2b4c7c] transition-colors"
+                aria-label="Позвонить +375 29 711-50-91"
+              >
+                <Phone className="w-4 h-4" aria-hidden="true" />
+                <span className="hidden xl:inline">+375 (29) 711-50-91</span>
+                <span className="xl:hidden">Звонок</span>
+              </a>
               <a
                 href="https://t.me/+375297115091"
                 target="_blank"
@@ -102,7 +115,7 @@ export default function Navbar() {
                 className="p-1.5 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-full transition-all duration-300 hover:scale-110"
                 aria-label="Telegram"
               >
-                <Send className="w-[18px] h-[18px] xl:w-5 xl:h-5 text-black dark:text-white hover:text-[#1e3a5f] dark:hover:text-[#7a9bcb] transition-colors duration-300" />
+                <Send className="w-[18px] h-[18px] text-black dark:text-white hover:text-[#1e3a5f] dark:hover:text-[#7a9bcb] transition-colors" />
               </a>
               <a
                 href="https://vk.com/club164841898"
@@ -111,7 +124,7 @@ export default function Navbar() {
                 className="p-1.5 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-full transition-all duration-300 hover:scale-110"
                 aria-label="Группа ВКонтакте"
               >
-                <VkIcon className="w-[18px] h-[18px] xl:w-5 xl:h-5 text-black dark:text-white hover:text-[#1e3a5f] dark:hover:text-[#7a9bcb] transition-colors duration-300" />
+                <VkIcon className="w-[18px] h-[18px] text-black dark:text-white hover:text-[#1e3a5f] dark:hover:text-[#7a9bcb] transition-colors" />
               </a>
               <a
                 href="https://www.instagram.com/nextonservice/"
@@ -120,7 +133,7 @@ export default function Navbar() {
                 className="p-1.5 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-full transition-all duration-300 hover:scale-110"
                 aria-label="Instagram"
               >
-                <InstagramIcon className="w-[18px] h-[18px] xl:w-5 xl:h-5 text-black dark:text-white hover:text-[#1e3a5f] dark:hover:text-[#7a9bcb] transition-colors duration-300" />
+                <InstagramIcon className="w-[18px] h-[18px] text-black dark:text-white hover:text-[#1e3a5f] dark:hover:text-[#7a9bcb] transition-colors" />
               </a>
               <a
                 href="https://tiktok.com/@nextonservice"
@@ -129,7 +142,7 @@ export default function Navbar() {
                 className="p-1.5 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-full transition-all duration-300 hover:scale-110"
                 aria-label="TikTok"
               >
-                <TikTokIcon className="w-[18px] h-[18px] xl:w-5 xl:h-5 text-black dark:text-white hover:text-[#1e3a5f] dark:hover:text-[#7a9bcb] transition-colors duration-300" />
+                <TikTokIcon className="w-[18px] h-[18px] text-black dark:text-white hover:text-[#1e3a5f] dark:hover:text-[#7a9bcb] transition-colors" />
               </a>
               <a
                 href="https://youtube.com/@nextonlife?si=cKMyhJcID9OWUFKQ"
@@ -138,42 +151,21 @@ export default function Navbar() {
                 className="p-1.5 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-full transition-all duration-300 hover:scale-110"
                 aria-label="Наш YouTube канал"
               >
-                <YoutubeIcon className="w-[18px] h-[18px] xl:w-5 xl:h-5 text-black dark:text-white hover:text-red-600 dark:hover:text-red-400 transition-colors duration-300" />
+                <YoutubeIcon className="w-[18px] h-[18px] text-black dark:text-white hover:text-red-600 dark:hover:text-red-400 transition-colors" />
               </a>
-            </div>
-
-            <div className="shrink-0 ml-1">
-              <ThemeSwitcher />
+              <div className="ml-1">
+                <ThemeSwitcher />
+              </div>
             </div>
           </div>
 
-          <div className="lg:hidden flex items-center space-x-2">
+          <div className="lg:hidden flex items-center gap-1.5">
             <a
-              href="https://vk.com/club164841898"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-2 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-full"
-              aria-label="ВКонтакте"
+              href="tel:+375297115091"
+              className="p-2 rounded-lg bg-[#1e3a5f] text-white"
+              aria-label="Позвонить"
             >
-              <VkIcon className="w-5 h-5 text-black dark:text-white" />
-            </a>
-            <a
-              href="https://www.instagram.com/nextonservice/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-2 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-full"
-              aria-label="Instagram"
-            >
-              <InstagramIcon className="w-5 h-5 text-black dark:text-white" />
-            </a>
-            <a
-              href="https://tiktok.com/@nextonservice"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-2 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-full"
-              aria-label="TikTok"
-            >
-              <TikTokIcon className="w-5 h-5 text-black dark:text-white" />
+              <Phone className="w-5 h-5" />
             </a>
             <ThemeSwitcher />
             <button
@@ -188,86 +180,82 @@ export default function Navbar() {
         </div>
 
         {isOpen && (
-          <div className="lg:hidden py-4 border-t border-gray-200 dark:border-gray-800 mt-4">
-            {mobileItems.map((item) => (
-              <Link
-                key={item.name}
-                href={item.href}
-                className="block py-3 text-black dark:text-white hover:text-gray-600 dark:hover:text-gray-300 font-medium border-b border-gray-100 dark:border-gray-900 last:border-0 hover:pl-2 transition-all duration-300"
-                onClick={() => setIsOpen(false)}
-              >
-                {item.name}
-              </Link>
+          <div className="lg:hidden py-4 border-t border-gray-200 dark:border-gray-800 mt-3 max-h-[min(70vh,640px)] overflow-y-auto">
+            {mobileSections.map((section) => (
+              <div key={section.title} className="mb-4">
+                <p className="px-1 mb-1 text-xs font-bold uppercase tracking-wider text-gray-400 dark:text-gray-500">
+                  {section.title}
+                </p>
+                {section.items.map((item) => (
+                  <Link
+                    key={item.name}
+                    href={item.href}
+                    className="block py-2.5 text-black dark:text-white hover:text-[#1e3a5f] dark:hover:text-[#7a9bcb] font-medium border-b border-gray-100 dark:border-gray-900 last:border-0"
+                    onClick={() => setIsOpen(false)}
+                  >
+                    {item.name}
+                  </Link>
+                ))}
+              </div>
             ))}
 
-            <div className="mt-4 pt-4 border-t border-gray-200 dark:border-gray-800">
-              <p className="text-sm text-gray-500 dark:text-gray-400 mb-2">
-                Свяжитесь с нами:
-              </p>
-              <div className="flex flex-col space-y-2">
-                <a
-                  href="tel:+375297115091"
-                  className="flex items-center space-x-2 text-black dark:text-white hover:text-[#1e3a5f] dark:hover:text-[#7a9bcb] transition-all duration-300 hover:pl-2"
-                  onClick={() => setIsOpen(false)}
-                  aria-label="Позвонить по номеру +375 29 711-50-91"
-                >
-                  <Phone size={18} />
-                  <span>+375 (29) 711-50-91</span>
-                </a>
-                <a
-                  href="https://t.me/+375297115091"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center space-x-2 text-black dark:text-white hover:text-[#1e3a5f] dark:hover:text-[#7a9bcb] transition-all duration-300 hover:pl-2"
-                  onClick={() => setIsOpen(false)}
-                  aria-label="Написать в Telegram"
-                >
-                  <Send size={18} />
-                  <span>Telegram</span>
-                </a>
+            <div className="pt-2 border-t border-gray-200 dark:border-gray-800">
+              <a
+                href="tel:+375297115091"
+                className="flex items-center gap-2 py-2.5 text-black dark:text-white font-semibold"
+                onClick={() => setIsOpen(false)}
+                aria-label="Позвонить по номеру +375 29 711-50-91"
+              >
+                <Phone size={18} />
+                <span>+375 (29) 711-50-91</span>
+              </a>
+              <a
+                href="https://t.me/+375297115091"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 py-2.5 text-black dark:text-white"
+                onClick={() => setIsOpen(false)}
+                aria-label="Написать в Telegram"
+              >
+                <Send size={18} />
+                <span>Telegram</span>
+              </a>
+              <div className="flex items-center gap-3 pt-3">
                 <a
                   href="https://vk.com/club164841898"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center space-x-2 text-black dark:text-white hover:text-[#1e3a5f] dark:hover:text-[#7a9bcb] transition-all duration-300 hover:pl-2"
-                  onClick={() => setIsOpen(false)}
-                  aria-label="Группа ВКонтакте"
+                  aria-label="ВКонтакте"
+                  className="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800"
                 >
-                  <VkIcon width={18} height={18} />
-                  <span>ВКонтакте</span>
-                </a>
-                <a
-                  href="https://youtube.com/@nextonlife?si=cKMyhJcID9OWUFKQ"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center space-x-2 text-black dark:text-white hover:text-[#1e3a5f] dark:hover:text-[#7a9bcb] transition-all duration-300 hover:pl-2"
-                  onClick={() => setIsOpen(false)}
-                  aria-label="Наш YouTube канал"
-                >
-                  <YoutubeIcon size={18} />
-                  <span>YouTube</span>
+                  <VkIcon className="w-5 h-5 text-black dark:text-white" />
                 </a>
                 <a
                   href="https://www.instagram.com/nextonservice/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center space-x-2 text-black dark:text-white hover:text-[#1e3a5f] dark:hover:text-[#7a9bcb] transition-all duration-300 hover:pl-2"
-                  onClick={() => setIsOpen(false)}
                   aria-label="Instagram"
+                  className="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800"
                 >
-                  <InstagramIcon width={18} height={18} />
-                  <span>Instagram</span>
+                  <InstagramIcon className="w-5 h-5 text-black dark:text-white" />
                 </a>
                 <a
                   href="https://tiktok.com/@nextonservice"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center space-x-2 text-black dark:text-white hover:text-[#1e3a5f] dark:hover:text-[#7a9bcb] transition-all duration-300 hover:pl-2"
-                  onClick={() => setIsOpen(false)}
                   aria-label="TikTok"
+                  className="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800"
                 >
-                  <TikTokIcon width={18} height={18} />
-                  <span>TikTok</span>
+                  <TikTokIcon className="w-5 h-5 text-black dark:text-white" />
+                </a>
+                <a
+                  href="https://youtube.com/@nextonlife?si=cKMyhJcID9OWUFKQ"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="YouTube"
+                  className="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800"
+                >
+                  <YoutubeIcon className="w-5 h-5 text-black dark:text-white" />
                 </a>
               </div>
               <WorkTimeStatus className="mt-4" />
