@@ -1,7 +1,6 @@
 "use client";
 
 import MegaMenu from "./MegaMenu";
-import CitiesMenu from "./CitiesMenu";
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import ThemeSwitcher from "./ThemeSwitcher";
@@ -21,13 +20,6 @@ const desktopLinks = [
 
 const mobileSections = [
   {
-    title: "Города",
-    items: [
-      { name: "Автосервис Полоцк", href: "/polotsk" },
-      { name: "Автосервис Новополоцк", href: "/novopolotsk" },
-    ],
-  },
-  {
     title: "Направления",
     items: [
       { name: "Ремонт вебасто", href: "/remont-vebasto" },
@@ -42,6 +34,8 @@ const mobileSections = [
   {
     title: "Ещё",
     items: [
+      { name: "Автосервис Полоцк", href: "/polotsk" },
+      { name: "Автосервис Новополоцк", href: "/novopolotsk" },
       { name: "Блог", href: "/blog" },
       { name: "О нас", href: "/#about" },
       { name: "Контакты", href: "/#contacts" },
@@ -97,7 +91,6 @@ export default function Navbar() {
                 <span className="absolute -bottom-1 left-2.5 w-0 h-0.5 bg-black dark:bg-white group-hover:w-[calc(100%-1.25rem)] transition-all duration-300" />
               </Link>
             ))}
-            <CitiesMenu />
 
             <div className="flex items-center gap-1 ml-2 pl-3 border-l border-gray-200 dark:border-gray-700 shrink-0">
               <a
