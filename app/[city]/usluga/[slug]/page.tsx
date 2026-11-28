@@ -15,9 +15,9 @@ import {
   ratesDisclaimer,
 } from "@/lib/nbrb-rates";
 import {
-  cityFirstTitle,
   geoPhrase,
   isLocalMarket,
+  queryCityTitle,
   remoteGeoRobots,
   replaceCityInText,
   serviceSeoForSlug,
@@ -135,14 +135,9 @@ export async function generateMetadata({
 
   const pageTitle = prioritySeo?.title ?? `${service.name} в ${geo}`;
   const absoluteTitle = isLocalMarket(city)
-    ? cityFirstTitle(
-        cityData.name,
-        pageTitle
-          .replace(new RegExp(`\\s+в\\s+${geo.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\s*$`), "")
-          .replace(/\s*[|—\-–].*$/, "")
-          .trim() || service.name,
-      )
+    ? queryCityTitle(pageTitle, cityData.name, geo)
     : `${pageTitle} | Nexton`;
+  const ogAbsoluteTitle = isLocalMarket(city) ? absoluteTitle : ogTitle;
 
   return {
     title: { absolute: absoluteTitle },
@@ -172,7 +167,7 @@ export async function generateMetadata({
         : []),
     ],
     openGraph: {
-      title: ogTitle,
+      title: ogAbsoluteTitle,
       description: ogDescription,
       url: `https://nexton.vip${uslugaHref(city, service.slug)}`,
       siteName: "Nexton",

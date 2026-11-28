@@ -264,7 +264,7 @@ export default async function AvtoservisPage({ params }: PageProps) {
         {/* H1 — каталог услуг; запрос «автосервис» ведёт на /{city} */}
         <header className="mb-10">
           <h1 className="text-4xl sm:text-5xl font-bold text-black dark:text-white mb-4">
-            Услуги автосервиса Nexton в {geo}
+            Услуги автосервиса в {geo}
           </h1>
           <p className="text-xl text-gray-600 dark:text-gray-400 leading-relaxed max-w-3xl">
             Полный спектр услуг по ремонту и обслуживанию автомобилей. Работаем

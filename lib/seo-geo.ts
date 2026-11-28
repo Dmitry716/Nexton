@@ -27,10 +27,52 @@ export function isMajorByGeo(citySlug: string): boolean {
   return isLocalMarket(citySlug) && !isTwinCity(citySlug);
 }
 
-/** Title: «Город — Nexton | …» для локального рынка. */
+/**
+ * Title под поисковый запрос: «запрос Город | Nexton».
+ * Клиент пишет услугу + город, не бренд.
+ */
+export function queryCityTitle(
+  query: string,
+  cityName: string,
+  geo?: string,
+): string {
+  let q = stripGeoFromTitle(query, geo || "").trim();
+  const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  q = q
+    .replace(/\s*\|\s*Nexton\s*$/i, "")
+    .replace(new RegExp(`\\s+${escape(cityName)}\\b`, "gi"), "")
+    .replace(/\s{2,}/g, " ")
+    .trim();
+  if (q) q = q.charAt(0).toUpperCase() + q.slice(1);
+  // «Заправка — от 50 Br» → «Заправка Город — от 50 Br»
+  const dash = q.match(/^(.*?)\s*[—\-–]\s*(.+)$/);
+  if (dash) {
+    return `${dash[1].trim()} ${cityName} — ${dash[2].trim()} | Nexton`;
+  }
+  return `${q} ${cityName} | Nexton`;
+}
+
+/** Убрать «в городе» из title — город ставим именительным в конце запроса. */
+export function stripGeoFromTitle(title: string, geo: string): string {
+  const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  let t = title.replace(/\s*\|\s*Nexton\s*$/i, "");
+  if (geo) {
+    t = t.replace(new RegExp(`\\s+в\\s+${escape(geo)}`, "gi"), "");
+  }
+  t = t.replace(/\s+в\s+Полоцке и Новополоцке/gi, "");
+  t = t.replace(
+    /\s+в\s+(Полоцке|Новополоцке|Витебске|Орше|Минске|Глубоком|Браславе|Верхнедвинске|Россонах|Шарковщине|Шумилино)\b/gi,
+    "",
+  );
+  t = t.replace(/\s{2,}/g, " ").trim();
+  t = t.replace(/^\s*[—\-–|]\s*/, "").trim();
+  t = t.replace(/\s*[—\-–]\s*[—\-–]\s*/g, " — ");
+  return t;
+}
+
+/** @deprecated use queryCityTitle */
 export function cityFirstTitle(cityName: string, rest: string): string {
-  const tail = rest.replace(/^\s*[—\-–|]\s*/, "").trim();
-  return `${cityName} — Nexton | ${tail}`;
+  return queryCityTitle(rest, cityName);
 }
 
 /**
@@ -46,33 +88,33 @@ export function cityHubSeo(
 ): { title: string; description: string } {
   if (citySlug === "polotsk") {
     return {
-      title: cityFirstTitle(
+      title: queryCityTitle(
+        "Автосервис — вебасто и автокондиционер",
         "Полоцк",
-        "автосервис, вебасто, автокондиционер",
       ),
       description: `Автосервис Полоцк — Nexton: ремонт Webasto, Eberspacher и автономных отопителей, заправка и ремонт автокондиционера, кузовной, вибростенд. Ул. Строительная 21в/3. С 2010. +375 (29) 711-50-91`,
     };
   }
   if (citySlug === "novopolotsk") {
     return {
-      title: cityFirstTitle(
+      title: queryCityTitle(
+        "Автосервис — вебасто и автокондиционер",
         "Новополоцк",
-        "автосервис, вебасто, автокондиционер",
       ),
       description: `Автосервис Новополоцк — Nexton: ремонт Webasto, Eberspacher и автономных отопителей, заправка и ремонт автокондиционера, кузовной, вибростенд. С 2010. +375 (29) 711-50-91`,
     };
   }
   if (isLocalMarket(citySlug)) {
     return {
-      title: cityFirstTitle(
+      title: queryCityTitle(
+        "Автосервис — вебасто и автокондиционер",
         cityName,
-        "автосервис, вебасто, автокондиционер",
       ),
       description: `Автосервис ${cityName} — Nexton: ремонт вебасто и автономных отопителей, заправка и ремонт автокондиционера, кузовной, вибростенд. С 2010. +375 (29) 711-50-91`,
     };
   }
   return {
-    title: `${cityName} — Nexton в Полоцке | автосервис, вебасто, автокондиционер`,
+    title: `Автосервис для ${cityName} — Nexton в Полоцке | вебасто, автокондиционер`,
     description: `Принимаем клиентов из ${cityGen} в Nexton (Полоцк): ремонт вебасто и автономных отопителей, заправка и ремонт автокондиционера, кузовной, вибростенд. Ул. Строительная 21в/3. +375 (29) 711-50-91`,
   };
 }
@@ -437,15 +479,9 @@ export function serviceSeoForSlug(
     },
     "diagnostika-podveski-vibrostend": {
       title: isTwinCity(citySlug)
-        ? cityFirstTitle(
-            citySlug === "novopolotsk" ? "Новополоцк" : "Полоцк",
-            "диагностика подвески на вибростенде — от 70 Br",
-          )
+        ? "Диагностика подвески на вибростенде — от 70 Br"
         : isLocalMarket(citySlug)
-          ? cityFirstTitle(
-              cities.find((c) => c.slug === citySlug)?.name || local,
-              "диагностика подвески — вибростенд от 70 Br",
-            )
+          ? "Диагностика подвески — вибростенд от 70 Br"
           : `Диагностика подвески в ${local} — вибростенд от 70 Br`,
       description: isTwinCity(citySlug)
         ? `Диагностика подвески на вибростенде в Полоцке: 15–20 мин, отчёт по амортизаторам. Легковые 70 Br, кроссоверы 90 Br. Запись +375 (29) 711-50-91`

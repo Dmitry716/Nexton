@@ -201,14 +201,11 @@ export default async function DetailingCityPage({ params }: PageProps) {
           className="absolute inset-0 bg-[#1e3a5f]/40 dark:bg-black/50"
         />
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 md:py-32 text-center">
-          <p className="text-sm sm:text-base font-semibold tracking-[0.2em] uppercase text-[#a8c4e8] mb-4 hero-fade-in">
-            Nexton Detailing
-          </p>
           <h1
             lang="ru"
             className="text-[2rem] sm:text-5xl md:text-6xl font-bold text-white mb-4 leading-[1.05] tracking-tight text-balance hero-slide-in"
           >
-            Детейлинг-студия в {cityPrep}
+            Детейлинг в {cityPrep}
           </h1>
           <p
             lang="ru"
