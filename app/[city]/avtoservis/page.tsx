@@ -17,11 +17,11 @@ import {
   Shield,
 } from "lucide-react";
 import {
-  cityFirstTitle,
   geoPhrase,
   isLocalMarket,
   isTwinCity,
   landingKeywords,
+  landingTitle,
   remoteGeoRobots,
 } from "@/lib/seo-geo";
 import { categoryLandingHref, uslugaHref } from "@/lib/paths";
@@ -45,9 +45,13 @@ export async function generateMetadata({
   const geo = geoPhrase(city, cityPrep);
 
   const isPrimaryMarket = isTwinCity(city);
-  const title = isLocalMarket(city)
-    ? cityFirstTitle(cityData.name, "услуги автосервиса — климат, кузов, ходовая")
-    : `${cityData.name} — Nexton в Полоцке | услуги автосервиса`;
+  const title = landingTitle(
+    "Услуги автосервиса — климат, кузов, ходовая",
+    city,
+    cityData.name,
+    cityData.nameGenitive || cityData.name,
+    geo,
+  );
 
   return {
     title: {

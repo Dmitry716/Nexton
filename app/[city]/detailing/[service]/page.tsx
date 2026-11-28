@@ -1,9 +1,5 @@
 import type { Metadata } from "next";
-import {
-  cityFirstTitle,
-  isLocalMarket,
-  remoteGeoRobots,
-} from "@/lib/seo-geo";
+import { isLocalMarket, landingTitle, remoteGeoRobots } from "@/lib/seo-geo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
@@ -49,17 +45,20 @@ export async function generateMetadata({
   const cityPrep = cityData.namePrepositional || cityData.name;
   const isHimchistka = service.slug === "himchistka";
   const serviceLabel = isHimchistka
-    ? `химчистка салона авто — от ${service.priceFrom} ${cityData.currency}`
+    ? `Химчистка салона авто — от ${service.priceFrom} ${cityData.currency}`
     : `${service.name} — от ${service.priceFrom} ${cityData.currency}`;
-  const title = isLocalMarket(city)
-    ? cityFirstTitle(cityData.name, serviceLabel)
-    : `${cityData.name} — Nexton в Полоцке | ${serviceLabel}`;
+  const title = landingTitle(
+    serviceLabel,
+    city,
+    cityData.name,
+    cityData.nameGenitive || cityData.name,
+  );
   const description = isHimchistka
     ? `Химчистка салона авто в ${cityPrep}: ткань, кожа, алькантара — пятна, запахи, бактерии. От ${service.priceFrom} ${cityData.currency}. Студия Nexton. +375 (29) 711-50-91`
     : `${service.description} Цена от ${service.priceFrom} ${cityData.currency}. Гарантия до 5 лет. Звоните: +375297115091`;
 
   return {
-    title,
+    title: { absolute: title },
     description,
     ...remoteGeoRobots(city),
     keywords: [

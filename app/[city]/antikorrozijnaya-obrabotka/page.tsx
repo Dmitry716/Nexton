@@ -13,11 +13,11 @@ import {
   ratesDisclaimer,
 } from "@/lib/nbrb-rates";
 import {
-  cityFirstTitle,
   geoPhrase,
   isLocalMarket,
   isTwinCity,
   landingKeywords,
+  landingTitle,
   remoteGeoRobots,
 } from "@/lib/seo-geo";
 import { categoryLandingHref, uslugaHref } from "@/lib/paths";
@@ -44,12 +44,13 @@ export async function generateMetadata({
   const p2 = formatPriceAmount(1500, cityData.currency, rates);
   const p3 = formatPriceAmount(2500, cityData.currency, rates);
 
-  const title = isLocalMarket(city)
-    ? cityFirstTitle(
-        cityData.name,
-        `антикор от ${p1} — скрытые полости, днище`,
-      )
-    : `${cityData.name} — Nexton в Полоцке | антикор от ${p1}`;
+  const title = landingTitle(
+    `Антикор — от ${p1}, скрытые полости, днище`,
+    city,
+    cityData.name,
+    cityData.nameGenitive || cityData.name,
+    geo,
+  );
 
   return {
     title: {

@@ -16,8 +16,7 @@ import {
 } from "@/lib/nbrb-rates";
 import {
   geoPhrase,
-  isLocalMarket,
-  queryCityTitle,
+  landingTitle,
   remoteGeoRobots,
   replaceCityInText,
   serviceSeoForSlug,
@@ -79,8 +78,6 @@ export async function generateMetadata({
     ? categoryImage
     : `https://nexton.vip${categoryImage}`;
 
-  const ogTitle = prioritySeo?.title ?? `${service.name} в ${geo}`;
-
   const description = replaceCityInText(
     service.description,
     cityName,
@@ -134,11 +131,13 @@ export async function generateMetadata({
   ];
 
   const pageTitle = prioritySeo?.title ?? `${service.name} в ${geo}`;
-  const absoluteTitle = isLocalMarket(city)
-    ? queryCityTitle(pageTitle, cityData.name, geo)
-    : `${pageTitle} | Nexton`;
-  const ogAbsoluteTitle = isLocalMarket(city) ? absoluteTitle : ogTitle;
-
+  const absoluteTitle = landingTitle(
+    pageTitle,
+    city,
+    cityData.name,
+    cityData.nameGenitive || cityData.name,
+    geo,
+  );
   return {
     title: { absolute: absoluteTitle },
     description:
@@ -167,7 +166,7 @@ export async function generateMetadata({
         : []),
     ],
     openGraph: {
-      title: ogAbsoluteTitle,
+      title: absoluteTitle,
       description: ogDescription,
       url: `https://nexton.vip${uslugaHref(city, service.slug)}`,
       siteName: "Nexton",
@@ -176,7 +175,7 @@ export async function generateMetadata({
           url: absoluteOgImage,
           width: 1200,
           height: 630,
-          alt: ogTitle,
+          alt: absoluteTitle,
         },
       ],
       locale: "ru_RU",
@@ -184,7 +183,7 @@ export async function generateMetadata({
     },
     twitter: {
       card: "summary_large_image",
-      title: ogTitle,
+      title: absoluteTitle,
       description: ogDescription,
       images: [absoluteOgImage],
     },

@@ -9,9 +9,9 @@ import DetailingServicesLinks from "@/components/DetailingServicesLinks";
 import DetailingContacts from "@/components/DetailingContacts";
 import DetailingServiceCard from "@/components/DetailingServiceCard";
 import {
-  cityFirstTitle,
   isLocalMarket,
   isTwinCity,
+  landingTitle,
   remoteGeoRobots,
 } from "@/lib/seo-geo";
 import {
@@ -38,17 +38,14 @@ export async function generateMetadata({
   const cityPrep = cityData.namePrepositional || cityData.name;
   const isTwin = isTwinCity(city);
   const local = isLocalMarket(city);
-  const title = isTwin
-    ? cityFirstTitle(
-        cityData.name,
-        "детейлинг — оклейка от 660, тонировка от 330, химчистка",
-      )
-    : local
-      ? cityFirstTitle(
-          cityData.name,
-          "детейлинг — оклейка, тонировка, химчистка",
-        )
-      : `${cityData.name} — Nexton в Полоцке | детейлинг`;
+  const title = landingTitle(
+    isTwin
+      ? "Детейлинг — оклейка от 660, тонировка от 330, химчистка"
+      : "Детейлинг — оклейка, тонировка, химчистка",
+    city,
+    cityData.name,
+    cityData.nameGenitive || cityData.name,
+  );
   const canonical = `https://nexton.vip${detailingCityHref(city)}`;
 
   return {

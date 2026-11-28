@@ -70,9 +70,46 @@ export function stripGeoFromTitle(title: string, geo: string): string {
   return t;
 }
 
-/** @deprecated use queryCityTitle */
+/** @deprecated use queryCityTitle / landingTitle */
 export function cityFirstTitle(cityName: string, rest: string): string {
   return queryCityTitle(rest, cityName);
+}
+
+/**
+ * Дальние GEO (noindex): запрос + «для клиентов из … — работы в Полоцке».
+ */
+export function remoteQueryTitle(query: string, cityGen: string): string {
+  let q = stripGeoFromTitle(query, "")
+    .replace(/\s*\|\s*Nexton\s*$/i, "")
+    .replace(/\s+для клиентов из\s+.+$/i, "")
+    .replace(/\s+—\s*работы в Полоцке\s*$/i, "")
+    // «в Минске / в Великих Луках» перед ценой или концом
+    .replace(
+      /\s+в\s+[А-ЯЁ][А-ЯЁа-яё\-]*(?:\s+[А-ЯЁа-яё\-]+)?(?=\s*[—\-–|]|$)/g,
+      "",
+    )
+    .replace(/\s{2,}/g, " ")
+    .trim();
+  if (q) q = q.charAt(0).toUpperCase() + q.slice(1);
+  const dash = q.match(/^(.*?)\s*[—\-–]\s*(.+)$/);
+  if (dash) {
+    return `${dash[1].trim()} для клиентов из ${cityGen} — ${dash[2].trim()} | Nexton`;
+  }
+  return `${q} для клиентов из ${cityGen} — работы в Полоцке | Nexton`;
+}
+
+/** Единый title: локальный рынок → queryCityTitle; дальние → remoteQueryTitle. */
+export function landingTitle(
+  query: string,
+  citySlug: string,
+  cityName: string,
+  cityGen: string,
+  geo?: string,
+): string {
+  if (isLocalMarket(citySlug)) {
+    return queryCityTitle(query, cityName, geo);
+  }
+  return remoteQueryTitle(query, cityGen);
 }
 
 /**
@@ -109,8 +146,8 @@ export function cityHubSeo(
     };
   }
   return {
-    title: `Автосервис для ${cityName} — Nexton в Полоцке | вебасто, автокондиционер`,
-    description: `Принимаем клиентов из ${cityGen} в Nexton (Полоцк): ремонт вебасто и автономных отопителей, заправка и ремонт автокондиционера, кузовной, вибростенд. Ул. Строительная 21в/3. +375 (29) 711-50-91`,
+    title: remoteQueryTitle("Автосервис — вебасто, автокондиционер", cityGen),
+    description: `Принимаем клиентов из ${cityGen} в автосервисе в Полоцке: ремонт вебасто и автономных отопителей, заправка и ремонт автокондиционера, кузовной, вибростенд. Ул. Строительная 21в/3. +375 (29) 711-50-91`,
   };
 }
 
@@ -482,7 +519,7 @@ export function serviceSeoForSlug(
         ? `Диагностика подвески на вибростенде в Полоцке: 15–20 мин, отчёт по амортизаторам. Легковые 70 Br, кроссоверы 90 Br. Запись +375 (29) 711-50-91`
         : `Диагностика подвески в ${local} на вибростенде: 15–20 мин, отчёт по амортизаторам. Легковые 70 Br, кроссоверы 90 Br. Nexton. +375 (29) 711-50-91`,
       h1: isTwinCity(citySlug)
-        ? `Диагностика подвески на вибростенде`
+        ? `Диагностика подвески на вибростенде в ${geo}`
         : `Вибростенд в ${local} — диагностика подвески`,
       kw: [
         "вибростенд",
@@ -593,29 +630,31 @@ export function serviceSeoForSlug(
   );
 }
 
-/** Дальние GEO: честно «для города, работы в Полоцке» (страницы noindex). */
+/**
+ * Дальние GEO: description/H1 — честный service-area.
+ * Title оставляем с «в geo» — финалит landingTitle на странице.
+ */
 function finalizeRemoteServiceSeo(
   seo: ServiceSeoBlock,
   citySlug: string,
   geo: string,
 ): ServiceSeoBlock {
   if (isLocalMarket(citySlug)) return seo;
-  const cityName =
-    cities.find((c) => c.slug === citySlug)?.name ?? geo;
+  const city = cities.find((c) => c.slug === citySlug);
+  const cityName = city?.name ?? geo;
+  const cityGen = city?.nameGenitive || cityName;
   const inGeo = ` в ${geo}`;
   return {
-    title: seo.title.includes("для ")
-      ? seo.title
-      : seo.title.replace(inGeo, ` для ${cityName}`),
+    title: seo.title,
     description: seo.description.includes("Полоцк")
-      ? seo.description.replace(inGeo, ` для клиентов из ${cityName}`)
+      ? seo.description.replace(inGeo, ` для клиентов из ${cityGen}`)
       : seo.description.replace(
           inGeo,
-          ` в Полоцке для клиентов из ${cityName}`,
+          ` в Полоцке для клиентов из ${cityGen}`,
         ),
     h1: seo.h1.includes("для ")
       ? seo.h1
-      : seo.h1.replace(inGeo, ` для ${cityName} (работы в Полоцке)`),
+      : seo.h1.replace(inGeo, ` для клиентов из ${cityGen} (работы в Полоцке)`),
     keywords: seo.keywords,
   };
 }

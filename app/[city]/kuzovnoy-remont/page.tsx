@@ -6,10 +6,10 @@ import { Wrench, Car, Hammer, Paintbrush, Sparkles } from "lucide-react";
 import type { Metadata } from "next";
 import ReviewsSection from "@/components/ReviewsSection";
 import {
-  cityFirstTitle,
   geoPhrase,
   isLocalMarket,
   landingKeywords,
+  landingTitle,
   remoteGeoRobots,
 } from "@/lib/seo-geo";
 import { categoryLandingHref, uslugaHref } from "@/lib/paths";
@@ -31,12 +31,13 @@ export async function generateMetadata({
 
   const cityPrep = cityData.namePrepositional || cityData.name;
   const geo = geoPhrase(city, cityPrep);
-  const title = isLocalMarket(city)
-    ? cityFirstTitle(
-        cityData.name,
-        "кузовной ремонт — покраска авто, PDR, рихтовка",
-      )
-    : `${cityData.name} — Nexton в Полоцке | кузовной ремонт`;
+  const title = landingTitle(
+    "Кузовной ремонт — покраска авто, PDR, рихтовка",
+    city,
+    cityData.name,
+    cityData.nameGenitive || cityData.name,
+    geo,
+  );
 
   return {
     title: {
