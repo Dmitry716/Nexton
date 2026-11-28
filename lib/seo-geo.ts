@@ -442,7 +442,10 @@ export function serviceSeoForSlug(
             "диагностика подвески на вибростенде — от 70 Br",
           )
         : isLocalMarket(citySlug)
-          ? cityFirstTitle(local, "диагностика подвески — вибростенд от 70 Br")
+          ? cityFirstTitle(
+              cities.find((c) => c.slug === citySlug)?.name || local,
+              "диагностика подвески — вибростенд от 70 Br",
+            )
           : `Диагностика подвески в ${local} — вибростенд от 70 Br`,
       description: isTwinCity(citySlug)
         ? `Диагностика подвески на вибростенде в Полоцке: 15–20 мин, отчёт по амортизаторам. Легковые 70 Br, кроссоверы 90 Br. Запись +375 (29) 711-50-91`
