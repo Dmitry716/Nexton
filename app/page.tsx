@@ -207,69 +207,61 @@ export default function Home() {
       {/* Hero секция */}
       <HeroSection />
 
-      {/* Быстрые ссылки на ключевые услуги — вне hero, без конкуренции с H1 */}
+      {/* Быстрые ссылки — города и направления, вне hero */}
       <section
         className="border-b border-gray-200 dark:border-gray-800 bg-white dark:bg-black"
-        aria-label="Популярные услуги"
+        aria-label="Популярные направления"
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col items-center gap-3 text-sm sm:text-base">
-          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-6 space-y-3.5">
+          <div className="flex flex-wrap items-center justify-center gap-2">
             <Link
               href="/polotsk"
-              className="font-semibold text-[#1e3a5f] dark:text-[#7a9bcb] underline-offset-4 hover:underline"
+              className="inline-flex items-center rounded-lg border border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-gray-950 px-3 py-1.5 text-sm font-medium text-black dark:text-white hover:border-gray-400 dark:hover:border-gray-600 transition-colors"
             >
               Автосервис Полоцк
             </Link>
-            <span className="text-gray-300 dark:text-gray-700" aria-hidden="true">|</span>
             <Link
               href="/novopolotsk"
-              className="font-semibold text-[#1e3a5f] dark:text-[#7a9bcb] underline-offset-4 hover:underline"
+              className="inline-flex items-center rounded-lg border border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-gray-950 px-3 py-1.5 text-sm font-medium text-black dark:text-white hover:border-gray-400 dark:hover:border-gray-600 transition-colors"
             >
               Автосервис Новополоцк
             </Link>
-            <span className="text-gray-300 dark:text-gray-700" aria-hidden="true">|</span>
-            <Link
-              href="/avtokondicionery"
-              className="font-semibold text-[#1e3a5f] dark:text-[#7a9bcb] underline-offset-4 hover:underline"
-            >
-              Кондиционер
-            </Link>
-            <span className="text-gray-300 dark:text-gray-700" aria-hidden="true">|</span>
-            <Link
-              href="/antikorrozijnaya-obrabotka"
-              className="font-semibold text-[#1e3a5f] dark:text-[#7a9bcb] underline-offset-4 hover:underline"
-            >
-              Антикор Полоцк
-            </Link>
-            <span className="text-gray-300 dark:text-gray-700" aria-hidden="true">|</span>
-            <Link
-              href="/detailing"
-              className="font-semibold text-[#1e3a5f] dark:text-[#7a9bcb] underline-offset-4 hover:underline"
-            >
-              Детейлинг Полоцк
-            </Link>
-            <span className="text-gray-300 dark:text-gray-700" aria-hidden="true">|</span>
-            <Link
-              href="/usluga/diagnostika-podveski-vibrostend"
-              className="font-semibold text-[#1e3a5f] dark:text-[#7a9bcb] underline-offset-4 hover:underline"
-            >
-              Вибростенд
-            </Link>
-            <span className="text-gray-300 dark:text-gray-700" aria-hidden="true">|</span>
-            <Link
-              href="/kuzovnoy-remont"
-              className="font-semibold text-[#1e3a5f] dark:text-[#7a9bcb] underline-offset-4 hover:underline"
-            >
-              Кузовной
-            </Link>
-            <span className="text-gray-300 dark:text-gray-700" aria-hidden="true">|</span>
-            <Link
-              href="/remont-vebasto"
-              className="font-semibold text-[#1e3a5f] dark:text-[#7a9bcb] underline-offset-4 hover:underline"
-            >
-              Вебасто
-            </Link>
           </div>
+
+          <nav
+            className="flex flex-wrap items-center justify-center gap-2"
+            aria-label="Направления услуг"
+          >
+            {[
+              { name: "Ремонт вебасто", href: "/remont-vebasto" },
+              {
+                name: "Заправка и ремонт автокондиционера",
+                href: "/avtokondicionery",
+              },
+              { name: "Кузовной ремонт", href: "/kuzovnoy-remont" },
+              {
+                name: "Антикоррозийная обработка",
+                href: "/antikorrozijnaya-obrabotka",
+              },
+              { name: "Детейлинг", href: "/detailing" },
+              {
+                name: "Диагностика подвески на вибростенде",
+                href: "/usluga/diagnostika-podveski-vibrostend",
+              },
+              {
+                name: "Ремонт китайских автомобилей",
+                href: "/remont-kitayskih-avto",
+              },
+            ].map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="inline-flex items-center rounded-lg px-3 py-1.5 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-900 hover:text-black dark:hover:text-white transition-colors"
+              >
+                {item.name}
+              </Link>
+            ))}
+          </nav>
         </div>
       </section>
 
