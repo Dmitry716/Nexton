@@ -36,10 +36,10 @@ export default function HeroSection({
       <div className="relative z-10 max-w-4xl mx-auto px-6 sm:px-8 lg:px-10 py-16 sm:py-20">
         <div className="text-center">
           <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold mb-5 text-black dark:text-white tracking-tight animate-slide-left leading-[1.1]">
-            {isPolotsk
-              ? "Автосервис Полоцк"
+            {isHomeTwin || isPolotsk
+              ? "Автосервис в Полоцке"
               : isNovopolotsk
-                ? "Автосервис Новополоцк"
+                ? "Автосервис в Новополоцке"
                 : `Автосервис в ${cityText}`}
           </h1>
 
