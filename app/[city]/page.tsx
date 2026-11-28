@@ -12,7 +12,6 @@ import {
   cityHubSeo,
   geoPhrase,
   isLocalMarket,
-  isMajorByGeo,
   isTwinCity,
   remoteGeoRobots,
 } from "@/lib/seo-geo";
