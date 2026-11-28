@@ -2,7 +2,7 @@ import { services } from "@/data/services";
 import { cities } from "@/data/cities";
 import { detailingServices, detailingCitySlugs } from "@/data/detailing";
 import { articles } from "@/app/blog/data/articles";
-import { isTwinCity } from "@/lib/seo-geo";
+import { isTwinCity, LOCAL_MARKET_SLUGS } from "@/lib/seo-geo";
 import {
   categoryLandingHref,
   detailingCityHref,
@@ -39,19 +39,9 @@ const ANTIKOR_TIER_SLUGS = new Set([
 ]);
 
 function cityPriority(slug: string): number {
-  // Домашний рынок выше дальнего GEO — crawl budget на twin
+  // Crawl budget: twin → радиус ~100 км → остальное BY → дальнее GEO
   if (slug === "polotsk" || slug === "novopolotsk") return 1.0;
-  if (
-    slug === "vitebsk" ||
-    slug === "minsk" ||
-    slug === "brest" ||
-    slug === "grodno" ||
-    slug === "gomel" ||
-    slug === "mogilev" ||
-    slug === "orsha" ||
-    slug === "glubokoe"
-  )
-    return 0.7;
+  if ((LOCAL_MARKET_SLUGS as readonly string[]).includes(slug)) return 0.85;
   if (
     slug === "riga" ||
     slug === "vilnius" ||
@@ -61,8 +51,9 @@ function cityPriority(slug: string): number {
     slug === "smolensk" ||
     slug === "velikie-luki"
   )
-    return 0.4;
-  return 0.55;
+    return 0.35;
+  // Дальние BY (Минск, областные центры) — ниже локального радиуса
+  return 0.5;
 }
 
 export default function sitemap(): MetadataRoute.Sitemap {

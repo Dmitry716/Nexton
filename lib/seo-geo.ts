@@ -11,16 +11,23 @@ export function isTwinCity(citySlug: string): boolean {
  * Priority GEO (analytics / partner rollout order).
  * Meta и title пишем как локальное присутствие в каждом городе.
  */
+/** Приоритет GEO: twin + радиус ~100 км от Полоцка. */
 export const MAJOR_BY_GEO = [
   "vitebsk",
-  "minsk",
-  "gomel",
-  "mogilev",
-  "brest",
-  "grodno",
   "orsha",
   "glubokoe",
   "braslav",
+  "verhnedvinsk",
+  "rossony",
+  "sharkovshchina",
+  "shumilino",
+] as const;
+
+/** Домашний рынок для SEO/звонков: Полоцк, Новополоцк и до ~100 км. */
+export const LOCAL_MARKET_SLUGS = [
+  "polotsk",
+  "novopolotsk",
+  ...MAJOR_BY_GEO,
 ] as const;
 
 export function isMajorByGeo(citySlug: string): boolean {
