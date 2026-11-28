@@ -5,12 +5,7 @@ import Link from "next/link";
 import { Flame, Wrench, ScanSearch, Settings } from "lucide-react";
 import type { Metadata } from "next";
 import ReviewsSection from "@/components/ReviewsSection";
-import {
-  geoPhrase,
-  isMajorByGeo,
-  isTwinCity,
-  landingKeywords,
-} from "@/lib/seo-geo";
+import { geoPhrase, landingKeywords } from "@/lib/seo-geo";
 import { categoryLandingHref, uslugaHref } from "@/lib/paths";
 
 interface PageProps {
@@ -30,33 +25,28 @@ export async function generateMetadata({
 
   const cityPrep = cityData.namePrepositional || cityData.name;
   const geo = geoPhrase(city, cityPrep);
-  const isMajor = isTwinCity(city) || isMajorByGeo(city);
-  const title = isMajor
-    ? city === "minsk"
-      ? `Ремонт вебасто и Eberspacher для Минска | Nexton в Полоцке`
-      : `Ремонт вебасто ${cityData.name} — Webasto, Eberspacher | Nexton`
-    : `Ремонт вебасто и Eberspacher в ${geo} | Nexton`;
+  // Хаб направления — широкий интент; узкий «ремонт вебасто» → /usluga/remont-otopiteley
+  const title = `Вебасто и автономные отопители ${cityData.name} — диагностика, ремонт, обслуживание | Nexton`;
 
   return {
     title: {
       absolute: title,
     },
-    description: isMajor
-      ? `Ремонт вебасто и Eberspacher для клиентов из ${cityData.nameGenitive || cityData.name}: диагностика, свечи, камера, блоки. Работы в Полоцке. +375 (29) 711-50-91`
-      : `Ремонт вебасто и автономных отопителей Eberspacher в ${geo}: диагностика, свечи, чистка камеры, блоки Webasto, Планар, Бинар. Гарантия до 6 месяцев. Nexton. +375297115091`,
+    description: `Вебасто и автономные отопители в ${geo}: диагностика, ремонт и обслуживание Webasto, Eberspacher, Планар, Бинар. Гарантия до 6 месяцев. Nexton. +375 (29) 711-50-91`,
     keywords: landingKeywords(city, [
+      "вебасто",
+      "автономные отопители",
       "ремонт вебасто",
       "ремонт Webasto",
-      "вебасто",
       "диагностика вебасто",
+      "обслуживание вебасто",
       "ремонт автономных отопителей",
-      "ремонт webasto",
       "ремонт eberspacher",
       "eberspacher",
     ]),
     openGraph: {
       title,
-      description: `Ремонт Webasto, Eberspacher, Планар в ${geo}. Гарантия до 6 месяцев.`,
+      description: `Диагностика, ремонт и обслуживание Webasto, Eberspacher, Планар в ${geo}.`,
       url: `https://nexton.vip${categoryLandingHref(city, "remont-vebasto")}`,
       images: [{ url: "/og-image.jpg", width: 1200, height: 630 }],
     },
@@ -208,12 +198,12 @@ export default async function RemontVebastoPage({ params }: PageProps) {
             className="text-3xl sm:text-4xl md:text-5xl font-bold text-black dark:text-white mb-3"
             itemProp="headline"
           >
-            Ремонт вебасто в {geo}
+            Вебасто и автономные отопители в {geo}
           </h1>
           <p className="text-lg sm:text-xl text-gray-600 dark:text-gray-400 leading-relaxed">
-            Диагностика и ремонт Webasto, Eberspacher, Планар, Бинар. Свечи,
-            камера сгорания, насосы-дозаторы, блоки управления. Работаем с 2010
-            года. Гарантия до 6 месяцев.
+            Диагностика, ремонт и обслуживание Webasto, Eberspacher, Планар,
+            Бинар. Свечи, камера сгорания, насосы-дозаторы, блоки управления.
+            Работаем с 2010 года. Гарантия до 6 месяцев.
           </p>
         </header>
 

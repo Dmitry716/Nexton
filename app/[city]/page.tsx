@@ -146,10 +146,7 @@ export default async function CityPage({
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "AutoRepair",
-            name:
-              city === "glubokoe"
-                ? "Автосервис Nexton для клиентов из Глубокого"
-                : `Автосервис Nexton в ${cityData.name}`,
+            name: `Автосервис Nexton в ${cityData.name}`,
             alternateName: "Автосервис Nexton",
             description: cityData.description,
             url: `https://nexton.vip/${city}`,
@@ -265,11 +262,23 @@ export default async function CityPage({
                 </a>
                 .
               </>
+            ) : isForeign ? (
+              <>
+                Работы выполняются в автосервисе Nexton в Полоцке (Беларусь).
+                Обслуживаем клиентов из {cityGen}. Цены на сайте — в{" "}
+                {priceCurrencyLabel}.
+              </>
             ) : (
               <>
-                Работы выполняются в автосервисе Nexton в Полоцке
-                {isForeign ? " (Беларусь)" : ""}. Обслуживаем клиентов из{" "}
-                {cityGen}. Цены на сайте — в {priceCurrencyLabel}.
+                Автосервис Nexton в {cityPrep}. Цены на сайте — в{" "}
+                {priceCurrencyLabel}. Запись{" "}
+                <a
+                  href="tel:+375297115091"
+                  className="font-semibold text-[#1e3a5f] dark:text-[#7a9bcb] underline-offset-4 hover:underline"
+                >
+                  +375 (29) 711-50-91
+                </a>
+                .
               </>
             )}
           </p>
@@ -291,7 +300,7 @@ export default async function CityPage({
                 title: "Опыт с 2010 года",
                 text: isTwin
                   ? "Тысячи довольных клиентов в Полоцке, Новополоцке и области. Знаем каждую систему."
-                  : `Тысячи довольных клиентов. Принимаем авто из ${cityGen}. Знаем каждую систему.`,
+                  : `Тысячи довольных клиентов в ${cityPrep}. Знаем каждую систему.`,
               },
               {
                 title: "Профессиональное оборудование",
@@ -326,29 +335,19 @@ export default async function CityPage({
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="text-center mb-16">
             <h2 className="text-4xl md:text-5xl font-bold mb-4 text-black dark:text-white animate-fade-in">
-              {isTwin ? (
-                <>
-                  Услуги автосервиса в{" "}
-                  <span className="bg-gradient-to-r from-[#1e3a5f] to-[#2b4c7c] dark:from-[#7a9bcb] dark:to-[#5a7bb0] bg-clip-text text-transparent">
-                    {cityPrep}
-                  </span>
-                </>
-              ) : (
-                <>
-                  Услуги для клиентов из{" "}
-                  <span className="bg-gradient-to-r from-[#1e3a5f] to-[#2b4c7c] dark:from-[#7a9bcb] dark:to-[#5a7bb0] bg-clip-text text-transparent">
-                    {cityGen}
-                  </span>
-                </>
-              )}
+              <>
+                Услуги автосервиса в{" "}
+                <span className="bg-gradient-to-r from-[#1e3a5f] to-[#2b4c7c] dark:from-[#7a9bcb] dark:to-[#5a7bb0] bg-clip-text text-transparent">
+                  {cityPrep}
+                </span>
+              </>
             </h2>
             <p
               className="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto animate-fade-in mb-6"
               style={{ animationDelay: "0.2s" }}
             >
-              {city === "glubokoe"
-                ? "Заправка и ремонт автокондиционеров, вебасто, радиаторы, кузовной, антикор и китайские авто — записываем из Глубокого в сервис в Полоцке."
-                : "Ремонт климата и кузова, бензиновые китайские авто, диагностика подвески. Ниже — все направления с описанием и ценами в BYN."}
+              Ремонт климата и кузова, бензиновые китайские авто, диагностика
+              подвески. Ниже — все направления с описанием и ценами в BYN.
             </p>
             <p
               className="text-sm text-gray-500 dark:text-gray-500 max-w-3xl mx-auto animate-fade-in"

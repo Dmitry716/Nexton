@@ -28,9 +28,9 @@ export async function generateMetadata({
 
   return {
     title: {
-      absolute: `Ремонт китайских автомобилей в ${geo} — Geely, Chery, Haval | Nexton`,
+      absolute: `Китайские автомобили ${cityData.name} — Geely, Chery, Haval | Nexton`,
     },
-    description: `Ремонт бензиновых китайских авто в ${geo}: диагностика, двигатель, ходовая, кузов после ДТП. Электромобили не принимаем. Geely, Chery, Haval, Changan. Nexton. +375297115091`,
+    description: `Китайские автомобили в ${geo}: диагностика, ремонт двигателя и ходовой, кузов после ДТП. Geely, Chery, Haval, Changan. Электромобили не принимаем. Nexton. +375 (29) 711-50-91`,
     keywords: landingKeywords(city, [
       "ремонт китайских автомобилей",
       "ремонт китайских авто",
@@ -40,7 +40,7 @@ export async function generateMetadata({
       "ремонт changan",
     ]),
     openGraph: {
-      title: `Ремонт китайских автомобилей в ${geo} | Nexton`,
+      title: `Китайские автомобили ${cityData.name} | Nexton`,
       description: `Диагностика и ремонт бензиновых Geely, Chery, Haval в ${geo}.`,
       url: `https://nexton.vip${categoryLandingHref(city, "remont-kitayskih-avto")}`,
       images: [{ url: "/og-image.jpg", width: 1200, height: 630 }],

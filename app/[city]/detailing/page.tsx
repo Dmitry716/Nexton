@@ -8,7 +8,7 @@ import WhyChooseUsDetailing from "@/components/WhyChooseUsDetailing";
 import DetailingServicesLinks from "@/components/DetailingServicesLinks";
 import DetailingContacts from "@/components/DetailingContacts";
 import DetailingServiceCard from "@/components/DetailingServiceCard";
-import { isMajorByGeo, isTwinCity } from "@/lib/seo-geo";
+import { isTwinCity } from "@/lib/seo-geo";
 import {
   detailingCityHref,
   detailingServiceHref,
@@ -32,21 +32,14 @@ export async function generateMetadata({
 
   const cityPrep = cityData.namePrepositional || cityData.name;
   const isTwin = isTwinCity(city);
-  const isMajor = isTwin || isMajorByGeo(city);
   const title = isTwin
     ? `Детейлинг ${cityData.name} — студия Nexton | оклейка от 660, тонировка от 330, химчистка`
-    : isMajor
-      ? `Детейлинг ${cityData.name} — оклейка, тонировка, химчистка | Nexton`
-      : `Детейлинг-студия Nexton в ${cityPrep} — оклейка, тонировка, химчистка`;
+    : `Детейлинг ${cityData.name} — оклейка, тонировка, химчистка | Nexton`;
   const canonical = `https://nexton.vip${detailingCityHref(city)}`;
 
   return {
     title: { absolute: title },
-    description: isTwin
-      ? `Детейлинг в ${cityPrep}: оклейка плёнкой от 660 BYN, тонировка по ГОСТ от 330 BYN, химчистка салона, полировка, керамика. Студия Nexton. Запись +375 (29) 711-50-91`
-      : isMajor
-        ? `Детейлинг для клиентов из ${cityData.nameGenitive || cityData.name}: оклейка плёнкой от 660 BYN, тонировка от 330 BYN, химчистка салона. Студия Nexton. +375 (29) 711-50-91`
-        : `Детейлинг-студия Nexton в ${cityPrep}: оклейка авто защитной плёнкой от 660 BYN, тонировка по ГОСТ от 330 BYN, химчистка салона, полировка, керамика, антикор. Звоните: +375297115091`,
+    description: `Детейлинг в ${cityPrep}: оклейка плёнкой от 660 BYN, тонировка по ГОСТ от 330 BYN, химчистка салона, полировка, керамика. Студия Nexton. +375 (29) 711-50-91`,
     keywords: [
       `детейлинг ${cityData.name}`,
       `детейлинг-студия ${cityData.name}`,
@@ -274,7 +267,7 @@ export default async function DetailingCityPage({ params }: PageProps) {
                 Детейлинг по городам
               </h2>
               <p className="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
-                Услуги студии Nexton для клиентов из других городов.
+                Детейлинг-студия Nexton в {cityPrep}.
               </p>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">

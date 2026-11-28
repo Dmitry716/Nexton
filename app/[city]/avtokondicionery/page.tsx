@@ -5,12 +5,7 @@ import Link from "next/link";
 import { Wind, Wrench, Droplets, Search } from "lucide-react";
 import type { Metadata } from "next";
 import ReviewsSection from "@/components/ReviewsSection";
-import {
-  geoPhrase,
-  isMajorByGeo,
-  isTwinCity,
-  landingKeywords,
-} from "@/lib/seo-geo";
+import { geoPhrase, landingKeywords } from "@/lib/seo-geo";
 import { categoryLandingHref, uslugaHref } from "@/lib/paths";
 
 interface PageProps {
@@ -30,29 +25,24 @@ export async function generateMetadata({
 
   const cityPrep = cityData.namePrepositional || cityData.name;
   const geo = geoPhrase(city, cityPrep);
-  const isMajor = isTwinCity(city) || isMajorByGeo(city);
-  const title = isMajor
-    ? city === "minsk"
-      ? `Заправка и ремонт автокондиционера для Минска | Nexton в Полоцке`
-      : `Заправка и ремонт автокондиционера в ${cityData.name} | Nexton`
-    : `Заправка и ремонт автокондиционеров в ${geo} | Nexton`;
+  // Хаб направления — широкий интент; узкие запросы → /usluga/...
+  const title = `Автокондиционеры ${cityData.name} — заправка, ремонт, обслуживание | Nexton`;
 
   return {
     title: { absolute: title },
-    description: isMajor
-      ? `Заправка и ремонт автокондиционеров для клиентов из ${cityData.nameGenitive || cityData.name}: от 50 Br, поиск утечек фреона, пайка трубок. Работы в Полоцке. +375 (29) 711-50-91`
-      : `Заправка автокондиционера от 50 Br и ремонт утечек фреона в ${geo}. Автоклимат Nexton, ул. Строительная 21в/3. +375 (29) 711-50-91`,
+    description: `Автокондиционеры в ${geo}: заправка от 50 Br, поиск утечек фреона, пайка трубок, обслуживание. Nexton. +375 (29) 711-50-91`,
     keywords: landingKeywords(city, [
+      "автокондиционер",
+      "автокондиционеры",
       "заправка автокондиционера",
       "ремонт автокондиционеров",
-      "автокондиционер",
       "автоклимат",
       "заправка кондиционера авто",
       "утечка фреона",
     ]),
     openGraph: {
       title,
-      description: `Заправка от 50 Br, ремонт утечек фреона в ${geo}. Nexton.`,
+      description: `Заправка, ремонт и обслуживание автокондиционеров в ${geo}. Nexton.`,
       url: `https://nexton.vip${categoryLandingHref(city, "avtokondicionery")}`,
       images: [{ url: "/og-image.jpg", width: 1200, height: 630 }],
     },
@@ -70,10 +60,7 @@ export default async function AvtokondicioneryPage({ params }: PageProps) {
   const cityPrep = cityData.namePrepositional || cityData.name;
   const cityName = cityData.name;
   const geo = geoPhrase(city, cityPrep);
-  const isMinsk = city === "minsk";
-  const h1 = isMinsk
-    ? "Автокондиционеры для Минска — работы в Полоцке"
-    : `Заправка и ремонт автокондиционеров в ${geo}`;
+  const h1 = `Автокондиционеры в ${geo} — заправка, ремонт, обслуживание`;
 
   const acServices = services.filter((s) => s.category === "avtokondicionery");
 
@@ -184,9 +171,7 @@ export default async function AvtokondicioneryPage({ params }: PageProps) {
         <article className="prose prose-lg max-w-none dark:prose-invert mb-10">
           <h2>Автокондиционеры в {geo}: заправка и ремонт</h2>
           <p>
-            {isMinsk
-              ? "Принимаем клиентов из Минска в сервисе Nexton в Полоцке."
-              : `В ${geo} принимаем на заправку и ремонт автокондиционеров.`}{" "}
+            В {geo} принимаем на заправку и ремонт автокондиционеров.
             Вакуумируем систему, заправляем фреон и масло, ищем утечки УФ и
             азотом, паяем трубки аргоном.
           </p>

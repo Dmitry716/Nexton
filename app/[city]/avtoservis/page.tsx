@@ -16,12 +16,7 @@ import {
   ScanSearch,
   Shield,
 } from "lucide-react";
-import {
-  geoPhrase,
-  isMajorByGeo,
-  isTwinCity,
-  landingKeywords,
-} from "@/lib/seo-geo";
+import { geoPhrase, isTwinCity, landingKeywords } from "@/lib/seo-geo";
 import { categoryLandingHref, uslugaHref } from "@/lib/paths";
 
 interface PageProps {
@@ -43,20 +38,13 @@ export async function generateMetadata({
   const geo = geoPhrase(city, cityPrep);
 
   const isPrimaryMarket = isTwinCity(city);
-  const isMajor = isPrimaryMarket || isMajorByGeo(city);
-  const title = isMajor
-    ? city === "minsk"
-      ? `Услуги автосервиса для Минска — Nexton в Полоцке`
-      : `Автосервис ${cityData.name} — услуги Nexton | климат, кузов, ходовая`
-    : `Услуги автосервиса Nexton в ${geo}`;
+  const title = `Автосервис ${cityData.name} — услуги Nexton | климат, кузов, ходовая`;
 
   return {
     title: {
       absolute: title,
     },
-    description: isMajor
-      ? `Каталог услуг для клиентов из ${cityData.nameGenitive || cityData.name}: заправка кондиционера, антикор, вебасто, кузовной, вибростенд. Работы в Полоцке. +375 (29) 711-50-91`
-      : `Каталог услуг автосервиса Nexton в ${geo}: климат, кузов, ходовая, антикор, вебасто. С 2010 года. +375297115091`,
+    description: `Каталог услуг автосервиса Nexton в ${geo}: заправка автокондиционера, антикор, вебасто, кузовной, вибростенд. С 2010 года. +375 (29) 711-50-91`,
     keywords: landingKeywords(city, [
       "автосервис",
       "СТО",

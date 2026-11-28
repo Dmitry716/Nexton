@@ -14,7 +14,6 @@ import {
 } from "@/lib/nbrb-rates";
 import {
   geoPhrase,
-  isMajorByGeo,
   isTwinCity,
   landingKeywords,
 } from "@/lib/seo-geo";
@@ -37,30 +36,18 @@ export async function generateMetadata({
 
   const cityPrep = cityData.namePrepositional || cityData.name;
   const geo = geoPhrase(city, cityPrep);
-  const isTwin = isTwinCity(city);
-  const isMajor = isTwin || isMajorByGeo(city);
   const rates = await getExchangeRates();
   const p1 = formatPriceAmount(700, cityData.currency, rates);
   const p2 = formatPriceAmount(1500, cityData.currency, rates);
   const p3 = formatPriceAmount(2500, cityData.currency, rates);
 
-  const title = isTwin
-    ? `Антикор ${cityData.name} — от ${p1} | скрытые полости, днище | Nexton`
-    : isMajor
-      ? city === "minsk"
-        ? `Антикор для Минска — от ${p1} | Nexton в Полоцке`
-        : `Антикор ${cityData.name} — от ${p1} | Dinitrol, Noxudol | Nexton`
-      : `Антикоррозийная обработка в ${geo} — Dinitrol, Noxudol | Nexton`;
+  const title = `Антикор ${cityData.name} — от ${p1} | скрытые полости, днище | Nexton`;
 
   return {
     title: {
       absolute: title,
     },
-    description: isTwin
-      ? `Антикор в ${geo}: скрытые полости ${p1}, + днище ${p2}, комплекс с грунтом ${p3}. Dinitrol, Noxudol, Body. Гарантия до 3 лет. Nexton, ул. Строительная 21в/3. +375 (29) 711-50-91`
-      : isMajor
-        ? `Антикор для клиентов из ${cityData.nameGenitive || cityData.name}: скрытые полости ${p1}, + днище ${p2}, комплекс ${p3}. Dinitrol, Noxudol. Работы в Полоцке. +375 (29) 711-50-91`
-        : `Антикоррозийная обработка в ${geo}. 3 варианта: скрытые полости ${p1}, + днище ${p2}, с грунтованием ${p3}. Dinitrol, Noxudol. Nexton. +375297115091`,
+    description: `Антикоррозийная обработка в ${geo}: скрытые полости ${p1}, + днище ${p2}, комплекс с грунтом ${p3}. Dinitrol, Noxudol, Body. Гарантия до 3 лет. Nexton. +375 (29) 711-50-91`,
     keywords: landingKeywords(city, [
       "антикоррозийная обработка",
       "антикор",
@@ -98,7 +85,6 @@ export default async function AntikorrozijnayaObrabotkaPage({
   const cityName = cityData.name;
   const geo = geoPhrase(city, cityPrep);
   const isTwin = isTwinCity(city);
-  const isMajor = isTwin || isMajorByGeo(city);
   const currency = cityData.currency;
   const rates = await getExchangeRates();
   const p1 = formatPriceAmount(700, currency, rates);
@@ -136,9 +122,10 @@ export default async function AntikorrozijnayaObrabotkaPage({
         "До 3 лет при соблюдении рекомендаций и ежегодном осмотре покрытия.",
     },
     {
-      question: `Где делают антикор для ${cityName}?`,
-      answer:
-        "Работы выполняем в автосервисе Nexton в Полоцке, ул. Строительная 21в/3, блок 9, бокс 3. Принимаем авто из Полоцка и Новополоцка.",
+      question: `Где делают антикор в ${cityPrep}?`,
+      answer: isTwin
+        ? "В автосервисе Nexton в Полоцке, ул. Строительная 21в/3, блок 9, бокс 3. Обслуживаем Полоцк и Новополоцк."
+        : `Антикоррозийная обработка в ${geo}. Запись: +375 (29) 711-50-91.`,
     },
   ];
 
@@ -243,9 +230,7 @@ export default async function AntikorrozijnayaObrabotkaPage({
             id="main-title"
             className="text-3xl sm:text-4xl md:text-5xl font-bold text-black dark:text-white mb-3"
           >
-            {isMajor
-              ? `Антикор ${cityName} — антикоррозийная обработка`
-              : `Антикоррозийная обработка в ${geo}`}
+            Антикоррозийная обработка в {geo}
           </h1>
           <div className="overflow-x-auto mb-3">
             <table className="w-full min-w-[320px] text-sm sm:text-base border-collapse border border-gray-200 dark:border-gray-800">
@@ -327,43 +312,20 @@ export default async function AntikorrozijnayaObrabotkaPage({
         </div>
 
         <article className="prose prose-lg max-w-none dark:prose-invert mb-10">
-          <h2>
-            {isMajor
-              ? `Антикоррозийная обработка для ${cityName}: защита на годы`
-              : `Антикоррозийная обработка в ${geo}: защита на годы`}
-          </h2>
+          <h2>Антикоррозийная обработка в {geo}: защита на годы</h2>
           <p>
-            Зимой соль и реагенты ускоряют коррозию днища и арок.{" "}
-            {isMajor ? (
-              <>
-                Ищете <strong>антикор {cityName}</strong>? В{" "}
-                <Link
-                  href={`/${city}`}
-                  className="font-semibold text-[#1e3a5f] dark:text-[#7a9bcb] underline hover:no-underline"
-                >
-                  автосервисе Nexton
-                </Link>{" "}
-                делаем антикоррозийную обработку составами Dinitrol и Noxudol:
-                скрытые полости, днище и арки. Смету озвучиваем до старта.
-                Адрес: Полоцк, ул. Строительная 21в/3
-                {isTwin
-                  ? " — удобно из Полоцка и Новополоцка."
-                  : ` — принимаем клиентов из ${cityData.nameGenitive || cityName}.`}
-              </>
-            ) : (
-              <>
-                В{" "}
-                <Link
-                  href={`/${city}`}
-                  className="font-semibold text-[#1e3a5f] dark:text-[#7a9bcb] underline hover:no-underline"
-                >
-                  Nexton в {geo}
-                </Link>{" "}
-                делаем антикор составами премиум-класса и озвучиваем смету до
-                начала работ. Адрес сервиса: Полоцк, ул. Строительная 21в/3.
-                {` Обслуживаем клиентов из ${cityData.nameGenitive || cityData.name}.`}
-              </>
-            )}
+            Зимой соль и реагенты ускоряют коррозию днища и арок. В{" "}
+            <Link
+              href={`/${city}`}
+              className="font-semibold text-[#1e3a5f] dark:text-[#7a9bcb] underline hover:no-underline"
+            >
+              автосервисе Nexton
+            </Link>{" "}
+            в {geo} делаем антикор составами Dinitrol и Noxudol: скрытые
+            полости, днище и арки. Смету озвучиваем до старта.
+            {isTwin
+              ? " Адрес: Полоцк, ул. Строительная 21в/3."
+              : null}
           </p>
 
           <h3>Варианты антикора в {geo}</h3>

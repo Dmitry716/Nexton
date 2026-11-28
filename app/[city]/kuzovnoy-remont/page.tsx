@@ -7,8 +7,6 @@ import type { Metadata } from "next";
 import ReviewsSection from "@/components/ReviewsSection";
 import {
   geoPhrase,
-  isMajorByGeo,
-  isTwinCity,
   landingKeywords,
 } from "@/lib/seo-geo";
 import { categoryLandingHref, uslugaHref } from "@/lib/paths";
@@ -30,24 +28,13 @@ export async function generateMetadata({
 
   const cityPrep = cityData.namePrepositional || cityData.name;
   const geo = geoPhrase(city, cityPrep);
-  const isMajor = isTwinCity(city) || isMajorByGeo(city);
-  const title = isMajor
-    ? city === "minsk"
-      ? `Кузовной ремонт для Минска — покраска, PDR | Nexton в Полоцке`
-      : city === "orsha"
-        ? `Покраска авто и кузовной ремонт Орша | Nexton`
-        : `Кузовной ремонт ${cityData.name} — покраска авто, PDR | Nexton`
-    : `Кузовной ремонт в ${geo} — покраска авто, рихтовка, PDR | Nexton`;
+  const title = `Кузовной ремонт ${cityData.name} — покраска авто, PDR, рихтовка | Nexton`;
 
   return {
     title: {
       absolute: title,
     },
-    description: isMajor
-      ? city === "orsha"
-        ? `Покраска авто и кузовной ремонт для Орши: локальная и полная покраска, PDR, рихтовка, стапель. Работы в Полоцке. Nexton. +375 (29) 711-50-91`
-        : `Кузовной ремонт и покраска авто для клиентов из ${cityData.nameGenitive || cityData.name}: стапель, PDR, споттер. Работы в Полоцке. +375 (29) 711-50-91`
-      : `Кузовной ремонт и покраска авто в ${geo}: стапель, PDR, споттер, алюминий. Авто до 15 лет. Гарантия 12 месяцев. Nexton. +375 (29) 711-50-91`,
+    description: `Кузовной ремонт и покраска авто в ${geo}: стапель, PDR, споттер, алюминий. Гарантия 12 месяцев. Nexton. +375 (29) 711-50-91`,
     keywords: landingKeywords(city, [
       "кузовной ремонт",
       "покраска авто",
