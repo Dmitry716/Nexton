@@ -110,6 +110,25 @@ export function middleware(req: NextRequest) {
     }
   }
 
+  // --- /usluga без slug → каталог услуг ---
+  if (parts[0] === "usluga" && parts.length === 1) {
+    return applyRemoteNoIndex(req, redirect(req, "/avtoservis"));
+  }
+  if (
+    parts[0] === HOME_CITY_SLUG &&
+    parts[1] === "usluga" &&
+    parts.length === 2
+  ) {
+    return applyRemoteNoIndex(req, redirect(req, "/avtoservis"));
+  }
+  if (
+    CITY_SLUGS.has(parts[0]) &&
+    parts[1] === "usluga" &&
+    parts.length === 2
+  ) {
+    return applyRemoteNoIndex(req, redirect(req, `/${parts[0]}/avtoservis`));
+  }
+
   // --- Полоцк: /polotsk/usluga/:slug → /usluga/:slug ---
   if (
     parts[0] === HOME_CITY_SLUG &&
