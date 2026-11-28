@@ -6,6 +6,7 @@ import { Flame, Wrench, ScanSearch, Settings } from "lucide-react";
 import type { Metadata } from "next";
 import ReviewsSection from "@/components/ReviewsSection";
 import {
+  cityFirstTitle,
   geoPhrase,
   isLocalMarket,
   landingKeywords,
@@ -32,8 +33,11 @@ export async function generateMetadata({
   const geo = geoPhrase(city, cityPrep);
   // Хаб направления — широкий интент; узкий «ремонт вебасто» → /usluga/remont-otopiteley
   const title = isLocalMarket(city)
-    ? `Вебасто и автономные отопители ${cityData.name} — диагностика, ремонт, обслуживание | Nexton`
-    : `Вебасто для ${cityData.name} — Nexton в Полоцке | диагностика, ремонт`;
+    ? cityFirstTitle(
+        cityData.name,
+        "вебасто и автономные отопители — диагностика, ремонт, обслуживание",
+      )
+    : `${cityData.name} — Nexton в Полоцке | вебасто, диагностика, ремонт`;
 
   return {
     title: {

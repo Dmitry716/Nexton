@@ -13,6 +13,7 @@ import {
   ratesDisclaimer,
 } from "@/lib/nbrb-rates";
 import {
+  cityFirstTitle,
   geoPhrase,
   isLocalMarket,
   isTwinCity,
@@ -44,8 +45,11 @@ export async function generateMetadata({
   const p3 = formatPriceAmount(2500, cityData.currency, rates);
 
   const title = isLocalMarket(city)
-    ? `Антикор ${cityData.name} — от ${p1} | скрытые полости, днище | Nexton`
-    : `Антикор для ${cityData.name} — от ${p1} | Nexton в Полоцке`;
+    ? cityFirstTitle(
+        cityData.name,
+        `антикор от ${p1} — скрытые полости, днище`,
+      )
+    : `${cityData.name} — Nexton в Полоцке | антикор от ${p1}`;
 
   return {
     title: {

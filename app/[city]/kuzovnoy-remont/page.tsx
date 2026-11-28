@@ -6,6 +6,7 @@ import { Wrench, Car, Hammer, Paintbrush, Sparkles } from "lucide-react";
 import type { Metadata } from "next";
 import ReviewsSection from "@/components/ReviewsSection";
 import {
+  cityFirstTitle,
   geoPhrase,
   isLocalMarket,
   landingKeywords,
@@ -31,8 +32,11 @@ export async function generateMetadata({
   const cityPrep = cityData.namePrepositional || cityData.name;
   const geo = geoPhrase(city, cityPrep);
   const title = isLocalMarket(city)
-    ? `Кузовной ремонт ${cityData.name} — покраска авто, PDR, рихтовка | Nexton`
-    : `Кузовной ремонт для ${cityData.name} — Nexton в Полоцке`;
+    ? cityFirstTitle(
+        cityData.name,
+        "кузовной ремонт — покраска авто, PDR, рихтовка",
+      )
+    : `${cityData.name} — Nexton в Полоцке | кузовной ремонт`;
 
   return {
     title: {

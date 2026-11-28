@@ -6,6 +6,7 @@ import { Wind, Wrench, Droplets, Search } from "lucide-react";
 import type { Metadata } from "next";
 import ReviewsSection from "@/components/ReviewsSection";
 import {
+  cityFirstTitle,
   geoPhrase,
   isLocalMarket,
   landingKeywords,
@@ -32,8 +33,11 @@ export async function generateMetadata({
   const geo = geoPhrase(city, cityPrep);
   // Хаб направления — широкий интент; узкие запросы → /usluga/...
   const title = isLocalMarket(city)
-    ? `Автокондиционеры ${cityData.name} — заправка, ремонт, обслуживание | Nexton`
-    : `Автокондиционеры для ${cityData.name} — Nexton в Полоцке`;
+    ? cityFirstTitle(
+        cityData.name,
+        "автокондиционеры — заправка, ремонт, обслуживание",
+      )
+    : `${cityData.name} — Nexton в Полоцке | автокондиционеры`;
 
   return {
     title: { absolute: title },

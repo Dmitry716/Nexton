@@ -17,6 +17,7 @@ import {
   Shield,
 } from "lucide-react";
 import {
+  cityFirstTitle,
   geoPhrase,
   isLocalMarket,
   isTwinCity,
@@ -45,8 +46,8 @@ export async function generateMetadata({
 
   const isPrimaryMarket = isTwinCity(city);
   const title = isLocalMarket(city)
-    ? `Автосервис ${cityData.name} — услуги Nexton | климат, кузов, ходовая`
-    : `Услуги автосервиса для ${cityData.name} — Nexton в Полоцке`;
+    ? cityFirstTitle(cityData.name, "услуги автосервиса — климат, кузов, ходовая")
+    : `${cityData.name} — Nexton в Полоцке | услуги автосервиса`;
 
   return {
     title: {

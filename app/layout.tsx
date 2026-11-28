@@ -15,7 +15,7 @@ const inter = Inter({ subsets: ["cyrillic"] });
 export const metadata: Metadata = {
   title: {
     default:
-      "Ремонт автокондиционеров, вебасто и систем охлаждения авто в Полоцке | Nexton",
+      "Полоцк — Nexton | ремонт автокондиционеров, вебасто и систем охлаждения",
     template: "%s | Nexton",
   },
   description:
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://nexton.vip"),
   openGraph: {
     title:
-      "Ремонт автокондиционеров, вебасто и систем охлаждения авто в Полоцке | Nexton",
+      "Полоцк — Nexton | ремонт автокондиционеров, вебасто и систем охлаждения",
     description:
       "Ремонт вебасто и автономных отопителей, заправка и ремонт автокондиционера. С 2010 года. Запись: +375 (29) 711-50-91.",
     url: "https://nexton.vip",

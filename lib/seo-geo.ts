@@ -27,6 +27,12 @@ export function isMajorByGeo(citySlug: string): boolean {
   return isLocalMarket(citySlug) && !isTwinCity(citySlug);
 }
 
+/** Title: «Город — Nexton | …» для локального рынка. */
+export function cityFirstTitle(cityName: string, rest: string): string {
+  const tail = rest.replace(/^\s*[—\-–|]\s*/, "").trim();
+  return `${cityName} — Nexton | ${tail}`;
+}
+
 /**
  * City hub title/description.
  * Локальный рынок — коммерческий интент в городе.
@@ -40,26 +46,33 @@ export function cityHubSeo(
 ): { title: string; description: string } {
   if (citySlug === "polotsk") {
     return {
-      title:
-        "Автосервис Полоцк — ремонт вебасто и автокондиционеров | Nexton",
+      title: cityFirstTitle(
+        "Полоцк",
+        "автосервис, вебасто, автокондиционер",
+      ),
       description: `Автосервис Полоцк — Nexton: ремонт Webasto, Eberspacher и автономных отопителей, заправка и ремонт автокондиционера, кузовной, вибростенд. Ул. Строительная 21в/3. С 2010. +375 (29) 711-50-91`,
     };
   }
   if (citySlug === "novopolotsk") {
     return {
-      title:
-        "Автосервис Новополоцк — ремонт вебасто и автокондиционеров | Nexton",
+      title: cityFirstTitle(
+        "Новополоцк",
+        "автосервис, вебасто, автокондиционер",
+      ),
       description: `Автосервис Новополоцк — Nexton: ремонт Webasto, Eberspacher и автономных отопителей, заправка и ремонт автокондиционера, кузовной, вибростенд. С 2010. +375 (29) 711-50-91`,
     };
   }
   if (isLocalMarket(citySlug)) {
     return {
-      title: `Автосервис ${cityName} — ремонт вебасто и автокондиционеров | Nexton`,
+      title: cityFirstTitle(
+        cityName,
+        "автосервис, вебасто, автокондиционер",
+      ),
       description: `Автосервис ${cityName} — Nexton: ремонт вебасто и автономных отопителей, заправка и ремонт автокондиционера, кузовной, вибростенд. С 2010. +375 (29) 711-50-91`,
     };
   }
   return {
-    title: `Автосервис для ${cityName} — Nexton в Полоцке | вебасто, автокондиционер`,
+    title: `${cityName} — Nexton в Полоцке | автосервис, вебасто, автокондиционер`,
     description: `Принимаем клиентов из ${cityGen} в Nexton (Полоцк): ремонт вебасто и автономных отопителей, заправка и ремонт автокондиционера, кузовной, вибростенд. Ул. Строительная 21в/3. +375 (29) 711-50-91`,
   };
 }
@@ -424,8 +437,13 @@ export function serviceSeoForSlug(
     },
     "diagnostika-podveski-vibrostend": {
       title: isTwinCity(citySlug)
-        ? `Диагностика подвески на вибростенде — от 70 Br | Nexton`
-        : `Диагностика подвески в ${local} — вибростенд от 70 Br`,
+        ? cityFirstTitle(
+            citySlug === "novopolotsk" ? "Новополоцк" : "Полоцк",
+            "диагностика подвески на вибростенде — от 70 Br",
+          )
+        : isLocalMarket(citySlug)
+          ? cityFirstTitle(local, "диагностика подвески — вибростенд от 70 Br")
+          : `Диагностика подвески в ${local} — вибростенд от 70 Br`,
       description: isTwinCity(citySlug)
         ? `Диагностика подвески на вибростенде в Полоцке: 15–20 мин, отчёт по амортизаторам. Легковые 70 Br, кроссоверы 90 Br. Запись +375 (29) 711-50-91`
         : `Диагностика подвески в ${local} на вибростенде: 15–20 мин, отчёт по амортизаторам. Легковые 70 Br, кроссоверы 90 Br. Nexton. +375 (29) 711-50-91`,

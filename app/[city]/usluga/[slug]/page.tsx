@@ -15,7 +15,9 @@ import {
   ratesDisclaimer,
 } from "@/lib/nbrb-rates";
 import {
+  cityFirstTitle,
   geoPhrase,
+  isLocalMarket,
   remoteGeoRobots,
   replaceCityInText,
   serviceSeoForSlug,
@@ -132,9 +134,18 @@ export async function generateMetadata({
   ];
 
   const pageTitle = prioritySeo?.title ?? `${service.name} в ${geo}`;
+  const absoluteTitle = isLocalMarket(city)
+    ? cityFirstTitle(
+        cityData.name,
+        pageTitle
+          .replace(new RegExp(`\\s+в\\s+${geo.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\s*$`), "")
+          .replace(/\s*[|—\-–].*$/, "")
+          .trim() || service.name,
+      )
+    : `${pageTitle} | Nexton`;
 
   return {
-    title: { absolute: `${pageTitle} | Nexton` },
+    title: { absolute: absoluteTitle },
     description:
       prioritySeo?.description ??
       `Профессиональный ${service.name.toLowerCase()} в ${geo} (${cityData.region}). ${description}. Гарантия до 6 месяцев. Звоните: +375 (29) 711-50-91`,
