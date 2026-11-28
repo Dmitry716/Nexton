@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { remoteGeoRobots } from "@/lib/seo-geo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
@@ -53,6 +54,7 @@ export async function generateMetadata({
   return {
     title,
     description,
+    ...remoteGeoRobots(city),
     keywords: [
       `${service.name.toLowerCase()} ${cityData.name}`,
       `${service.name.toLowerCase()} ${cityPrep}`,

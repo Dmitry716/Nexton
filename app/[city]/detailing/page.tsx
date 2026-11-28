@@ -8,7 +8,7 @@ import WhyChooseUsDetailing from "@/components/WhyChooseUsDetailing";
 import DetailingServicesLinks from "@/components/DetailingServicesLinks";
 import DetailingContacts from "@/components/DetailingContacts";
 import DetailingServiceCard from "@/components/DetailingServiceCard";
-import { isTwinCity } from "@/lib/seo-geo";
+import { isLocalMarket, isTwinCity, remoteGeoRobots } from "@/lib/seo-geo";
 import {
   detailingCityHref,
   detailingServiceHref,
@@ -32,14 +32,19 @@ export async function generateMetadata({
 
   const cityPrep = cityData.namePrepositional || cityData.name;
   const isTwin = isTwinCity(city);
+  const local = isLocalMarket(city);
   const title = isTwin
     ? `Детейлинг ${cityData.name} — студия Nexton | оклейка от 660, тонировка от 330, химчистка`
-    : `Детейлинг ${cityData.name} — оклейка, тонировка, химчистка | Nexton`;
+    : local
+      ? `Детейлинг ${cityData.name} — оклейка, тонировка, химчистка | Nexton`
+      : `Детейлинг для ${cityData.name} — студия Nexton в Полоцке`;
   const canonical = `https://nexton.vip${detailingCityHref(city)}`;
 
   return {
     title: { absolute: title },
-    description: `Детейлинг в ${cityPrep}: оклейка плёнкой от 660 BYN, тонировка по ГОСТ от 330 BYN, химчистка салона, полировка, керамика. Студия Nexton. +375 (29) 711-50-91`,
+    description: local
+      ? `Детейлинг в ${cityPrep}: оклейка плёнкой от 660 BYN, тонировка по ГОСТ от 330 BYN, химчистка салона, полировка, керамика. Студия Nexton. +375 (29) 711-50-91`
+      : `Детейлинг для клиентов из ${cityData.nameGenitive || cityData.name}: оклейка, тонировка, химчистка в студии Nexton в Полоцке. +375 (29) 711-50-91`,
     keywords: [
       `детейлинг ${cityData.name}`,
       `детейлинг-студия ${cityData.name}`,
@@ -54,7 +59,9 @@ export async function generateMetadata({
     alternates: { canonical },
     openGraph: {
       title,
-      description: `Оклейка, тонировка, химчистка, полировка, керамика в детейлинг-студии Nexton в ${cityPrep}.`,
+      description: local
+        ? `Оклейка, тонировка, химчистка, полировка, керамика в детейлинг-студии Nexton в ${cityPrep}.`
+        : `Детейлинг в Полоцке для клиентов из ${cityData.name}.`,
       url: canonical,
       siteName: "Nexton",
       images: [
@@ -63,6 +70,7 @@ export async function generateMetadata({
       locale: "ru_RU",
       type: "website",
     },
+    ...remoteGeoRobots(city),
   };
 }
 

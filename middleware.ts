@@ -1,9 +1,21 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
+import { cities } from "@/data/cities";
+import { isLocalMarket } from "@/lib/local-market";
 import {
   CATEGORY_LANDING_PATHS,
   HOME_CITY_SLUG,
 } from "@/lib/paths";
+
+const CITY_SLUGS = new Set(cities.map((c) => c.slug));
+
+function applyRemoteNoIndex(req: NextRequest, res: NextResponse) {
+  const city = req.nextUrl.pathname.split("/").filter(Boolean)[0];
+  if (city && CITY_SLUGS.has(city) && !isLocalMarket(city)) {
+    res.headers.set("X-Robots-Tag", "noindex, follow");
+  }
+  return res;
+}
 
 /** Синхронно с data/detailing.ts — без тяжёлых импортов в edge. */
 const DETAILING_CITIES = new Set([
@@ -55,21 +67,24 @@ export function middleware(req: NextRequest) {
 
   // --- /detailing → Полоцк (каноникал «детейлинг Полоцк») ---
   if (parts[0] === "detailing" && parts.length === 1) {
-    return rewrite(req, `/${HOME_CITY_SLUG}/detailing`);
+    return applyRemoteNoIndex(req, rewrite(req, `/${HOME_CITY_SLUG}/detailing`));
   }
 
   // --- Detailing: старые /detailing/:city/:service ---
   if (parts[0] === "detailing" && parts.length === 2) {
     const a = parts[1];
     if (a === HOME_CITY_SLUG) {
-      return redirect(req, "/detailing");
+      return applyRemoteNoIndex(req, redirect(req, "/detailing"));
     }
     if (DETAILING_CITIES.has(a)) {
-      return redirect(req, `/${a}/detailing`);
+      return applyRemoteNoIndex(req, redirect(req, `/${a}/detailing`));
     }
     if (DETAILING_SERVICES.has(a)) {
       // короткий Полоцк: /detailing/tonirovka → внутренне /polotsk/detailing/tonirovka
-      return rewrite(req, `/${HOME_CITY_SLUG}/detailing/${a}`);
+      return applyRemoteNoIndex(
+        req,
+        rewrite(req, `/${HOME_CITY_SLUG}/detailing/${a}`),
+      );
     }
   }
 
@@ -77,17 +92,21 @@ export function middleware(req: NextRequest) {
     const [, city, service] = parts;
     if (DETAILING_CITIES.has(city) && DETAILING_SERVICES.has(service)) {
       if (city === HOME_CITY_SLUG) {
-        return redirect(req, `/detailing/${service}`);
+        return applyRemoteNoIndex(req, redirect(req, `/detailing/${service}`));
       }
-      return redirect(req, `/${city}/detailing/${service}`);
+      return applyRemoteNoIndex(
+        req,
+        redirect(req, `/${city}/detailing/${service}`),
+      );
     }
   }
 
   // --- Полоцк: /polotsk/detailing/... → короткие ---
   if (parts[0] === HOME_CITY_SLUG && parts[1] === "detailing") {
-    if (parts.length === 2) return redirect(req, "/detailing");
+    if (parts.length === 2)
+      return applyRemoteNoIndex(req, redirect(req, "/detailing"));
     if (parts.length === 3 && DETAILING_SERVICES.has(parts[2])) {
-      return redirect(req, `/detailing/${parts[2]}`);
+      return applyRemoteNoIndex(req, redirect(req, `/detailing/${parts[2]}`));
     }
   }
 
@@ -97,46 +116,39 @@ export function middleware(req: NextRequest) {
     parts[1] === "usluga" &&
     parts.length === 3
   ) {
-    return redirect(req, `/usluga/${parts[2]}`);
+    return applyRemoteNoIndex(req, redirect(req, `/usluga/${parts[2]}`));
   }
 
   // --- короткий /usluga/:slug → rewrite на /polotsk/usluga/:slug ---
   if (parts[0] === "usluga" && parts.length === 2) {
-    return rewrite(req, `/${HOME_CITY_SLUG}/usluga/${parts[1]}`);
+    return applyRemoteNoIndex(
+      req,
+      rewrite(req, `/${HOME_CITY_SLUG}/usluga/${parts[1]}`),
+    );
   }
 
   // --- Полоцк категорийные лендинги → короткие ---
   if (parts[0] === HOME_CITY_SLUG && parts.length === 2 && CATEGORY_SET.has(parts[1])) {
-    return redirect(req, `/${parts[1]}`);
+    return applyRemoteNoIndex(req, redirect(req, `/${parts[1]}`));
   }
 
   // --- короткие категорийные → rewrite на /polotsk/... ---
   if (parts.length === 1 && CATEGORY_SET.has(parts[0])) {
-    return rewrite(req, `/${HOME_CITY_SLUG}/${parts[0]}`);
+    return applyRemoteNoIndex(
+      req,
+      rewrite(req, `/${HOME_CITY_SLUG}/${parts[0]}`),
+    );
   }
 
-  return NextResponse.next();
+  return applyRemoteNoIndex(req, NextResponse.next());
 }
 
 export const config = {
   matcher: [
-    "/detailing",
-    "/detailing/:path*",
-    "/polotsk/detailing",
-    "/polotsk/detailing/:path*",
-    "/polotsk/usluga/:path*",
-    "/usluga/:path*",
-    "/polotsk/avtokondicionery",
-    "/polotsk/remont-vebasto",
-    "/polotsk/antikorrozijnaya-obrabotka",
-    "/polotsk/kuzovnoy-remont",
-    "/polotsk/remont-kitayskih-avto",
-    "/polotsk/avtoservis",
-    "/avtokondicionery",
-    "/remont-vebasto",
-    "/antikorrozijnaya-obrabotka",
-    "/kuzovnoy-remont",
-    "/remont-kitayskih-avto",
-    "/avtoservis",
+    /*
+     * Городские URL + короткие Полоцк/детейлинг.
+     * Дальние GEO получают X-Robots-Tag: noindex, follow.
+     */
+    "/((?!_next/static|_next/image|favicon.ico|icons/|images/|videos/|api/|.*\\..*).*)",
   ],
 };

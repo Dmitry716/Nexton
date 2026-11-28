@@ -7,7 +7,9 @@ import type { Metadata } from "next";
 import ReviewsSection from "@/components/ReviewsSection";
 import {
   geoPhrase,
+  isLocalMarket,
   landingKeywords,
+  remoteGeoRobots,
 } from "@/lib/seo-geo";
 import { categoryLandingHref, uslugaHref } from "@/lib/paths";
 
@@ -28,13 +30,17 @@ export async function generateMetadata({
 
   const cityPrep = cityData.namePrepositional || cityData.name;
   const geo = geoPhrase(city, cityPrep);
-  const title = `Кузовной ремонт ${cityData.name} — покраска авто, PDR, рихтовка | Nexton`;
+  const title = isLocalMarket(city)
+    ? `Кузовной ремонт ${cityData.name} — покраска авто, PDR, рихтовка | Nexton`
+    : `Кузовной ремонт для ${cityData.name} — Nexton в Полоцке`;
 
   return {
     title: {
       absolute: title,
     },
-    description: `Кузовной ремонт и покраска авто в ${geo}: стапель, PDR, споттер, алюминий. Гарантия 12 месяцев. Nexton. +375 (29) 711-50-91`,
+    description: isLocalMarket(city)
+      ? `Кузовной ремонт и покраска авто в ${geo}: стапель, PDR, споттер, алюминий. Гарантия 12 месяцев. Nexton. +375 (29) 711-50-91`
+      : `Кузовной ремонт для клиентов из ${cityData.nameGenitive || cityData.name}: стапель, PDR, покраска в Полоцке. Nexton. +375 (29) 711-50-91`,
     keywords: landingKeywords(city, [
       "кузовной ремонт",
       "покраска авто",
@@ -56,6 +62,7 @@ export async function generateMetadata({
     alternates: {
       canonical: `https://nexton.vip${categoryLandingHref(city, "kuzovnoy-remont")}`,
     },
+    ...remoteGeoRobots(city),
   };
 }
 

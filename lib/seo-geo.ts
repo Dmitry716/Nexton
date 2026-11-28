@@ -2,43 +2,40 @@
 
 import { cities } from "@/data/cities";
 import { services } from "@/data/services";
+import {
+  isLocalMarket,
+  LOCAL_MARKET_SLUGS,
+  LOCAL_RADIUS_SLUGS,
+  remoteGeoRobots,
+} from "@/lib/local-market";
+
+export {
+  isLocalMarket,
+  LOCAL_MARKET_SLUGS,
+  LOCAL_RADIUS_SLUGS,
+  remoteGeoRobots,
+};
 
 export function isTwinCity(citySlug: string): boolean {
   return citySlug === "polotsk" || citySlug === "novopolotsk";
 }
 
-/**
- * Priority GEO (analytics / partner rollout order).
- * Meta и title пишем как локальное присутствие в каждом городе.
- */
-/** Приоритет GEO: twin + радиус ~100 км от Полоцка. */
-export const MAJOR_BY_GEO = [
-  "vitebsk",
-  "orsha",
-  "glubokoe",
-  "braslav",
-  "verhnedvinsk",
-  "rossony",
-  "sharkovshchina",
-  "shumilino",
-] as const;
-
-/** Домашний рынок для SEO/звонков: Полоцк, Новополоцк и до ~100 км. */
-export const LOCAL_MARKET_SLUGS = [
-  "polotsk",
-  "novopolotsk",
-  ...MAJOR_BY_GEO,
-] as const;
+/** @deprecated alias — радиус ~100 км */
+export const MAJOR_BY_GEO = LOCAL_RADIUS_SLUGS;
 
 export function isMajorByGeo(citySlug: string): boolean {
-  return (MAJOR_BY_GEO as readonly string[]).includes(citySlug);
+  return isLocalMarket(citySlug) && !isTwinCity(citySlug);
 }
 
-/** City hub title/description — локальный интент в каждом городе. */
+/**
+ * City hub title/description.
+ * Локальный рынок — коммерческий интент в городе.
+ * Дальние GEO — честный service-area из Полоцка (+ noindex снаружи).
+ */
 export function cityHubSeo(
   citySlug: string,
   cityName: string,
-  _cityGen: string,
+  cityGen: string,
   _cityPrep: string,
 ): { title: string; description: string } {
   if (citySlug === "polotsk") {
@@ -55,9 +52,15 @@ export function cityHubSeo(
       description: `Автосервис Новополоцк — Nexton: ремонт Webasto, Eberspacher и автономных отопителей, заправка и ремонт автокондиционера, кузовной, вибростенд. С 2010. +375 (29) 711-50-91`,
     };
   }
+  if (isLocalMarket(citySlug)) {
+    return {
+      title: `Автосервис ${cityName} — ремонт вебасто и автокондиционеров | Nexton`,
+      description: `Автосервис ${cityName} — Nexton: ремонт вебасто и автономных отопителей, заправка и ремонт автокондиционера, кузовной, вибростенд. С 2010. +375 (29) 711-50-91`,
+    };
+  }
   return {
-    title: `Автосервис ${cityName} — ремонт вебасто и автокондиционеров | Nexton`,
-    description: `Автосервис ${cityName} — Nexton: ремонт вебасто и автономных отопителей, заправка и ремонт автокондиционера, кузовной, вибростенд. С 2010. +375 (29) 711-50-91`,
+    title: `Автосервис для ${cityName} — Nexton в Полоцке | вебасто, автокондиционер`,
+    description: `Принимаем клиентов из ${cityGen} в Nexton (Полоцк): ремонт вебасто и автономных отопителей, заправка и ремонт автокондиционера, кузовной, вибростенд. Ул. Строительная 21в/3. +375 (29) 711-50-91`,
   };
 }
 
@@ -507,26 +510,61 @@ export function serviceSeoForSlug(
 
   const block = map[slug];
   if (block) {
-    return {
-      title: block.title,
-      description: block.description,
-      h1: block.h1,
-      keywords: twinCityKeywords(citySlug, block.kw),
-    };
+    return finalizeRemoteServiceSeo(
+      {
+        title: block.title,
+        description: block.description,
+        h1: block.h1,
+        keywords: twinCityKeywords(citySlug, block.kw),
+      },
+      citySlug,
+      geo,
+    );
   }
 
   const service = services.find((s) => s.slug === slug);
   if (!service) return null;
 
   const nameLower = service.name.toLowerCase();
+  return finalizeRemoteServiceSeo(
+    {
+      title: `${service.name} в ${geo}`,
+      description: `${service.name} в ${geo}. Гарантия до 6 месяцев. Nexton. Запись: +375 (29) 711-50-91`,
+      h1: `${service.name} в ${geo}`,
+      keywords: twinCityKeywords(citySlug, [
+        nameLower,
+        nameLower.replace(/автокондиционеров?/g, "автокондиционера"),
+      ]),
+    },
+    citySlug,
+    geo,
+  );
+}
+
+/** Дальние GEO: честно «для города, работы в Полоцке» (страницы noindex). */
+function finalizeRemoteServiceSeo(
+  seo: ServiceSeoBlock,
+  citySlug: string,
+  geo: string,
+): ServiceSeoBlock {
+  if (isLocalMarket(citySlug)) return seo;
+  const cityName =
+    cities.find((c) => c.slug === citySlug)?.name ?? geo;
+  const inGeo = ` в ${geo}`;
   return {
-    title: `${service.name} в ${geo}`,
-    description: `${service.name} в ${geo}. Гарантия до 6 месяцев. Nexton. Запись: +375 (29) 711-50-91`,
-    h1: `${service.name} в ${geo}`,
-    keywords: twinCityKeywords(citySlug, [
-      nameLower,
-      nameLower.replace(/автокондиционеров?/g, "автокондиционера"),
-    ]),
+    title: seo.title.includes("для ")
+      ? seo.title
+      : seo.title.replace(inGeo, ` для ${cityName}`),
+    description: seo.description.includes("Полоцк")
+      ? seo.description.replace(inGeo, ` для клиентов из ${cityName}`)
+      : seo.description.replace(
+          inGeo,
+          ` в Полоцке для клиентов из ${cityName}`,
+        ),
+    h1: seo.h1.includes("для ")
+      ? seo.h1
+      : seo.h1.replace(inGeo, ` для ${cityName} (работы в Полоцке)`),
+    keywords: seo.keywords,
   };
 }
 

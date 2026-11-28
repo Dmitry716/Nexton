@@ -5,7 +5,12 @@ import Link from "next/link";
 import { Wind, Wrench, Droplets, Search } from "lucide-react";
 import type { Metadata } from "next";
 import ReviewsSection from "@/components/ReviewsSection";
-import { geoPhrase, landingKeywords } from "@/lib/seo-geo";
+import {
+  geoPhrase,
+  isLocalMarket,
+  landingKeywords,
+  remoteGeoRobots,
+} from "@/lib/seo-geo";
 import { categoryLandingHref, uslugaHref } from "@/lib/paths";
 
 interface PageProps {
@@ -26,11 +31,15 @@ export async function generateMetadata({
   const cityPrep = cityData.namePrepositional || cityData.name;
   const geo = geoPhrase(city, cityPrep);
   // Хаб направления — широкий интент; узкие запросы → /usluga/...
-  const title = `Автокондиционеры ${cityData.name} — заправка, ремонт, обслуживание | Nexton`;
+  const title = isLocalMarket(city)
+    ? `Автокондиционеры ${cityData.name} — заправка, ремонт, обслуживание | Nexton`
+    : `Автокондиционеры для ${cityData.name} — Nexton в Полоцке`;
 
   return {
     title: { absolute: title },
-    description: `Автокондиционеры в ${geo}: заправка от 50 Br, поиск утечек фреона, пайка трубок, обслуживание. Nexton. +375 (29) 711-50-91`,
+    description: isLocalMarket(city)
+      ? `Автокондиционеры в ${geo}: заправка от 50 Br, поиск утечек фреона, пайка трубок, обслуживание. Nexton. +375 (29) 711-50-91`
+      : `Автокондиционеры для клиентов из ${cityData.nameGenitive || cityData.name}: заправка и ремонт в Полоцке. Nexton. +375 (29) 711-50-91`,
     keywords: landingKeywords(city, [
       "автокондиционер",
       "автокондиционеры",
@@ -42,13 +51,16 @@ export async function generateMetadata({
     ]),
     openGraph: {
       title,
-      description: `Заправка, ремонт и обслуживание автокондиционеров в ${geo}. Nexton.`,
+      description: isLocalMarket(city)
+        ? `Заправка, ремонт и обслуживание автокондиционеров в ${geo}. Nexton.`
+        : `Заправка и ремонт автокондиционеров в Полоцке для клиентов из ${cityData.name}.`,
       url: `https://nexton.vip${categoryLandingHref(city, "avtokondicionery")}`,
       images: [{ url: "/og-image.jpg", width: 1200, height: 630 }],
     },
     alternates: {
       canonical: `https://nexton.vip${categoryLandingHref(city, "avtokondicionery")}`,
     },
+    ...remoteGeoRobots(city),
   };
 }
 

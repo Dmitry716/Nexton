@@ -14,8 +14,10 @@ import {
 } from "@/lib/nbrb-rates";
 import {
   geoPhrase,
+  isLocalMarket,
   isTwinCity,
   landingKeywords,
+  remoteGeoRobots,
 } from "@/lib/seo-geo";
 import { categoryLandingHref, uslugaHref } from "@/lib/paths";
 
@@ -41,13 +43,17 @@ export async function generateMetadata({
   const p2 = formatPriceAmount(1500, cityData.currency, rates);
   const p3 = formatPriceAmount(2500, cityData.currency, rates);
 
-  const title = `Антикор ${cityData.name} — от ${p1} | скрытые полости, днище | Nexton`;
+  const title = isLocalMarket(city)
+    ? `Антикор ${cityData.name} — от ${p1} | скрытые полости, днище | Nexton`
+    : `Антикор для ${cityData.name} — от ${p1} | Nexton в Полоцке`;
 
   return {
     title: {
       absolute: title,
     },
-    description: `Антикоррозийная обработка в ${geo}: скрытые полости ${p1}, + днище ${p2}, комплекс с грунтом ${p3}. Dinitrol, Noxudol, Body. Гарантия до 3 лет. Nexton. +375 (29) 711-50-91`,
+    description: isLocalMarket(city)
+      ? `Антикоррозийная обработка в ${geo}: скрытые полости ${p1}, + днище ${p2}, комплекс с грунтом ${p3}. Dinitrol, Noxudol, Body. Гарантия до 3 лет. Nexton. +375 (29) 711-50-91`
+      : `Антикор для клиентов из ${cityData.nameGenitive || cityData.name}: скрытые полости ${p1}, + днище ${p2}, комплекс ${p3}. Работы в Полоцке. Nexton. +375 (29) 711-50-91`,
     keywords: landingKeywords(city, [
       "антикоррозийная обработка",
       "антикор",
@@ -71,6 +77,7 @@ export async function generateMetadata({
     alternates: {
       canonical: `https://nexton.vip${categoryLandingHref(city, "antikorrozijnaya-obrabotka")}`,
     },
+    ...remoteGeoRobots(city),
   };
 }
 

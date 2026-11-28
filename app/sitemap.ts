@@ -2,7 +2,7 @@ import { services } from "@/data/services";
 import { cities } from "@/data/cities";
 import { detailingServices, detailingCitySlugs } from "@/data/detailing";
 import { articles } from "@/app/blog/data/articles";
-import { isTwinCity, LOCAL_MARKET_SLUGS } from "@/lib/seo-geo";
+import { isLocalMarket, isTwinCity } from "@/lib/seo-geo";
 import {
   categoryLandingHref,
   detailingCityHref,
@@ -39,22 +39,15 @@ const ANTIKOR_TIER_SLUGS = new Set([
 ]);
 
 function cityPriority(slug: string): number {
-  // Crawl budget: twin → радиус ~100 км → остальное BY → дальнее GEO
   if (slug === "polotsk" || slug === "novopolotsk") return 1.0;
-  if ((LOCAL_MARKET_SLUGS as readonly string[]).includes(slug)) return 0.85;
-  if (
-    slug === "riga" ||
-    slug === "vilnius" ||
-    slug === "kaunas" ||
-    slug === "daugavpils" ||
-    slug === "pskov" ||
-    slug === "smolensk" ||
-    slug === "velikie-luki"
-  )
-    return 0.35;
-  // Дальние BY (Минск, областные центры) — ниже локального радиуса
-  return 0.5;
+  if (isLocalMarket(slug)) return 0.85;
+  return 0.3; // не должны попадать в sitemap
 }
+
+const localCities = cities.filter((c) => isLocalMarket(c.slug));
+const localDetailingSlugs = detailingCitySlugs.filter((slug) =>
+  isLocalMarket(slug),
+);
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();
@@ -103,7 +96,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.5,
   }));
 
-  const cityPages: MetadataRoute.Sitemap = cities.map((city) => ({
+  const cityPages: MetadataRoute.Sitemap = localCities.map((city) => ({
     url: `${BASE_URL}/${city.slug}`,
     lastModified,
     changeFrequency: "weekly" as const,
@@ -115,7 +108,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority = 0.9,
     opts?: { skipTwin?: boolean },
   ): MetadataRoute.Sitemap =>
-    cities
+    localCities
       .filter((city) => !(opts?.skipTwin && isTwinCity(city.slug)))
       .map((city) => ({
         url: `${BASE_URL}${categoryLandingHref(city.slug, path)}`,
@@ -136,7 +129,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const avtoservisPages = landing("avtoservis", 0.45, { skipTwin: true });
 
   const cityServicePages: MetadataRoute.Sitemap = [];
-  for (const city of cities) {
+  for (const city of localCities) {
     const base = cityPriority(city.slug);
     for (const service of services) {
       const boost = PRIORITY_SERVICE_SLUGS.has(service.slug)
@@ -154,7 +147,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }
 
   const detailingCityPages: MetadataRoute.Sitemap =
-    detailingCitySlugs.flatMap((slug) => {
+    localDetailingSlugs.flatMap((slug) => {
       const city = cities.find((c) => c.slug === slug);
       if (!city) return [];
       const twin = slug === "polotsk" || slug === "novopolotsk";

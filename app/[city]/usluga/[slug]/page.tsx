@@ -16,6 +16,7 @@ import {
 } from "@/lib/nbrb-rates";
 import {
   geoPhrase,
+  remoteGeoRobots,
   replaceCityInText,
   serviceSeoForSlug,
 } from "@/lib/seo-geo";
@@ -137,6 +138,7 @@ export async function generateMetadata({
     description:
       prioritySeo?.description ??
       `Профессиональный ${service.name.toLowerCase()} в ${geo} (${cityData.region}). ${description}. Гарантия до 6 месяцев. Звоните: +375 (29) 711-50-91`,
+    ...remoteGeoRobots(city),
     alternates: {
       canonical: `https://nexton.vip${uslugaHref(city, service.slug)}`,
     },

@@ -16,7 +16,13 @@ import {
   ScanSearch,
   Shield,
 } from "lucide-react";
-import { geoPhrase, isTwinCity, landingKeywords } from "@/lib/seo-geo";
+import {
+  geoPhrase,
+  isLocalMarket,
+  isTwinCity,
+  landingKeywords,
+  remoteGeoRobots,
+} from "@/lib/seo-geo";
 import { categoryLandingHref, uslugaHref } from "@/lib/paths";
 
 interface PageProps {
@@ -38,13 +44,17 @@ export async function generateMetadata({
   const geo = geoPhrase(city, cityPrep);
 
   const isPrimaryMarket = isTwinCity(city);
-  const title = `Автосервис ${cityData.name} — услуги Nexton | климат, кузов, ходовая`;
+  const title = isLocalMarket(city)
+    ? `Автосервис ${cityData.name} — услуги Nexton | климат, кузов, ходовая`
+    : `Услуги автосервиса для ${cityData.name} — Nexton в Полоцке`;
 
   return {
     title: {
       absolute: title,
     },
-    description: `Каталог услуг автосервиса Nexton в ${geo}: заправка автокондиционера, антикор, вебасто, кузовной, вибростенд. С 2010 года. +375 (29) 711-50-91`,
+    description: isLocalMarket(city)
+      ? `Каталог услуг автосервиса Nexton в ${geo}: заправка автокондиционера, антикор, вебасто, кузовной, вибростенд. С 2010 года. +375 (29) 711-50-91`
+      : `Каталог услуг для клиентов из ${cityData.nameGenitive || cityData.name}: работы в Полоцке. Nexton. +375 (29) 711-50-91`,
     keywords: landingKeywords(city, [
       "автосервис",
       "СТО",
@@ -60,6 +70,7 @@ export async function generateMetadata({
       images: [{ url: "/og-image.jpg", width: 1200, height: 630 }],
     },
     // Twin: каталог = дубль хаба города → canonical на хаб, не индексируем
+    // Дальние GEO: тоже noindex
     ...(isPrimaryMarket
       ? {
           robots: { index: false, follow: true },
@@ -69,6 +80,7 @@ export async function generateMetadata({
           alternates: {
             canonical: `https://nexton.vip${categoryLandingHref(city, "avtoservis")}`,
           },
+          ...remoteGeoRobots(city),
         }),
   };
 }

@@ -5,7 +5,12 @@ import Link from "next/link";
 import { Car, Wrench, ScanSearch, Hammer } from "lucide-react";
 import type { Metadata } from "next";
 import ReviewsSection from "@/components/ReviewsSection";
-import { geoPhrase, landingKeywords } from "@/lib/seo-geo";
+import {
+  geoPhrase,
+  isLocalMarket,
+  landingKeywords,
+  remoteGeoRobots,
+} from "@/lib/seo-geo";
 import { categoryLandingHref, uslugaHref } from "@/lib/paths";
 
 interface PageProps {
@@ -26,11 +31,17 @@ export async function generateMetadata({
   const cityPrep = cityData.namePrepositional || cityData.name;
   const geo = geoPhrase(city, cityPrep);
 
+  const title = isLocalMarket(city)
+    ? `Китайские автомобили ${cityData.name} — Geely, Chery, Haval | Nexton`
+    : `Китайские авто для ${cityData.name} — Nexton в Полоцке`;
+
   return {
     title: {
-      absolute: `Китайские автомобили ${cityData.name} — Geely, Chery, Haval | Nexton`,
+      absolute: title,
     },
-    description: `Китайские автомобили в ${geo}: диагностика, ремонт двигателя и ходовой, кузов после ДТП. Geely, Chery, Haval, Changan. Электромобили не принимаем. Nexton. +375 (29) 711-50-91`,
+    description: isLocalMarket(city)
+      ? `Китайские автомобили в ${geo}: диагностика, ремонт двигателя и ходовой, кузов после ДТП. Geely, Chery, Haval, Changan. Электромобили не принимаем. Nexton. +375 (29) 711-50-91`
+      : `Ремонт китайских авто для клиентов из ${cityData.nameGenitive || cityData.name}: работы в Полоцке. Geely, Chery, Haval. Nexton. +375 (29) 711-50-91`,
     keywords: landingKeywords(city, [
       "ремонт китайских автомобилей",
       "ремонт китайских авто",
@@ -40,14 +51,17 @@ export async function generateMetadata({
       "ремонт changan",
     ]),
     openGraph: {
-      title: `Китайские автомобили ${cityData.name} | Nexton`,
-      description: `Диагностика и ремонт бензиновых Geely, Chery, Haval в ${geo}.`,
+      title,
+      description: isLocalMarket(city)
+        ? `Диагностика и ремонт бензиновых Geely, Chery, Haval в ${geo}.`
+        : `Ремонт китайских авто в Полоцке для клиентов из ${cityData.name}.`,
       url: `https://nexton.vip${categoryLandingHref(city, "remont-kitayskih-avto")}`,
       images: [{ url: "/og-image.jpg", width: 1200, height: 630 }],
     },
     alternates: {
       canonical: `https://nexton.vip${categoryLandingHref(city, "remont-kitayskih-avto")}`,
     },
+    ...remoteGeoRobots(city),
   };
 }
 

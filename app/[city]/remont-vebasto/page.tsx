@@ -5,7 +5,12 @@ import Link from "next/link";
 import { Flame, Wrench, ScanSearch, Settings } from "lucide-react";
 import type { Metadata } from "next";
 import ReviewsSection from "@/components/ReviewsSection";
-import { geoPhrase, landingKeywords } from "@/lib/seo-geo";
+import {
+  geoPhrase,
+  isLocalMarket,
+  landingKeywords,
+  remoteGeoRobots,
+} from "@/lib/seo-geo";
 import { categoryLandingHref, uslugaHref } from "@/lib/paths";
 
 interface PageProps {
@@ -26,13 +31,17 @@ export async function generateMetadata({
   const cityPrep = cityData.namePrepositional || cityData.name;
   const geo = geoPhrase(city, cityPrep);
   // Хаб направления — широкий интент; узкий «ремонт вебасто» → /usluga/remont-otopiteley
-  const title = `Вебасто и автономные отопители ${cityData.name} — диагностика, ремонт, обслуживание | Nexton`;
+  const title = isLocalMarket(city)
+    ? `Вебасто и автономные отопители ${cityData.name} — диагностика, ремонт, обслуживание | Nexton`
+    : `Вебасто для ${cityData.name} — Nexton в Полоцке | диагностика, ремонт`;
 
   return {
     title: {
       absolute: title,
     },
-    description: `Вебасто и автономные отопители в ${geo}: диагностика, ремонт и обслуживание Webasto, Eberspacher, Планар, Бинар. Гарантия до 6 месяцев. Nexton. +375 (29) 711-50-91`,
+    description: isLocalMarket(city)
+      ? `Вебасто и автономные отопители в ${geo}: диагностика, ремонт и обслуживание Webasto, Eberspacher, Планар, Бинар. Гарантия до 6 месяцев. Nexton. +375 (29) 711-50-91`
+      : `Вебасто для клиентов из ${cityData.nameGenitive || cityData.name}: диагностика и ремонт в Полоцке. Webasto, Eberspacher, Планар, Бинар. Nexton. +375 (29) 711-50-91`,
     keywords: landingKeywords(city, [
       "вебасто",
       "автономные отопители",
@@ -46,13 +55,16 @@ export async function generateMetadata({
     ]),
     openGraph: {
       title,
-      description: `Диагностика, ремонт и обслуживание Webasto, Eberspacher, Планар в ${geo}.`,
+      description: isLocalMarket(city)
+        ? `Диагностика, ремонт и обслуживание Webasto, Eberspacher, Планар в ${geo}.`
+        : `Диагностика и ремонт вебасто в Полоцке для клиентов из ${cityData.name}.`,
       url: `https://nexton.vip${categoryLandingHref(city, "remont-vebasto")}`,
       images: [{ url: "/og-image.jpg", width: 1200, height: 630 }],
     },
     alternates: {
       canonical: `https://nexton.vip${categoryLandingHref(city, "remont-vebasto")}`,
     },
+    ...remoteGeoRobots(city),
   };
 }
 

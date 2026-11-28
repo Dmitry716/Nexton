@@ -8,7 +8,14 @@ import { getCategoryPageHref, hasCategoryLandingPage } from "@/data/categories";
 import CategoryCover from "@/components/CategoryCover";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { cityHubSeo, geoPhrase, isMajorByGeo, isTwinCity } from "@/lib/seo-geo";
+import {
+  cityHubSeo,
+  geoPhrase,
+  isLocalMarket,
+  isMajorByGeo,
+  isTwinCity,
+  remoteGeoRobots,
+} from "@/lib/seo-geo";
 import {
   categoryLandingHref,
   detailingCityHref,
@@ -92,7 +99,7 @@ export async function generateMetadata({
     description: hub.description,
     keywords: [
       ...cityData.keywords,
-      ...(isTwin || isMajorByGeo(city)
+      ...(isLocalMarket(city)
         ? [
             `СТО ${cityData.name}`,
             `автоклимат ${cityData.name}`,
@@ -109,6 +116,7 @@ export async function generateMetadata({
       images: [{ url: "/og-image.jpg", width: 1200, height: 630 }],
     },
     alternates: { canonical: `https://nexton.vip/${city}` },
+    ...remoteGeoRobots(city),
   };
 }
 
@@ -262,13 +270,7 @@ export default async function CityPage({
                 </a>
                 .
               </>
-            ) : isForeign ? (
-              <>
-                Работы выполняются в автосервисе Nexton в Полоцке (Беларусь).
-                Обслуживаем клиентов из {cityGen}. Цены на сайте — в{" "}
-                {priceCurrencyLabel}.
-              </>
-            ) : (
+            ) : isLocalMarket(city) ? (
               <>
                 Автосервис Nexton в {cityPrep}. Цены на сайте — в{" "}
                 {priceCurrencyLabel}. Запись{" "}
@@ -279,6 +281,12 @@ export default async function CityPage({
                   +375 (29) 711-50-91
                 </a>
                 .
+              </>
+            ) : (
+              <>
+                Работы выполняются в автосервисе Nexton в Полоцке
+                {isForeign ? " (Беларусь)" : ""}. Обслуживаем клиентов из{" "}
+                {cityGen}. Цены на сайте — в {priceCurrencyLabel}.
               </>
             )}
           </p>
