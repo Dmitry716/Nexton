@@ -92,7 +92,7 @@ export default function WorkTimeStatus({ className = "" }: WorkTimeStatusProps) 
       aria-live="polite"
     >
       <div className="flex items-center justify-between gap-3 mb-2">
-        <span className="text-xs text-gray-500 dark:text-gray-400">Минск</span>
+        <span className="text-xs text-gray-500 dark:text-gray-400">Полоцк</span>
         {data ? (
           <span
             className={`px-2.5 py-1 rounded-full text-xs font-semibold ${data.statusClasses}`}
