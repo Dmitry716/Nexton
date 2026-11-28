@@ -19,6 +19,8 @@ import {
   landingTitle,
   remoteGeoRobots,
   replaceCityInText,
+  schemaAreaServed,
+  schemaProvider,
   serviceSeoForSlug,
 } from "@/lib/seo-geo";
 import {
@@ -347,24 +349,9 @@ export default async function CityServicePage({
     "@type": "Service",
     name: pageH1,
     description: descriptionWithCity,
-    provider: {
-      "@type": "AutoRepair",
-      name: "Nexton",
-      url: "https://nexton.vip",
-      address: {
-        "@type": "PostalAddress",
-        streetAddress: "ул. Строительная 21в/3, блок 9, бокс 3",
-        addressLocality: "Полоцк",
-        addressRegion: "Витебская область",
-        postalCode: "211400",
-        addressCountry: "BY",
-      },
-      telephone: "+375297115091",
-    },
-    areaServed: {
-      "@type": "City",
-      name: cityData.name,
-    },
+    url: `https://nexton.vip${uslugaHref(city, service.slug)}`,
+    provider: schemaProvider(),
+    areaServed: schemaAreaServed(city, cityData.name),
   };
 
   const categoryHref = hasCategoryLandingPage(service.category)

@@ -1,5 +1,10 @@
 import type { Metadata } from "next";
-import { isLocalMarket, landingTitle, remoteGeoRobots } from "@/lib/seo-geo";
+import {
+  landingTitle,
+  POLOTSK_ADDRESS,
+  remoteGeoRobots,
+  schemaAreaServed,
+} from "@/lib/seo-geo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
@@ -141,20 +146,30 @@ export default async function DetailingServicePage({ params }: PageProps) {
           __html: JSON.stringify([
             {
               "@context": "https://schema.org",
-              "@type": "AutoDetailing",
-              name: `${service.name} в ${cityPrep} — Nexton Detailing`,
-              alternateName: `Nexton Detailing ${cityData.name}`,
+              "@type": "Service",
+              name: `${service.name} в ${cityPrep}`,
+              alternateName: "Nexton Detailing",
               description: service.longDescription,
               url: `https://nexton.vip${detailingServiceHref(city, service.slug)}`,
               image: `https://nexton.vip${getDetailingServiceHero(service.slug)}`,
-              telephone: "+375297115091",
-              priceRange: `от ${service.priceFrom} ${cityData.currency}`,
-              address: {
-                "@type": "PostalAddress",
-                addressLocality: cityData.name,
-                addressCountry: cityData.country,
+              provider: {
+                "@type": "AutoDetailing",
+                name: "Детейлинг Nexton",
+                telephone: "+375297115091",
+                address: POLOTSK_ADDRESS,
               },
-              areaServed: { "@type": "City", name: cityData.name },
+              areaServed: schemaAreaServed(city, cityData.name),
+              offers: {
+                "@type": "Offer",
+                priceCurrency: cityData.currency,
+                price: service.priceFrom,
+                priceSpecification: {
+                  "@type": "UnitPriceSpecification",
+                  price: service.priceFrom,
+                  priceCurrency: cityData.currency,
+                  unitText: "от",
+                },
+              },
             },
             {
               "@context": "https://schema.org",

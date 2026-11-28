@@ -12,7 +12,9 @@ import {
   isLocalMarket,
   isTwinCity,
   landingTitle,
+  POLOTSK_ADDRESS,
   remoteGeoRobots,
+  schemaAreaServed,
 } from "@/lib/seo-geo";
 import {
   detailingCityHref,
@@ -68,7 +70,7 @@ export async function generateMetadata({
     openGraph: {
       title,
       description: local
-        ? `Оклейка, тонировка, химчистка, полировка, керамика в детейлинг-студии Nexton в ${cityPrep}.`
+        ? `Оклейка, тонировка, химчистка, полировка, керамика — детейлинг в ${cityPrep}.`
         : `Детейлинг в Полоцке для клиентов из ${cityData.name}.`,
       url: canonical,
       siteName: "Nexton",
@@ -120,22 +122,14 @@ export default async function DetailingCityPage({ params }: PageProps) {
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "AutoDetailing",
-            name: `Детейлинг-студия Nexton в ${cityData.name}`,
-            alternateName: `Nexton Detailing ${cityData.name}`,
-            description: `Детейлинг-студия Nexton в ${cityPrep}: оклейка, тонировка, химчистка, полировка, керамика, антикор.`,
+            name: `Детейлинг в ${cityPrep}`,
+            alternateName: ["Детейлинг Nexton", "Nexton Detailing"],
+            description: `Детейлинг в ${cityPrep}: оклейка, тонировка, химчистка, полировка, керамика, антикор.`,
             url: `https://nexton.vip${detailingCityHref(city)}`,
             telephone: "+375297115091",
             priceRange: "$$",
-            address: {
-              "@type": "PostalAddress",
-              streetAddress: home
-                ? "ул. Строительная 21в/3, блок 9, бокс 3"
-                : undefined,
-              addressLocality: cityData.name,
-              addressRegion: home ? "Витебская область" : undefined,
-              addressCountry: cityData.country,
-            },
-            areaServed: { "@type": "City", name: cityData.name },
+            address: POLOTSK_ADDRESS,
+            areaServed: schemaAreaServed(city, cityData.name),
             hasOfferCatalog: {
               "@type": "OfferCatalog",
               name: "Услуги детейлинг-студии",
@@ -280,7 +274,7 @@ export default async function DetailingCityPage({ params }: PageProps) {
                 Детейлинг по городам
               </h2>
               <p className="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
-                Детейлинг-студия Nexton в {cityPrep}.
+                Детейлинг в {cityPrep}.
               </p>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">

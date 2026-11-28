@@ -122,18 +122,26 @@ export default function RootLayout({
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "AutoRepair",
-              name: "Nexton",
-              alternateName: ["Автосервис Nexton"],
+              "@id": "https://nexton.vip/#business",
+              name: "Автосервис Nexton",
+              alternateName: ["Автосервис в Полоцке", "Nexton"],
               description:
-                "Автосервис в Полоцке и Новополоцке: ремонт вебасто и автономных отопителей, заправка и ремонт автокондиционера, кузовной, радиаторы, антикор, вибростенд.",
+                "Автосервис в Полоцке: ремонт вебасто и автономных отопителей, заправка и ремонт автокондиционера, кузовной, радиаторы, антикор, вибростенд.",
               url: "https://nexton.vip",
               telephone: "+375297115091",
               address: {
                 "@type": "PostalAddress",
                 streetAddress: "ул. Строительная 21в/3, блок 9, бокс 3",
-                addressLocality: "Полоцк, Новополоцк",
+                addressLocality: "Полоцк",
+                addressRegion: "Витебская область",
+                postalCode: "211400",
                 addressCountry: "BY",
               },
+              areaServed: [
+                { "@type": "City", name: "Полоцк" },
+                { "@type": "City", name: "Новополоцк" },
+              ],
+              openingHours: "Mo-Fr 10:00-18:00",
               knowsAbout: [
                 "автосервис",
                 "ремонт вебасто",
@@ -148,8 +156,6 @@ export default function RootLayout({
             }),
           }}
         />
-        {/* 14 августа  */}
-        {/* Schema 2: WebSite (НОВЫЙ - добавляем СЮДА) */}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -159,8 +165,10 @@ export default function RootLayout({
               "@id": "https://nexton.vip/#website",
               url: "https://nexton.vip",
               name: "Nexton",
+              alternateName: "Автосервис Полоцк",
               description:
-                "Автосервис Nexton в Полоцке и Новополоцке: ремонт вебасто и автономных отопителей, заправка и ремонт автокондиционера.",
+                "Автосервис в Полоцке: ремонт вебасто и автономных отопителей, заправка и ремонт автокондиционера.",
+              publisher: { "@id": "https://nexton.vip/#business" },
             }),
           }}
         />

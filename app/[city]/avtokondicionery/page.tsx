@@ -11,6 +11,8 @@ import {
   landingKeywords,
   landingTitle,
   remoteGeoRobots,
+  schemaAreaServed,
+  schemaProvider,
 } from "@/lib/seo-geo";
 import { categoryLandingHref, uslugaHref } from "@/lib/paths";
 
@@ -117,20 +119,12 @@ export default async function AvtokondicioneryPage({ params }: PageProps) {
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             "@context": "https://schema.org",
-            "@type": "AutoRepair",
-            name: `Автокондиционеры Nexton — ${cityName}`,
+            "@type": "Service",
+            name: `Автокондиционеры в ${geo}`,
             description: `Заправка и ремонт автокондиционеров в ${geo}. От 50 Br.`,
             url: `https://nexton.vip${categoryLandingHref(city, "avtokondicionery")}`,
-            telephone: "+375297115091",
-            address: {
-              "@type": "PostalAddress",
-              streetAddress: "ул. Строительная 21в/3, блок 9, бокс 3",
-              addressLocality: "Полоцк",
-              addressRegion: cityData.region,
-              addressCountry: "BY",
-            },
-            areaServed: { "@type": "City", name: cityName },
-            openingHours: "Mo-Fr 10:00-18:00",
+            provider: schemaProvider(),
+            areaServed: schemaAreaServed(city, cityName),
           }),
         }}
       />

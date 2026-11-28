@@ -153,8 +153,8 @@ export default async function CityPage({
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "AutoRepair",
-            name: `Автосервис Nexton в ${cityData.name}`,
-            alternateName: "Автосервис Nexton",
+            name: `Автосервис ${cityData.name}`,
+            alternateName: ["Автосервис Nexton", "Nexton"],
             description: cityData.description,
             url: `https://nexton.vip/${city}`,
             telephone: "+375297115091",
@@ -163,12 +163,17 @@ export default async function CityPage({
               streetAddress: "ул. Строительная 21в/3, блок 9, бокс 3",
               addressLocality: "Полоцк",
               addressRegion: "Витебская область",
+              postalCode: "211400",
               addressCountry: "BY",
             },
-            areaServed: {
-              "@type": "City",
-              name: cityData.name,
-            },
+            areaServed:
+              city === "polotsk" || city === "novopolotsk"
+                ? [
+                    { "@type": "City", name: "Полоцк" },
+                    { "@type": "City", name: "Новополоцк" },
+                  ]
+                : { "@type": "City", name: cityData.name },
+            openingHours: "Mo-Fr 10:00-18:00",
           }),
         }}
       />

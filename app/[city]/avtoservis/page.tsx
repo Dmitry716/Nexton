@@ -22,7 +22,10 @@ import {
   isTwinCity,
   landingKeywords,
   landingTitle,
+  POLOTSK_ADDRESS,
   remoteGeoRobots,
+  schemaAreaServed,
+  schemaBusinessName,
 } from "@/lib/seo-geo";
 import { categoryLandingHref, uslugaHref } from "@/lib/paths";
 
@@ -58,7 +61,7 @@ export async function generateMetadata({
       absolute: title,
     },
     description: isLocalMarket(city)
-      ? `Каталог услуг автосервиса Nexton в ${geo}: заправка автокондиционера, антикор, вебасто, кузовной, вибростенд. С 2010 года. +375 (29) 711-50-91`
+      ? `Услуги автосервиса в ${geo}: заправка автокондиционера, антикор, вебасто, кузовной, вибростенд. С 2010 года. +375 (29) 711-50-91`
       : `Каталог услуг для клиентов из ${cityData.nameGenitive || cityData.name}: работы в Полоцке. Nexton. +375 (29) 711-50-91`,
     keywords: landingKeywords(city, [
       "автосервис",
@@ -170,7 +173,7 @@ export default async function AvtoservisPage({ params }: PageProps) {
     <main
       className="min-h-screen bg-white dark:bg-black"
       role="main"
-      aria-label={`Автосервис Nexton в ${cityPrep}`}
+      aria-label={`Автосервис в ${cityPrep}`}
     >
       {/* JSON-LD Schema для SEO */}
       <script
@@ -179,22 +182,14 @@ export default async function AvtoservisPage({ params }: PageProps) {
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "AutoRepair",
-            name: `Автосервис Nexton в ${cityName}`,
+            name: schemaBusinessName(cityName),
+            alternateName: ["Автосервис Nexton", "Nexton"],
             description: `Автосервис в ${cityPrep}. Полный спектр услуг по ремонту автомобилей. Работаем с 2010 года.`,
             url: `https://nexton.vip${categoryLandingHref(city, "avtoservis")}`,
             telephone: "+375297115091",
             priceRange: "$$",
-            address: {
-              "@type": "PostalAddress",
-              streetAddress: "ул. Строительная 21в/3, блок 9, бокс 3",
-              addressLocality: "Полоцк",
-              addressRegion: cityData.region,
-              addressCountry: "BY",
-            },
-            areaServed: {
-              "@type": "City",
-              name: cityName,
-            },
+            address: POLOTSK_ADDRESS,
+            areaServed: schemaAreaServed(city, cityName),
             openingHours: "Mo-Fr 10:00-18:00",
             image: "https://nexton.vip/og-image.jpg",
             hasOfferCatalog: {
@@ -318,7 +313,7 @@ export default async function AvtoservisPage({ params }: PageProps) {
           itemScope
           itemType="https://schema.org/Article"
         >
-          <h2>Автосервис Nexton в {cityPrep} — полный спектр услуг</h2>
+          <h2>Услуги автосервиса в {cityPrep} — полный спектр</h2>
           <p>
             В {cityPrep} работает автосервис Nexton — ваш надёжный партнёр по
             ремонту и обслуживанию автомобилей. Мы предлагаем полный комплекс

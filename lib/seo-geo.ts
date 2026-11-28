@@ -665,3 +665,41 @@ export function landingKeywords(
 ): string[] {
   return twinCityKeywords(citySlug, phrases);
 }
+
+/** Физический адрес сервиса (всегда Полоцк). */
+export const POLOTSK_ADDRESS = {
+  "@type": "PostalAddress" as const,
+  streetAddress: "ул. Строительная 21в/3, блок 9, бокс 3",
+  addressLocality: "Полоцк",
+  addressRegion: "Витебская область",
+  postalCode: "211400",
+  addressCountry: "BY",
+};
+
+/** areaServed: twin → оба города; иначе один. */
+export function schemaAreaServed(citySlug: string, cityName: string) {
+  if (isTwinCity(citySlug)) {
+    return [
+      { "@type": "City" as const, name: "Полоцк" },
+      { "@type": "City" as const, name: "Новополоцк" },
+    ];
+  }
+  return { "@type": "City" as const, name: cityName };
+}
+
+/** Provider для Service / вложенного AutoRepair. */
+export function schemaProvider() {
+  return {
+    "@type": "AutoRepair" as const,
+    name: "Автосервис Nexton",
+    alternateName: "Nexton",
+    url: "https://nexton.vip",
+    telephone: "+375297115091",
+    address: POLOTSK_ADDRESS,
+  };
+}
+
+/** Имя бизнеса в JSON-LD: «Автосервис Город» (запрос, не бренд в середине). */
+export function schemaBusinessName(cityName: string): string {
+  return `Автосервис ${cityName}`;
+}

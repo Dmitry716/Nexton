@@ -19,6 +19,8 @@ import {
   landingKeywords,
   landingTitle,
   remoteGeoRobots,
+  schemaAreaServed,
+  schemaProvider,
 } from "@/lib/seo-geo";
 import { categoryLandingHref, uslugaHref } from "@/lib/paths";
 
@@ -152,21 +154,12 @@ export default async function AntikorrozijnayaObrabotkaPage({
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             "@context": "https://schema.org",
-            "@type": "AutoRepair",
-            name: `Антикоррозийная обработка Nexton в ${cityName}`,
+            "@type": "Service",
+            name: `Антикоррозийная обработка в ${geo}`,
             description: `Антикоррозийная обработка кузова в ${geo}. Dinitrol, Noxudol, Body. Гарантия до 3 лет.`,
             url: `https://nexton.vip${categoryLandingHref(city, "antikorrozijnaya-obrabotka")}`,
-            telephone: "+375297115091",
-            address: {
-              "@type": "PostalAddress",
-              streetAddress: "ул. Строительная 21в/3, блок 9, бокс 3",
-              addressLocality: "Полоцк",
-              addressRegion: "Витебская область",
-              addressCountry: "BY",
-            },
-            areaServed: { "@type": "City", name: cityName },
-            openingHours: "Mo-Fr 10:00-18:00",
-            priceRange: "$$",
+            provider: schemaProvider(),
+            areaServed: schemaAreaServed(city, cityName),
           }),
         }}
       />

@@ -85,7 +85,7 @@ export const metadata: Metadata = {
         url: "/og-image.jpg",
         width: 1200,
         height: 630,
-        alt: "Автосервис Nexton в Полоцке и Новополоцке",
+        alt: "Автосервис в Полоцке — Nexton",
       },
     ],
     locale: "ru_RU",
@@ -167,25 +167,26 @@ const categories = [
 ];
 
 export default function Home() {
-  // Schema.org разметка для услуг на главной
+  // Schema.org: услуги главной (запрос + город)
   const serviceSchema = services.map((service) => ({
     "@context": "https://schema.org",
     "@type": "Service",
-    name: service.name,
+    name: `${service.name} в Полоцке`,
     description: service.description,
     provider: {
       "@type": "AutoRepair",
-      name: "Nexton",
+      "@id": "https://nexton.vip/#business",
+      name: "Автосервис Nexton",
       url: "https://nexton.vip",
+      telephone: "+375297115091",
       address: {
         "@type": "PostalAddress",
         streetAddress: "ул. Строительная 21в/3, блок 9, бокс 3",
-        addressLocality: "Полоцк, Новополоцк",
+        addressLocality: "Полоцк",
         addressRegion: "Витебская область",
         postalCode: "211400",
         addressCountry: "BY",
       },
-      telephone: "+375297115091",
     },
     areaServed: [
       { "@type": "City", name: "Полоцк" },
