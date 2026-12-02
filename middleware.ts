@@ -110,6 +110,28 @@ export function middleware(req: NextRequest) {
     }
   }
 
+  // --- снятая услуга: промывка радиаторов ---
+  if (
+    parts[0] === "usluga" &&
+    parts[1] === "promyvka-radiatorov"
+  ) {
+    return applyRemoteNoIndex(
+      req,
+      redirect(req, "/usluga/remont-radiatora-ohlazhdeniya"),
+    );
+  }
+  if (
+    CITY_SLUGS.has(parts[0]) &&
+    parts[1] === "usluga" &&
+    parts[2] === "promyvka-radiatorov"
+  ) {
+    const target =
+      parts[0] === HOME_CITY_SLUG
+        ? "/usluga/remont-radiatora-ohlazhdeniya"
+        : `/${parts[0]}/usluga/remont-radiatora-ohlazhdeniya`;
+    return applyRemoteNoIndex(req, redirect(req, target));
+  }
+
   // --- /usluga без slug → каталог услуг ---
   if (parts[0] === "usluga" && parts.length === 1) {
     return applyRemoteNoIndex(req, redirect(req, "/avtoservis"));
