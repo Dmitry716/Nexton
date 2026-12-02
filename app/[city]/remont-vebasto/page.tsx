@@ -47,8 +47,8 @@ export async function generateMetadata({
       absolute: title,
     },
     description: isLocalMarket(city)
-      ? `Вебасто и автономные отопители в ${geo}: диагностика, ремонт и обслуживание Webasto, Eberspacher, Планар, Бинар. Гарантия до 6 месяцев. Nexton. +375 (29) 711-50-91`
-      : `Вебасто для клиентов из ${cityData.nameGenitive || cityData.name}: диагностика и ремонт в Полоцке. Webasto, Eberspacher, Планар, Бинар. Nexton. +375 (29) 711-50-91`,
+      ? `Ремонт вебасто в ${geo}: диагностика и ремонт автономных отопителей Webasto, Eberspacher, Планар, Бинар. Гарантия до 6 месяцев. +375 (29) 711-50-91`
+      : `Ремонт вебасто для клиентов из ${cityData.nameGenitive || cityData.name}: работы в Полоцке. Webasto, Eberspacher, Планар. +375 (29) 711-50-91`,
     keywords: landingKeywords(city, [
       "вебасто",
       "автономные отопители",
@@ -63,8 +63,8 @@ export async function generateMetadata({
     openGraph: {
       title,
       description: isLocalMarket(city)
-        ? `Диагностика, ремонт и обслуживание Webasto, Eberspacher, Планар в ${geo}.`
-        : `Диагностика и ремонт вебасто в Полоцке для клиентов из ${cityData.name}.`,
+        ? `Ремонт вебасто в ${geo}: Webasto, Eberspacher, Планар, Бинар.`
+        : `Ремонт вебасто в Полоцке для клиентов из ${cityData.name}.`,
       url: `https://nexton.vip${categoryLandingHref(city, "remont-vebasto")}`,
       images: [{ url: "/og-image.jpg", width: 1200, height: 630 }],
     },
@@ -125,8 +125,8 @@ export default async function RemontVebastoPage({ params }: PageProps) {
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "Service",
-            name: `Вебасто и автономные отопители в ${geo}`,
-            description: `Ремонт вебасто и автономных отопителей в ${geo}. Webasto, Eberspacher, Планар, Бинар.`,
+            name: `Ремонт вебасто в ${geo}`,
+            description: `Диагностика и ремонт автономных отопителей Webasto, Eberspacher, Планар, Бинар в ${geo}.`,
             url: `https://nexton.vip${categoryLandingHref(city, "remont-vebasto")}`,
             provider: schemaProvider(),
             areaServed: schemaAreaServed(city, cityName),
@@ -206,12 +206,12 @@ export default async function RemontVebastoPage({ params }: PageProps) {
             className="text-3xl sm:text-4xl md:text-5xl font-bold text-black dark:text-white mb-3"
             itemProp="headline"
           >
-            Вебасто и автономные отопители в {geo}
+            Ремонт вебасто в {geo}
           </h1>
           <p className="text-lg sm:text-xl text-gray-600 dark:text-gray-400 leading-relaxed">
-            Диагностика, ремонт и обслуживание Webasto, Eberspacher, Планар,
-            Бинар. Свечи, камера сгорания, насосы-дозаторы, блоки управления.
-            Работаем с 2010 года. Гарантия до 6 месяцев.
+            Диагностика и ремонт автономных отопителей: Webasto, Eberspacher,
+            Планар, Бинар. Свечи, камера сгорания, насосы-дозаторы, блоки
+            управления. С 2010 года, гарантия до 6 месяцев.
           </p>
         </header>
 
@@ -264,9 +264,9 @@ export default async function RemontVebastoPage({ params }: PageProps) {
             >
               Nexton в {geo}
             </a>{" "}
-            делаем компьютерную диагностику и ремонт автономных отопителей
-            Webasto, Eberspacher, Планар, Бинар и Autoterm. Опыт с 2010 года,
-            гарантия до 6 месяцев.
+            делаем компьютерную диагностику и ремонт отопителей Webasto,
+            Eberspacher, Планар, Бинар и Autoterm. Опыт с 2010 года, гарантия
+            до 6 месяцев.
           </p>
 
           <h3>Какие работы по вебасто выполняем в {geo}</h3>
