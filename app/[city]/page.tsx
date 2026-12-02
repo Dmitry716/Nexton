@@ -210,12 +210,30 @@ export default async function CityPage({
                 </>
               )}
             </p>
-            <p className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
+            <p className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2">
+              <Link
+                href={categoryLandingHref(city, "remont-vebasto")}
+                className="font-semibold text-[#1e3a5f] dark:text-[#7a9bcb] underline-offset-4 hover:underline"
+              >
+                Ремонт вебасто
+              </Link>
+              <Link
+                href={categoryLandingHref(city, "avtokondicionery")}
+                className="font-semibold text-[#1e3a5f] dark:text-[#7a9bcb] underline-offset-4 hover:underline"
+              >
+                Заправка автокондиционера
+              </Link>
+              <Link
+                href={categoryLandingHref(city, "kuzovnoy-remont")}
+                className="font-semibold text-[#1e3a5f] dark:text-[#7a9bcb] underline-offset-4 hover:underline"
+              >
+                Кузовной ремонт
+              </Link>
               <Link
                 href={categoryLandingHref(city, "antikorrozijnaya-obrabotka")}
                 className="font-semibold text-[#1e3a5f] dark:text-[#7a9bcb] underline-offset-4 hover:underline"
               >
-                Антикор
+                Антикоррозийная обработка
               </Link>
               <Link
                 href={detailingCityHref(city)}
@@ -224,28 +242,10 @@ export default async function CityPage({
                 Детейлинг
               </Link>
               <Link
-                href={categoryLandingHref(city, "remont-vebasto")}
-                className="font-semibold text-[#1e3a5f] dark:text-[#7a9bcb] underline-offset-4 hover:underline"
-              >
-                Вебасто
-              </Link>
-              <Link
-                href={categoryLandingHref(city, "avtokondicionery")}
-                className="font-semibold text-[#1e3a5f] dark:text-[#7a9bcb] underline-offset-4 hover:underline"
-              >
-                Автокондиционер
-              </Link>
-              <Link
                 href={uslugaHref(city, "diagnostika-podveski-vibrostend")}
                 className="font-semibold text-[#1e3a5f] dark:text-[#7a9bcb] underline-offset-4 hover:underline"
               >
-                Вибростенд
-              </Link>
-              <Link
-                href={categoryLandingHref(city, "kuzovnoy-remont")}
-                className="font-semibold text-[#1e3a5f] dark:text-[#7a9bcb] underline-offset-4 hover:underline"
-              >
-                Кузовной
+                Диагностика подвески
               </Link>
             </p>
           </div>
