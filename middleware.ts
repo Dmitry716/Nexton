@@ -44,7 +44,6 @@ const DETAILING_SERVICES = new Set([
   "keramika",
   "antikor",
   "vosstanovlenie-lkp",
-  "himchistka-dvigatelya",
 ]);
 
 const CATEGORY_SET = new Set<string>(CATEGORY_LANDING_PATHS);
@@ -64,6 +63,35 @@ function rewrite(req: NextRequest, pathname: string) {
 export function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;
   const parts = pathname.split("/").filter(Boolean);
+
+  // --- снятая услуга: детейлинг двигателя → хаб детейлинга ---
+  if (
+    parts[0] === "detailing" &&
+    parts[1] === "himchistka-dvigatelya"
+  ) {
+    return applyRemoteNoIndex(req, redirect(req, "/detailing"));
+  }
+  if (
+    CITY_SLUGS.has(parts[0]) &&
+    parts[1] === "detailing" &&
+    parts[2] === "himchistka-dvigatelya"
+  ) {
+    const target =
+      parts[0] === HOME_CITY_SLUG
+        ? "/detailing"
+        : `/${parts[0]}/detailing`;
+    return applyRemoteNoIndex(req, redirect(req, target));
+  }
+  if (
+    parts[0] === "detailing" &&
+    parts.length === 3 &&
+    parts[2] === "himchistka-dvigatelya"
+  ) {
+    const city = parts[1];
+    const target =
+      city === HOME_CITY_SLUG ? "/detailing" : `/${city}/detailing`;
+    return applyRemoteNoIndex(req, redirect(req, target));
+  }
 
   // --- /detailing → Полоцк (каноникал «детейлинг Полоцк») ---
   if (parts[0] === "detailing" && parts.length === 1) {
