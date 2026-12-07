@@ -17,7 +17,7 @@ function applyRemoteNoIndex(req: NextRequest, res: NextResponse) {
   return res;
 }
 
-/** Синхронно с data/detailing.ts — без тяжёлых импортов в edge. */
+/** Синхронно с data/detailing.ts — без тяжёлых импортов. */
 const DETAILING_CITIES = new Set([
   "polotsk",
   "novopolotsk",
@@ -60,7 +60,7 @@ function rewrite(req: NextRequest, pathname: string) {
   return NextResponse.rewrite(url);
 }
 
-export function middleware(req: NextRequest) {
+export function proxy(req: NextRequest) {
   const { pathname } = req.nextUrl;
   const parts = pathname.split("/").filter(Boolean);
 
