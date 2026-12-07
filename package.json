@@ -9,6 +9,10 @@
     "lint": "eslint",
     "check:category-images": "node scripts/check-category-images.mjs"
   },
+  "allowScripts": {
+    "sharp": true,
+    "unrs-resolver": true
+  },
   "dependencies": {
     "classnames": "^2.5.1",
     "lucide-react": "^0.575.0",
