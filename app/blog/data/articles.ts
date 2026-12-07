@@ -837,6 +837,7 @@ export const articles: Article[] = [
     <h2>Виды кузовного ремонта</h2>
     <ul>
       <li>Восстановление геометрии кузова на стапеле</li>
+      <li><a href="/usluga/bespokrasochnoe-udalenie-vmyatin" class="font-semibold text-[#1e3a5f] dark:text-[#7a9bcb] underline hover:no-underline">Удаление вмятин без покраски методом PDR</a></li>
       <li>Удаление вмятин споттером под покраску</li>
       <li><a href="/usluga/pokraska-kuzova" class="font-semibold text-[#1e3a5f] dark:text-[#7a9bcb] underline hover:no-underline">Покраска кузова</a></li>
       <li>Сварка кузова</li>
@@ -887,7 +888,57 @@ export const articles: Article[] = [
     <div class="bg-green-50 dark:bg-gray-800 p-4 rounded-lg my-4 border-l-4 border-[#1e3a5f] dark:border-[#7a9bcb]">
       <p class="font-semibold text-[#1e3a5f] dark:text-[#7a9bcb]">🔧 Споттер + покраска</p>
       <p class="text-gray-700 dark:text-gray-300">
-        <a href="/usluga/rihtovka-kuzova" class="font-semibold text-[#1e3a5f] dark:text-[#7a9bcb] underline hover:no-underline">Удаление вмятин споттером в Полоцке</a> — вытяжка металла и подготовка под покраску.
+        <a href="/usluga/rihtovka-kuzova" class="font-semibold text-[#1e3a5f] dark:text-[#7a9bcb] underline hover:no-underline">Удаление вмятин споттером в Полоцке</a> — вытяжка металла и подготовка под покраску. Если краска цела — смотрите <a href="/usluga/bespokrasochnoe-udalenie-vmyatin" class="font-semibold text-[#1e3a5f] dark:text-[#7a9bcb] underline hover:no-underline">удаление вмятин без покраски методом PDR</a>.
+      </p>
+    </div>
+  `,
+  },
+  {
+    id: 13,
+    slug: "udalenie-vmyatin-bez-pokraski-pdr-polotsk",
+    title: "Удаление вмятин без покраски методом PDR в Полоцке",
+    description:
+      "PDR в Полоцке: град, парковочные удары и заломы с сохранением заводского ЛКП. Оценка по фото, гарантия на работы.",
+    category: "Кузовные работы",
+    categorySlug: "kuzovnye-raboty",
+    date: "2026-05-07",
+    author: "Nexton",
+    image: "/images/blog/rihtovka.jpg",
+    readingTime: 6,
+    keywords: [
+      "удаление вмятин без покраски",
+      "PDR Полоцк",
+      "беспокрасочное удаление вмятин",
+      "удаление града",
+    ],
+    faq: [
+      {
+        question: "Когда подходит PDR?",
+        answer:
+          "Когда лакокрасочное покрытие целое, а металл ещё можно вернуть в форму без шпаклёвки. Глубокие заломы и трещины краски — уже под споттер и покраску.",
+      },
+      {
+        question: "Можно ли оценить вмятину по фото?",
+        answer:
+          "Да. Пришлите фото в Telegram или WhatsApp на +375 (29) 711-50-91 — дадим ориентир по возможности PDR, срокам и цене.",
+      },
+    ],
+    content: `
+    <h1>Удаление вмятин без покраски методом PDR в Полоцке</h1>
+    <p>Восстанавливаем геометрию кузова без шпаклёвки и перекраса в сервисе <a href="/polotsk" class="font-semibold text-[#1e3a5f] dark:text-[#7a9bcb] underline hover:no-underline">Nexton в Полоцке</a>. Метод PDR сохраняет заводское ЛКП — это важно и для вида авто, и при продаже.</p>
+    <h2>С какими вмятинами работаем</h2>
+    <ul>
+      <li>Парковочные удары дверью и тележкой</li>
+      <li>Повреждения после града на крыше, капоте, багажнике</li>
+      <li>Локальные заломы на дверях, крыльях, капоте</li>
+      <li>Вмятины на рёбрах и кромках — после оценки мастером</li>
+    </ul>
+    <h2>Почему не стоит «лечить» вмятину самому</h2>
+    <p>Присоски, фен и клеевые наборы часто оставляют бугры и новые заломы. После этого ремонт сложнее и дороже. Лучше сначала прислать фото.</p>
+    <div class="bg-green-50 dark:bg-gray-800 p-4 rounded-lg my-4 border-l-4 border-[#1e3a5f] dark:border-[#7a9bcb]">
+      <p class="font-semibold text-[#1e3a5f] dark:text-[#7a9bcb]">🔧 PDR в Nexton</p>
+      <p class="text-gray-700 dark:text-gray-300">
+        <a href="/usluga/bespokrasochnoe-udalenie-vmyatin" class="font-semibold text-[#1e3a5f] dark:text-[#7a9bcb] underline hover:no-underline">Удаление вмятин без покраски методом PDR</a> — оценка по фото, фиксация цены до старта, гарантия 12 месяцев.
       </p>
     </div>
   `,
