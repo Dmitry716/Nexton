@@ -23,6 +23,7 @@ const PRIORITY_SERVICE_SLUGS = new Set([
   "diagnostika-otopiteley",
   "remont-radiatora-ohlazhdeniya",
   "remont-radiatora-pechki",
+  "promyvka-radiatora-pechki",
   "diagnostika-podveski-vibrostend",
   "pokraska-kuzova",
   "remont-bampera",

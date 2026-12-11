@@ -138,14 +138,14 @@ export function proxy(req: NextRequest) {
     }
   }
 
-  // --- снятая услуга: промывка радиаторов ---
+  // --- старый slug промывки радиаторов → промывка радиатора печки ---
   if (
     parts[0] === "usluga" &&
     parts[1] === "promyvka-radiatorov"
   ) {
     return applyRemoteNoIndex(
       req,
-      redirect(req, "/usluga/remont-radiatora-ohlazhdeniya"),
+      redirect(req, "/usluga/promyvka-radiatora-pechki"),
     );
   }
   if (
@@ -155,8 +155,8 @@ export function proxy(req: NextRequest) {
   ) {
     const target =
       parts[0] === HOME_CITY_SLUG
-        ? "/usluga/remont-radiatora-ohlazhdeniya"
-        : `/${parts[0]}/usluga/remont-radiatora-ohlazhdeniya`;
+        ? "/usluga/promyvka-radiatora-pechki"
+        : `/${parts[0]}/usluga/promyvka-radiatora-pechki`;
     return applyRemoteNoIndex(req, redirect(req, target));
   }
 

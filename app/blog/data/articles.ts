@@ -538,6 +538,8 @@ export const articles: Article[] = [
         <li><strong>Разгерметизация</strong> — нарушение пайки в местах соединений</li>
       </ul>
 
+      <h2>Печка не греет — ремонт или промывка?</h2>
+      <p>Если нет течи, а тепла мало — часто помогает <a href="/usluga/promyvka-radiatora-pechki" class="font-semibold text-[#1e3a5f] dark:text-[#7a9bcb] underline hover:no-underline">промывка радиатора отопителя (печки)</a>. При запахе тосола и мокрых ковриках нужен ремонт.</p>
       <h2>Что мы делаем при ремонте радиатора печки</h2>
       <ul>
         <li><strong>Диагностика</strong> — поиск течи, проверка герметичности</li>
