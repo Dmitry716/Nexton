@@ -86,10 +86,16 @@ export default async function KuzovnoyRemontPage({ params }: PageProps) {
     "Удаление вмятин без покраски методом PDR": Sparkles,
     "Удаление вмятин споттером под покраску": Car,
     "Ремонт алюминиевых кузовных панелей": Wrench,
+    "Локальная покраска": Paintbrush,
     "Покраска кузова автомобиля": Paintbrush,
   };
 
   const faqItems = [
+    {
+      question: "Делаете ли локальную покраску?",
+      answer:
+        "Да. Локальная покраска — сколы, царапины и потёртости с подбором цвета и переходом. Оценка по фото. Если нужна покраска детали целиком или полная — тоже выполняем.",
+    },
     {
       question: "Сколько стоит кузовной ремонт?",
       answer:
@@ -318,13 +324,24 @@ export default async function KuzovnoyRemontPage({ params }: PageProps) {
             <li>
               <strong>
                 <Link
+                  href={uslugaHref(city, "lokalnaya-pokraska")}
+                  className="text-[#1e3a5f] dark:text-[#7a9bcb] underline hover:no-underline"
+                >
+                  Локальная покраска
+                </Link>
+              </strong>{" "}
+              — сколы, царапины, потёртости с подбором цвета
+            </li>
+            <li>
+              <strong>
+                <Link
                   href={uslugaHref(city, "pokraska-kuzova")}
                   className="text-[#1e3a5f] dark:text-[#7a9bcb] underline hover:no-underline"
                 >
                   Покраска кузова
                 </Link>
               </strong>{" "}
-              — полная и локальная, подбор цвета по VIN
+              — покраска детали и полная покраска, подбор цвета по VIN
             </li>
             <li>
               <strong>Замена элементов кузова</strong> — крылья, двери, капот,

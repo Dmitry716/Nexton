@@ -27,6 +27,7 @@ const PRIORITY_SERVICE_SLUGS = new Set([
   "remont-radiatora-pechki",
   "promyvka-radiatora-pechki",
   "diagnostika-podveski-vibrostend",
+  "lokalnaya-pokraska",
   "pokraska-kuzova",
   "remont-bampera",
   "bespokrasochnoe-udalenie-vmyatin",

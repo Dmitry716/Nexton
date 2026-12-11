@@ -841,6 +841,7 @@ export const articles: Article[] = [
       <li>Восстановление геометрии кузова на стапеле</li>
       <li><a href="/usluga/bespokrasochnoe-udalenie-vmyatin" class="font-semibold text-[#1e3a5f] dark:text-[#7a9bcb] underline hover:no-underline">Удаление вмятин без покраски методом PDR</a></li>
       <li>Удаление вмятин споттером под покраску</li>
+      <li><a href="/usluga/lokalnaya-pokraska" class="font-semibold text-[#1e3a5f] dark:text-[#7a9bcb] underline hover:no-underline">Локальная покраска</a></li>
       <li><a href="/usluga/pokraska-kuzova" class="font-semibold text-[#1e3a5f] dark:text-[#7a9bcb] underline hover:no-underline">Покраска кузова</a></li>
       <li>Сварка кузова</li>
     </ul>
