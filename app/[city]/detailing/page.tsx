@@ -53,7 +53,7 @@ export async function generateMetadata({
   return {
     title: { absolute: title },
     description: local
-      ? `Детейлинг в ${cityPrep}: оклейка плёнкой от 660 BYN, тонировка по ГОСТ от 330 BYN, химчистка салона, полировка, керамика. Студия Nexton. +375 (29) 711-50-91`
+      ? `Детейлинг в ${cityPrep}: оклейка плёнкой от 660 BYN, тонировка авто от 330 BYN, химчистка салона, полировка, керамика. Студия Nexton. +375 (29) 711-50-91`
       : `Детейлинг для клиентов из ${cityData.nameGenitive || cityData.name}: оклейка, тонировка, химчистка в студии Nexton в Полоцке. +375 (29) 711-50-91`,
     keywords: [
       `детейлинг ${cityData.name}`,
@@ -203,7 +203,7 @@ export default async function DetailingCityPage({ params }: PageProps) {
             className="mt-4 text-lg sm:text-xl text-white/90 max-w-2xl mx-auto leading-relaxed hero-fade-in"
             style={{ animationDelay: "80ms" }}
           >
-            Оклейка защитной плёнкой, тонировка по ГОСТ, химчистка салона,
+            Оклейка защитной плёнкой, тонировка авто, химчистка салона,
             полировка, керамика и антикор — услуги студии Nexton.
           </p>
           <div

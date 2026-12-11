@@ -49,9 +49,12 @@ export async function generateMetadata({
 
   const cityPrep = cityData.namePrepositional || cityData.name;
   const isHimchistka = service.slug === "himchistka";
+  const isTonirovka = service.slug === "tonirovka";
   const serviceLabel = isHimchistka
     ? `Химчистка салона авто — от ${service.priceFrom} ${cityData.currency}`
-    : `${service.name} — от ${service.priceFrom} ${cityData.currency}`;
+    : isTonirovka
+      ? `Тонировка авто — от ${service.priceFrom} ${cityData.currency}`
+      : `${service.name} — от ${service.priceFrom} ${cityData.currency}`;
   const title = landingTitle(
     serviceLabel,
     city,
@@ -60,7 +63,9 @@ export async function generateMetadata({
   );
   const description = isHimchistka
     ? `Химчистка салона авто в ${cityPrep}: ткань, кожа, алькантара — пятна, запахи, бактерии. От ${service.priceFrom} ${cityData.currency}. Студия Nexton. +375 (29) 711-50-91`
-    : `${service.description} Цена от ${service.priceFrom} ${cityData.currency}. Гарантия до 5 лет. Звоните: +375297115091`;
+    : isTonirovka
+      ? `Тонировка авто в ${cityPrep}: атермальная плёнка, задняя полусфера, снятие старой тонировки. От ${service.priceFrom} ${cityData.currency}. Гарантия до 5 лет. Nexton. +375 (29) 711-50-91`
+      : `${service.description} Цена от ${service.priceFrom} ${cityData.currency}. Гарантия до 5 лет. Звоните: +375297115091`;
 
   return {
     title: { absolute: title },
@@ -75,6 +80,16 @@ export async function generateMetadata({
             "химчистка салона авто",
             `химчистка салона ${cityData.name}`,
             `химчистка авто ${cityData.name}`,
+          ]
+        : []),
+      ...(isTonirovka
+        ? [
+            "тонировка авто",
+            `тонировка авто ${cityData.name}`,
+            `тонировка стёкол ${cityData.name}`,
+            `атермальная тонировка ${cityData.name}`,
+            `тонировка задней полусферы ${cityData.name}`,
+            `тонировка автомобиля ${cityData.name}`,
           ]
         : []),
       ...service.keywords
@@ -119,24 +134,44 @@ export default async function DetailingServicePage({ params }: PageProps) {
   const cityPrep = cityData.namePrepositional || cityData.name;
   const heroSrc = `${getDetailingServiceHero(service.slug)}?v=1`;
 
-  const faq = [
-    {
-      q: `Сколько стоит ${service.name.toLowerCase()} в ${cityPrep}?`,
-      a: `Цена — от ${service.priceFrom} ${cityData.currency}. Итоговая стоимость зависит от класса автомобиля и выбранных материалов. Точную смету дадим после осмотра или по фото.`,
-    },
-    {
-      q: `Сколько длится ${service.name.toLowerCase()}?`,
-      a: `Время работ — ${service.duration}. Точный срок сообщим при записи, зависит от состояния авто.`,
-    },
-    {
-      q: `Даёте ли гарантию на ${service.name.toLowerCase()}?`,
-      a: `Да, на работу и материалы — до 5 лет. Договор и чек обязательны.`,
-    },
-    {
-      q: `Где вы находитесь в ${cityPrep}?`,
-      a: `Приезжайте по адресу студии — уточните при записи по телефону +375 29 711-50-91. `,
-    },
-  ];
+  const faq =
+    service.slug === "tonirovka"
+      ? [
+          {
+            q: `Сколько стоит тонировка авто в ${cityPrep}?`,
+            a: `Тонировка авто — от ${service.priceFrom} ${cityData.currency}. Цена зависит от числа стёкол, типа плёнки (атермал / солнцезащитная) и класса авто. Точную смету дадим после осмотра или по фото.`,
+          },
+          {
+            q: "Какую тонировку ставите — атермальную или обычную?",
+            a: "Ставим оба варианта: атермальную плёнку на передние стёкла против жары и солнцезащитную на заднюю полусферу для приватности. Подбираем процент затемнения по образцам.",
+          },
+          {
+            q: "Сколько делается тонировка стёкол?",
+            a: `Обычно ${service.duration}. Срок зависит от объёма работ и нужно ли снимать старую плёнку.`,
+          },
+          {
+            q: "Есть ли гарантия на тонировку автомобиля?",
+            a: "Да, на плёнку и монтаж — до 5 лет. Объясняем уход в первые дни после оклейки.",
+          },
+        ]
+      : [
+          {
+            q: `Сколько стоит ${service.name.toLowerCase()} в ${cityPrep}?`,
+            a: `Цена — от ${service.priceFrom} ${cityData.currency}. Итоговая стоимость зависит от класса автомобиля и выбранных материалов. Точную смету дадим после осмотра или по фото.`,
+          },
+          {
+            q: `Сколько длится ${service.name.toLowerCase()}?`,
+            a: `Время работ — ${service.duration}. Точный срок сообщим при записи, зависит от состояния авто.`,
+          },
+          {
+            q: `Даёте ли гарантию на ${service.name.toLowerCase()}?`,
+            a: `Да, на работу и материалы — до 5 лет. Договор и чек обязательны.`,
+          },
+          {
+            q: `Где вы находитесь в ${cityPrep}?`,
+            a: `Приезжайте по адресу студии — уточните при записи по телефону +375 29 711-50-91. `,
+          },
+        ];
 
   return (
     <main className="min-h-screen bg-white dark:bg-black pb-20">
