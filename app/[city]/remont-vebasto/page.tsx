@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import { cities } from "@/data/cities";
 import { services } from "@/data/services";
 import Link from "next/link";
-import { Flame, Wrench, ScanSearch, Settings } from "lucide-react";
+import { Flame, Wrench, ScanSearch, Settings, CirclePlus } from "lucide-react";
 import type { Metadata } from "next";
 import ReviewsSection from "@/components/ReviewsSection";
 import {
@@ -35,7 +35,7 @@ export async function generateMetadata({
   const geo = geoPhrase(city, cityPrep);
   // Хаб направления — широкий интент; узкий «ремонт вебасто» → /usluga/remont-otopiteley
   const title = landingTitle(
-    "Ремонт вебасто — диагностика, обслуживание",
+    "Вебасто — установка, ремонт, диагностика",
     city,
     cityData.name,
     cityData.nameGenitive || cityData.name,
@@ -47,11 +47,13 @@ export async function generateMetadata({
       absolute: title,
     },
     description: isLocalMarket(city)
-      ? `Ремонт вебасто в ${geo}: диагностика и ремонт автономных отопителей Webasto, Eberspacher, Планар, Бинар. Гарантия до 6 месяцев. +375 (29) 711-50-91`
-      : `Ремонт вебасто для клиентов из ${cityData.nameGenitive || cityData.name}: работы в Полоцке. Webasto, Eberspacher, Планар. +375 (29) 711-50-91`,
+      ? `Вебасто в ${geo}: установка, диагностика и ремонт автономных отопителей Webasto, Eberspacher, Планар, Бинар. Гарантия до 6 месяцев. +375 (29) 711-50-91`
+      : `Вебасто для клиентов из ${cityData.nameGenitive || cityData.name}: установка и ремонт в Полоцке. Webasto, Eberspacher, Планар. +375 (29) 711-50-91`,
     keywords: landingKeywords(city, [
       "вебасто",
       "автономные отопители",
+      "установка автономных отопителей",
+      "установка вебасто",
       "ремонт вебасто",
       "ремонт Webasto",
       "диагностика вебасто",
@@ -63,8 +65,8 @@ export async function generateMetadata({
     openGraph: {
       title,
       description: isLocalMarket(city)
-        ? `Ремонт вебасто в ${geo}: Webasto, Eberspacher, Планар, Бинар.`
-        : `Ремонт вебасто в Полоцке для клиентов из ${cityData.name}.`,
+        ? `Вебасто в ${geo}: установка, ремонт, диагностика. Webasto, Eberspacher, Планар, Бинар.`
+        : `Вебасто в Полоцке для клиентов из ${cityData.name}: установка и ремонт.`,
       url: `https://nexton.vip${categoryLandingHref(city, "remont-vebasto")}`,
       images: [{ url: "/og-image.jpg", width: 1200, height: 630 }],
     },
@@ -87,6 +89,7 @@ export default async function RemontVebastoPage({ params }: PageProps) {
   const otopiteliServices = services.filter((s) => s.category === "otopiteli");
 
   const serviceIcons: Record<string, React.ElementType> = {
+    "Установка автономных отопителей": CirclePlus,
     "Диагностика вебасто и автономных отопителей": ScanSearch,
     "Диагностика автономных отопителей": ScanSearch,
     "Ремонт вебасто и автономных отопителей": Flame,
@@ -96,6 +99,11 @@ export default async function RemontVebastoPage({ params }: PageProps) {
   };
 
   const faqItems = [
+    {
+      question: "Делаете ли установку автономных отопителей?",
+      answer:
+        "Да. Устанавливаем жидкостные и воздушные отопители Webasto, Eberspacher, Планар, Бинар, Autoterm: подбор, монтаж, подключение и запуск. Смету фиксируем до старта.",
+    },
     {
       question: "Почему вебасто не запускается?",
       answer:
@@ -274,6 +282,17 @@ export default async function RemontVebastoPage({ params }: PageProps) {
             <li>
               <strong>
                 <Link
+                  href={uslugaHref(city, "ustanovka-otopiteley")}
+                  className="text-[#1e3a5f] dark:text-[#7a9bcb] underline hover:no-underline"
+                >
+                  Установка автономных отопителей
+                </Link>
+              </strong>{" "}
+              — подбор, монтаж, подключение, тестовый запуск
+            </li>
+            <li>
+              <strong>
+                <Link
                   href={uslugaHref(city, "diagnostika-otopiteley")}
                   className="text-[#1e3a5f] dark:text-[#7a9bcb] underline hover:no-underline"
                 >
@@ -345,7 +364,7 @@ export default async function RemontVebastoPage({ params }: PageProps) {
             id="services-title"
             className="text-2xl font-bold text-black dark:text-white mb-6"
           >
-            Услуги по ремонту вебасто в {geo}
+            Услуги по вебасто и автономным отопителям в {geo}
           </h2>
           <div
             className="grid sm:grid-cols-2 gap-6 mb-10"

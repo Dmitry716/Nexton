@@ -19,6 +19,7 @@ const PRIORITY_SERVICE_SLUGS = new Set([
   "remont-kondicionera-utechki",
   "payka-trubok-kondicionera",
   "zamena-kompressora",
+  "ustanovka-otopiteley",
   "remont-otopiteley",
   "diagnostika-otopiteley",
   "remont-radiatora-ohlazhdeniya",

@@ -504,6 +504,58 @@ export const services: Service[] = [
 
   // АВТОНОМНЫЕ ОТОПИТЕЛИ (WEBASTO, EBERRSPACHER, ПЛАНАР, БИНАР)
   {
+    id: 44,
+    name: "Установка автономных отопителей",
+    slug: "ustanovka-otopiteley",
+    category: "otopiteli",
+    description:
+      "Установка автономных отопителей Webasto, Eberspacher, Планар, Бинар, Autoterm: подбор, монтаж, подключение, запуск.",
+    keywords: [
+      "установка автономных отопителей",
+      "установка вебасто",
+      "установка Webasto",
+      "установка автономного отопителя",
+      "монтаж вебасто",
+      "установка планар",
+      "установка eberspacher",
+      "установка отопителя в авто",
+    ],
+    detailedDescription: `
+      <h2 class="text-2xl font-bold mb-4">Установка автономных отопителей в Полоцке и Новополоцке</h2>
+      <p class="mb-4">Ставим автономные отопители на легковые и коммерческие авто: Webasto, Eberspacher, Планар, Бинар, Autoterm и аналоги. Подбираем модель под задачу (прогрев двигателя/салона или воздушный обогрев), монтируем, подключаем топливо, электрику и контур ОЖ, делаем тестовый запуск. После установки — инструкция и гарантия на работы.</p>
+
+      <h3 class="text-xl font-semibold mt-6 mb-3">Какие отопители устанавливаем:</h3>
+      <ul class="list-disc pl-6 space-y-2 mb-4">
+        <li><strong>Жидкостные</strong> — прогрев двигателя и салона через штатную печку (Webasto Thermo Top, Eberspacher Hydronic, Бинар и аналоги)</li>
+        <li><strong>Воздушные</strong> — обогрев кабины и салона (Планар, Autoterm Air, Airtronic и аналоги)</li>
+        <li><strong>По вашему оборудованию</strong> — монтаж купленного отопителя, если модель совместима с авто</li>
+      </ul>
+
+      <h3 class="text-xl font-semibold mt-6 mb-3">Что входит в установку:</h3>
+      <ol class="list-decimal pl-6 space-y-2 mb-4">
+        <li><strong>Подбор</strong> — мощность, тип топлива, место монтажа, пульт/таймер/GSM</li>
+        <li><strong>Монтаж</strong> — крепление отопителя, прокладка топливной и электрической магистралей</li>
+        <li><strong>Подключение к ОЖ</strong> — врезка в контур охлаждения (для жидкостных моделей)</li>
+        <li><strong>Воздух и выхлоп</strong> — забор воздуха, выхлопная труба с соблюдением норм</li>
+        <li><strong>Запуск и проверка</strong> — прокачка, тестовые циклы, настройка управления</li>
+      </ol>
+
+      <div class="bg-blue-50 dark:bg-gray-800 p-4 rounded-lg my-4">
+        <p class="font-semibold">💡 Уже есть отопитель, но не работает?</p>
+        <p class="mt-1">Сначала <a href="/usluga/diagnostika-otopiteley" class="underline font-semibold">диагностика</a> и при необходимости <a href="/usluga/remont-otopiteley" class="underline font-semibold">ремонт вебасто</a> — часто дешевле новой установки.</p>
+      </div>
+
+      <h3 class="text-xl font-semibold mt-6 mb-3">Стоимость установки:</h3>
+      <ul class="list-disc pl-6 space-y-2 mb-4">
+        <li>Консультация и подбор модели — бесплатно</li>
+        <li>Установка воздушного отопителя — от 180 Br</li>
+        <li>Установка жидкостного отопителя — от 250 Br</li>
+        <li>Установка с таймером / пультом / GSM — индивидуально</li>
+      </ul>
+      <p class="text-sm text-gray-600 dark:text-gray-400 mt-4">Цены в BYN за работу. Стоимость самого отопителя и расходников — отдельно. Смету фиксируем до начала монтажа.</p>
+    `,
+  },
+  {
     id: 9,
     name: "Диагностика вебасто и автономных отопителей",
     slug: "diagnostika-otopiteley",
