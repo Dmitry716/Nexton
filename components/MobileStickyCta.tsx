@@ -6,11 +6,24 @@ import { usePathname } from "next/navigation";
 
 export default function MobileStickyCta() {
   const [isVisible, setIsVisible] = useState(true);
+  const [navOpen, setNavOpen] = useState(false);
   const [lastScrollY, setLastScrollY] = useState(0);
   const pathname = usePathname();
 
   // Скрываем на странице блога и страницах статей
   const isBlogPage = pathname?.startsWith("/blog");
+
+  useEffect(() => {
+    const syncNav = () =>
+      setNavOpen(document.body.dataset.navOpen === "1");
+    syncNav();
+    const obs = new MutationObserver(syncNav);
+    obs.observe(document.body, {
+      attributes: true,
+      attributeFilter: ["data-nav-open"],
+    });
+    return () => obs.disconnect();
+  }, []);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -37,10 +50,12 @@ export default function MobileStickyCta() {
   // Если страница блога - не показываем
   if (isBlogPage) return null;
 
+  const show = isVisible && !navOpen;
+
   return (
     <div
       className={`md:hidden fixed left-4 right-4 z-40 transition-all duration-500 ease-in-out ${
-        isVisible
+        show
           ? "bottom-6 opacity-100 translate-y-0"
           : "bottom-0 opacity-0 translate-y-12 pointer-events-none"
       }`}

@@ -1,8 +1,9 @@
 "use client";
 
 import MegaMenu from "./MegaMenu";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import ThemeSwitcher from "./ThemeSwitcher";
 import { Menu, X, Phone, Send } from "lucide-react";
 import VkIcon from "@/components/icons/VkIcon";
@@ -46,20 +47,42 @@ const mobileSections = [
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const pathname = usePathname();
+
+  // На Android мгновенный unmount Link в onClick срывает переход.
+  // Закрываем меню после смены маршрута; для якорей — с короткой задержкой.
+  useEffect(() => {
+    setIsOpen(false);
+  }, [pathname]);
 
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 20);
     };
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  useEffect(() => {
+    document.body.dataset.navOpen = isOpen ? "1" : "0";
+    const prev = document.body.style.overflow;
+    if (isOpen) document.body.style.overflow = "hidden";
+    else document.body.style.overflow = prev || "";
+    return () => {
+      document.body.dataset.navOpen = "0";
+      document.body.style.overflow = "";
+    };
+  }, [isOpen]);
+
+  const closeMenuSoon = useCallback(() => {
+    window.setTimeout(() => setIsOpen(false), 180);
   }, []);
 
   return (
     <nav
       className={`fixed top-[36px] w-full z-50 transition-all duration-500 border-b ${
         scrolled
-          ? "bg-white/95 dark:bg-black/95 backdrop-blur-md border-gray-200 dark:border-gray-800 py-3"
+          ? "bg-white/95 dark:bg-black/95 border-gray-200 dark:border-gray-800 py-3"
           : "bg-white dark:bg-black border-gray-200 dark:border-gray-800 py-4"
       }`}
       role="navigation"
@@ -174,30 +197,34 @@ export default function Navbar() {
         </div>
 
         {isOpen && (
-          <div className="lg:hidden py-4 border-t border-gray-200 dark:border-gray-800 mt-3 max-h-[min(70vh,640px)] overflow-y-auto">
+          <div className="lg:hidden py-4 border-t border-gray-200 dark:border-gray-800 mt-3 max-h-[min(70vh,640px)] overflow-y-auto overscroll-contain pb-24 [-webkit-overflow-scrolling:touch]">
             {mobileSections.map((section) => (
               <div key={section.title} className="mb-4">
                 <p className="px-1 mb-1 text-xs font-bold uppercase tracking-wider text-gray-400 dark:text-gray-500">
                   {section.title}
                 </p>
-                {section.items.map((item) => (
-                  <Link
-                    key={item.name}
-                    href={item.href}
-                    className="block py-2.5 text-black dark:text-white hover:text-[#1e3a5f] dark:hover:text-[#7a9bcb] font-medium border-b border-gray-100 dark:border-gray-900 last:border-0"
-                    onClick={() => setIsOpen(false)}
-                  >
-                    {item.name}
-                  </Link>
-                ))}
+                {section.items.map((item) => {
+                  const isHash = item.href.includes("#");
+                  return (
+                    <Link
+                      key={item.name}
+                      href={item.href}
+                      prefetch={item.href === "/detailing" ? true : undefined}
+                      className="flex items-center min-h-11 py-3 px-1 text-black dark:text-white hover:text-[#1e3a5f] dark:hover:text-[#7a9bcb] active:bg-gray-50 dark:active:bg-gray-900 font-medium border-b border-gray-100 dark:border-gray-900 last:border-0 touch-manipulation"
+                      onClick={isHash ? closeMenuSoon : undefined}
+                    >
+                      {item.name}
+                    </Link>
+                  );
+                })}
               </div>
             ))}
 
             <div className="pt-2 border-t border-gray-200 dark:border-gray-800">
               <a
                 href="tel:+375297115091"
-                className="flex items-center gap-2 py-2.5 text-black dark:text-white font-semibold"
-                onClick={() => setIsOpen(false)}
+                className="flex items-center gap-2 min-h-11 py-3 text-black dark:text-white font-semibold touch-manipulation"
+                onClick={closeMenuSoon}
                 aria-label="Позвонить по номеру +375 29 711-50-91"
               >
                 <Phone size={18} />
@@ -207,8 +234,8 @@ export default function Navbar() {
                 href="https://t.me/+375297115091"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 py-2.5 text-black dark:text-white"
-                onClick={() => setIsOpen(false)}
+                className="flex items-center gap-2 min-h-11 py-3 text-black dark:text-white touch-manipulation"
+                onClick={closeMenuSoon}
                 aria-label="Написать в Telegram"
               >
                 <Send size={18} />
