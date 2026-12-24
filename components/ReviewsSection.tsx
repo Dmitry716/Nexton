@@ -382,16 +382,20 @@ export default function ReviewsSection({
           </div>
 
           {visibleReviews.length > visibleCount && (
-            <div className="flex justify-center gap-6 mt-8">
+            <div className="mt-8 flex w-full max-w-full items-center justify-center gap-3 sm:gap-6">
               <button
                 onClick={prevSlide}
-                className="p-3 rounded-full border-2 border-gray-300 dark:border-gray-700 hover:bg-gray-100 dark:hover:bg-gray-800 hover:border-[#1e3a5f] dark:hover:border-[#7a9bcb] transition-all duration-300 cursor-pointer"
+                className="shrink-0 p-3 rounded-full border-2 border-gray-300 dark:border-gray-700 hover:bg-gray-100 dark:hover:bg-gray-800 hover:border-[#1e3a5f] dark:hover:border-[#7a9bcb] transition-all duration-300 cursor-pointer"
                 aria-label="Предыдущие отзывы"
               >
                 <ChevronLeft className="w-5 h-5" />
               </button>
 
-              <div className="flex items-center gap-2">
+              <p className="min-w-[4.5rem] text-center text-sm tabular-nums text-gray-600 dark:text-gray-400 sm:hidden">
+                {currentDot + 1} / {totalDots}
+              </p>
+
+              <div className="hidden items-center gap-2 sm:flex">
                 {Array.from({ length: totalDots }).map((_, idx) => (
                   <button
                     key={idx}
@@ -411,7 +415,7 @@ export default function ReviewsSection({
 
               <button
                 onClick={nextSlide}
-                className="p-3 rounded-full border-2 border-gray-300 dark:border-gray-700 hover:bg-gray-100 dark:hover:bg-gray-800 hover:border-[#1e3a5f] dark:hover:border-[#7a9bcb] transition-all duration-300 cursor-pointer"
+                className="shrink-0 p-3 rounded-full border-2 border-gray-300 dark:border-gray-700 hover:bg-gray-100 dark:hover:bg-gray-800 hover:border-[#1e3a5f] dark:hover:border-[#7a9bcb] transition-all duration-300 cursor-pointer"
                 aria-label="Следующие отзывы"
               >
                 <ChevronRight className="w-5 h-5" />
