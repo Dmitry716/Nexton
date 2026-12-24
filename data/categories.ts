@@ -15,6 +15,7 @@ export const categories = [
   { id: "plastik", name: "Ремонт автопластика" },
   { id: "pnevmosistemy_legkovyh", name: "Пневмосистемы легковых авто" },
   { id: "kuzovnye", name: "Кузовной ремонт" },
+  { id: "avtostekla", name: "Автостёкла" },
   { id: "antikor", name: "Антикоррозийная обработка" },
   { id: "kitayskie_avto", name: "Ремонт китайских автомобилей" },
   { id: "diagnostika_podveski", name: "Диагностика подвески" },
@@ -27,6 +28,7 @@ const CATEGORY_LANDING_PATHS: Record<string, string> = {
   otopiteli: "remont-vebasto",
   antikor: "antikorrozijnaya-obrabotka",
   avtokondicionery: "avtokondicionery",
+  avtostekla: "avtostekla",
 };
 
 export function hasCategoryLandingPage(categoryId: string): boolean {

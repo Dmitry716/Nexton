@@ -20,6 +20,7 @@ import {
   Send,
   Car, // 👈 ДОБАВЬ
   ArrowRight, // 👈 ДОБАВЬТЕ ЭТО!
+  AppWindow,
 } from "lucide-react";
 import type { Metadata } from "next";
 
@@ -57,7 +58,7 @@ export const metadata: Metadata = {
     absolute: "Автосервис Полоцк | Nexton",
   },
   description:
-    "Автосервис в Полоцке: ремонт вебасто, автоклимат, кузовной, детейлинг, вибростенд. Ул. Строительная 21в/3. С 2010. +375 (29) 711-50-91",
+    "Автосервис в Полоцке: ремонт вебасто, автоклимат, кузовной, автостекла, детейлинг, вибростенд. Ул. Строительная 21в/3. С 2010. +375 (29) 711-50-91",
   keywords: [
     "автосервис Полоцк",
     "автосервис в Полоцке",
@@ -71,6 +72,8 @@ export const metadata: Metadata = {
     "детейлинг Полоцк",
     "вибростенд Полоцк",
     "кузовной ремонт Полоцк",
+    "автостекла Полоцк",
+    "замена лобового стекла Полоцк",
     "Nexton",
   ],
   alternates: {
@@ -79,7 +82,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Автосервис Полоцк | Nexton",
     description:
-      "Автосервис в Полоцке: ремонт вебасто, автоклимат, кузовной, детейлинг, вибростенд. С 2010. +375 (29) 711-50-91",
+      "Автосервис в Полоцке: ремонт вебасто, автоклимат, кузовной, автостекла, детейлинг, вибростенд. С 2010. +375 (29) 711-50-91",
     url: "https://nexton.vip",
     siteName: "Nexton",
     images: [
@@ -146,6 +149,12 @@ const categories = [
     name: "Кузовной ремонт",
     icon: Wrench,
     description: "Восстановление геометрии кузова, рихтовка на стапеле",
+  },
+  {
+    id: "avtostekla",
+    name: "Автостёкла",
+    icon: AppWindow,
+    description: "Продажа, установка, замена, ремонт трещин и сколов, полировка",
   },
   {
     id: "antikor",
@@ -241,6 +250,7 @@ export default function Home() {
                 href: "/avtokondicionery",
               },
               { name: "Кузовной ремонт", href: "/kuzovnoy-remont" },
+              { name: "Автостекла", href: "/avtostekla" },
               {
                 name: "Антикор",
                 href: "/antikorrozijnaya-obrabotka",
@@ -335,8 +345,8 @@ export default function Home() {
               className="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto animate-fade-in mb-6"
               style={{ animationDelay: "0.2s" }}
             >
-              Ремонт климата и кузова, бензиновые китайские авто, диагностика
-              подвески. Ниже — все направления с описанием и ценами в BYN.
+              Ремонт климата, кузова и автостёкол, бензиновые китайские авто,
+              диагностика подвески. Ниже — все направления с описанием.
             </p>
             <p
               className="text-sm text-gray-500 dark:text-gray-500 max-w-3xl mx-auto animate-fade-in"

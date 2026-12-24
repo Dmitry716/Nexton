@@ -27,6 +27,7 @@ const mobileSections = [
       { name: "Заправка и ремонт автокондиционера", href: "/avtokondicionery" },
       { name: "Детейлинг", href: "/detailing" },
       { name: "Кузовной ремонт", href: "/kuzovnoy-remont" },
+      { name: "Автостекла", href: "/avtostekla" },
       { name: "Антикор", href: "/antikorrozijnaya-obrabotka" },
       { name: "Китайские авто", href: "/remont-kitayskih-avto" },
       { name: "Все услуги", href: "/#services" },

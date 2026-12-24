@@ -32,6 +32,9 @@ const PRIORITY_SERVICE_SLUGS = new Set([
   "remont-bampera",
   "bespokrasochnoe-udalenie-vmyatin",
   "vosstanovlenie-geometrii-kuzova",
+  "zamena-avtostekla",
+  "remont-treshchin-skolov",
+  "polirovka-avtostekol",
 ]);
 
 /** Antikor tiers → prefer landing hub; keep usluga indexable but lower. */
@@ -128,6 +131,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const vebastoPages = landing("remont-vebasto", 0.92);
   const antikorPages = landing("antikorrozijnaya-obrabotka", 0.92);
   const acPages = landing("avtokondicionery", 0.92);
+  const avtosteklaPages = landing("avtostekla", 0.9);
   // Twin hubs own «автосервис» intent — /avtoservis там noindex + canonical на хаб
   const avtoservisPages = landing("avtoservis", 0.45, { skipTwin: true });
 
@@ -180,6 +184,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...vebastoPages,
     ...antikorPages,
     ...acPages,
+    ...avtosteklaPages,
     ...avtoservisPages,
     ...cityServicePages,
     ...detailingCityPages,

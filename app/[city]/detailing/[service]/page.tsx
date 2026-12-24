@@ -18,6 +18,7 @@ import {
   detailingCityHref,
   detailingServiceHref,
 } from "@/lib/paths";
+import { serviceNameAccusative } from "@/lib/service-name";
 import WhyChooseUsDetailing from "@/components/WhyChooseUsDetailing";
 import DetailingServicesLinks from "@/components/DetailingServicesLinks";
 import DetailingServiceSteps from "@/components/DetailingServiceSteps";
@@ -171,7 +172,7 @@ export default async function DetailingServicePage({ params }: PageProps) {
             a: `Время работ — ${service.duration}. Точный срок сообщим при записи, зависит от состояния авто.`,
           },
           {
-            q: `Даёте ли гарантию на ${service.name.toLowerCase()}?`,
+            q: `Даёте ли гарантию на ${serviceNameAccusative(service.name).toLowerCase()}?`,
             a: `Да, на работу и материалы — до 5 лет. Договор и чек обязательны.`,
           },
           {
@@ -359,7 +360,7 @@ export default async function DetailingServicePage({ params }: PageProps) {
             <a
               href="tel:+375297115091"
               className="inline-flex items-center gap-2 px-6 py-3 bg-white text-[#1e3a5f] hover:bg-white/90 font-semibold rounded-xl transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#1e3a5f]"
-              aria-label={`Позвонить и записаться на ${service.name} в ${cityPrep}`}
+              aria-label={`Позвонить и записаться на ${serviceNameAccusative(service.name).toLowerCase()} в ${cityPrep}`}
             >
               <Phone className="w-4 h-4" aria-hidden="true" />
               Позвонить
@@ -403,7 +404,8 @@ export default async function DetailingServicePage({ params }: PageProps) {
             <div className="lg:sticky lg:top-32 space-y-4">
               <div className="bg-[#1e3a5f] dark:bg-[#1a2a3a] rounded-2xl p-6 text-white">
                 <h3 className="text-lg font-bold mb-2">
-                  Запишитесь на {service.name.toLowerCase()}
+                  Запишитесь на{" "}
+                  {serviceNameAccusative(service.name).toLowerCase()}
                 </h3>
                 <p className="text-sm text-white/85 mb-4">
                   Рассчитаем стоимость и подберём время. 

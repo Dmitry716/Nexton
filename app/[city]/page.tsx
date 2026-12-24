@@ -30,6 +30,7 @@ import {
   Car,
   ArrowRight,
   Shield,
+  AppWindow,
 } from "lucide-react";
 import VkIcon from "@/components/icons/VkIcon";
 import InstagramIcon from "@/components/icons/InstagramIcon";
@@ -51,6 +52,7 @@ const categories = [
   },
   { id: "plastik", name: "Ремонт автопластика", icon: Wrench },
   { id: "kuzovnye", name: "Кузовной ремонт", icon: Wrench },
+  { id: "avtostekla", name: "Автостёкла", icon: AppWindow },
   { id: "antikor", name: "Антикоррозийная обработка", icon: Shield },
   {
     id: "pnevmosistemy_legkovyh",
@@ -230,6 +232,12 @@ export default async function CityPage({
                 Кузовной ремонт
               </Link>
               <Link
+                href={categoryLandingHref(city, "avtostekla")}
+                className="font-semibold text-[#1e3a5f] dark:text-[#7a9bcb] underline-offset-4 hover:underline"
+              >
+                Автостекла
+              </Link>
+              <Link
                 href={categoryLandingHref(city, "antikorrozijnaya-obrabotka")}
                 className="font-semibold text-[#1e3a5f] dark:text-[#7a9bcb] underline-offset-4 hover:underline"
               >
@@ -358,8 +366,8 @@ export default async function CityPage({
               className="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto animate-fade-in mb-6"
               style={{ animationDelay: "0.2s" }}
             >
-              Ремонт климата и кузова, бензиновые китайские авто, диагностика
-              подвески. Ниже — все направления с описанием и ценами в BYN.
+              Ремонт климата, кузова и автостёкол, бензиновые китайские авто,
+              диагностика подвески. Ниже — все направления с описанием.
             </p>
             <p
               className="text-sm text-gray-500 dark:text-gray-500 max-w-3xl mx-auto animate-fade-in"

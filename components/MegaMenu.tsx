@@ -26,6 +26,10 @@ const DIRECTIONS: { name: string; href: string }[] = [
     href: categoryLandingHref("polotsk", "kuzovnoy-remont"),
   },
   {
+    name: "Автостекла",
+    href: categoryLandingHref("polotsk", "avtostekla"),
+  },
+  {
     name: "Антикор",
     href: categoryLandingHref("polotsk", "antikorrozijnaya-obrabotka"),
   },

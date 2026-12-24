@@ -42,5 +42,6 @@ export const CATEGORY_LANDING_PATHS = [
   "antikorrozijnaya-obrabotka",
   "kuzovnoy-remont",
   "remont-kitayskih-avto",
+  "avtostekla",
   "avtoservis",
 ] as const;

@@ -17,6 +17,7 @@ import {
 } from "@/lib/nbrb-rates";
 import {
   geoPhrase,
+  isTwinCity,
   landingTitle,
   remoteGeoRobots,
   replaceCityInText,
@@ -28,6 +29,7 @@ import {
   getCategoryPageHref,
   hasCategoryLandingPage,
 } from "@/data/categories";
+import { serviceNameAccusative } from "@/lib/service-name";
 import { uslugaHref } from "@/lib/paths";
 
 interface CityServicePageProps {
@@ -71,6 +73,7 @@ export async function generateMetadata({
     // kuzovnye: "кузовных работ",
     kuzovnye: "кузовному ремонту", // 👈 ДОБАВИТЬ
     antikor: "антикоррозийной обработке",
+    avtostekla: "автостеклам",
     diagnostika_podveski: "диагностике подвески",
     kitayskie_avto: "китайских автомобилей",
   };
@@ -218,6 +221,7 @@ export default async function CityServicePage({
     plastik: "Ремонт автопластика",
     kuzovnye: "Кузовные работы",
     antikor: "Антикоррозийная обработка",
+    avtostekla: "Автостёкла",
     diagnostika_podveski: "Диагностика подвески",
     kitayskie_avto: "Ремонт китайских автомобилей",
   };
@@ -365,9 +369,11 @@ export default async function CityServicePage({
         ? "Кузовной ремонт"
         : service.category === "antikor"
           ? "Антикор"
-          : service.category === "otopiteli"
-            ? "Ремонт вебасто"
-            : "Услуги";
+          : service.category === "avtostekla"
+            ? "Автостёкла"
+            : service.category === "otopiteli"
+              ? "Ремонт вебасто"
+              : "Услуги";
 
   const breadcrumbSchema = {
     "@context": "https://schema.org",
@@ -520,7 +526,11 @@ export default async function CityServicePage({
             className="inline-flex items-center text-black dark:text-white hover:text-gray-600 dark:hover:text-gray-400 transition-colors mb-8 group"
           >
             <ArrowLeft className="w-5 h-5 mr-2 group-hover:-translate-x-1 transition-transform" />
-            Назад к {categoryLabel.toLowerCase()} в {geo}
+            Назад к{" "}
+            {service.category === "avtostekla"
+              ? "автостёклам"
+              : categoryLabel.toLowerCase()}{" "}
+            в {geo}
           </Link>
 
           <div className="rounded-2xl border-2 border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-950 overflow-hidden shadow-lg">
@@ -675,7 +685,8 @@ export default async function CityServicePage({
 
               <div className="mt-12 border-t border-gray-200 dark:border-gray-800 pt-8">
                 <h2 className="text-2xl font-bold mb-4 text-black dark:text-white">
-                  Записаться на {service.name.toLowerCase()} в {cityPrep}
+                  Записаться на {serviceNameAccusative(service.name).toLowerCase()} в{" "}
+                  {cityPrep}
                 </h2>
 
                 <div className="grid md:grid-cols-2 gap-6">
@@ -685,7 +696,10 @@ export default async function CityServicePage({
                       блок 9, бокс 3
                     </p>
                     <p className="text-gray-600 dark:text-gray-400 mb-2">
-                      <strong>Обслуживаем:</strong> {cityName} и область
+                      <strong>Обслуживаем:</strong>{" "}
+                      {isTwinCity(city)
+                        ? "Полоцк и Новополоцк"
+                        : `клиентов из ${cityData.nameGenitive || cityName}`}
                     </p>
                   </div>
 

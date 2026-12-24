@@ -15,6 +15,7 @@ import {
   Hammer,
   ScanSearch,
   Shield,
+  AppWindow,
 } from "lucide-react";
 import {
   geoPhrase,
@@ -109,6 +110,13 @@ export default async function AvtoservisPage({ params }: PageProps) {
       icon: Hammer,
       href: `${city}/kuzovnoy-remont`,
       aria: `Кузовной ремонт в ${cityPrep}`,
+    },
+    {
+      id: "avtostekla",
+      name: "Автостёкла",
+      icon: AppWindow,
+      href: `${city}/avtostekla`,
+      aria: `Автостекла в ${cityPrep}`,
     },
     {
       id: "antikor",

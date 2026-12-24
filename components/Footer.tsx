@@ -13,6 +13,7 @@ const directions = [
   { name: "Ремонт вебасто", href: "/remont-vebasto" },
   { name: "Автокондиционеры", href: "/avtokondicionery" },
   { name: "Кузовной ремонт", href: "/kuzovnoy-remont" },
+  { name: "Автостекла", href: "/avtostekla" },
   { name: "Антикор", href: "/antikorrozijnaya-obrabotka" },
   { name: "Китайские авто", href: "/remont-kitayskih-avto" },
   { name: "Детейлинг", href: "/detailing" },
