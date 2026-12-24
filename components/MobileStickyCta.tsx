@@ -4,9 +4,28 @@ import { Phone, Send } from "lucide-react";
 import { useState, useEffect } from "react";
 import { usePathname } from "next/navigation";
 
+function isPageCta(el: Element) {
+  if (!(el instanceof HTMLAnchorElement)) return false;
+  if (el.closest("[data-mobile-sticky-cta]")) return false;
+  if (el.closest("nav")) return false;
+  const href = el.getAttribute("href") || "";
+  if (!href.startsWith("tel:") && !href.includes("t.me/")) return false;
+  const rect = el.getBoundingClientRect();
+  return rect.width >= 80 && rect.height >= 36;
+}
+
+function pageCtaInView() {
+  return Array.from(document.querySelectorAll("a[href]")).some((el) => {
+    if (!isPageCta(el)) return false;
+    const rect = el.getBoundingClientRect();
+    return rect.bottom > 72 && rect.top < window.innerHeight - 24;
+  });
+}
+
 export default function MobileStickyCta() {
   const [isVisible, setIsVisible] = useState(true);
   const [navOpen, setNavOpen] = useState(false);
+  const [pageCtaVisible, setPageCtaVisible] = useState(false);
   const [lastScrollY, setLastScrollY] = useState(0);
   const pathname = usePathname();
 
@@ -24,6 +43,19 @@ export default function MobileStickyCta() {
     });
     return () => obs.disconnect();
   }, []);
+
+  useEffect(() => {
+    const syncPageCta = () => setPageCtaVisible(pageCtaInView());
+    syncPageCta();
+    window.addEventListener("scroll", syncPageCta, { passive: true });
+    window.addEventListener("resize", syncPageCta);
+    const timer = window.setTimeout(syncPageCta, 50);
+    return () => {
+      window.removeEventListener("scroll", syncPageCta);
+      window.removeEventListener("resize", syncPageCta);
+      window.clearTimeout(timer);
+    };
+  }, [pathname]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -50,10 +82,11 @@ export default function MobileStickyCta() {
   // Если страница блога - не показываем
   if (isBlogPage) return null;
 
-  const show = isVisible && !navOpen;
+  const show = isVisible && !navOpen && !pageCtaVisible;
 
   return (
     <div
+      data-mobile-sticky-cta=""
       className={`md:hidden fixed left-4 right-4 z-40 transition-all duration-500 ease-in-out ${
         show
           ? "bottom-6 opacity-100 translate-y-0"
