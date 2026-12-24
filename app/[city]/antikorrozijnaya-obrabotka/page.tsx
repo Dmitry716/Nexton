@@ -40,18 +40,17 @@ export async function generateMetadata({
   if (!cityData) return { title: "Страница не найдена" };
 
   const cityPrep = cityData.namePrepositional || cityData.name;
-  const geo = geoPhrase(city, cityPrep);
   const rates = await getExchangeRates();
   const p1 = formatPriceAmount(700, cityData.currency, rates);
   const p2 = formatPriceAmount(1500, cityData.currency, rates);
   const p3 = formatPriceAmount(2500, cityData.currency, rates);
 
   const title = landingTitle(
-    `Антикор — от ${p1}, скрытые полости, днище`,
+    `Антикор`,
     city,
     cityData.name,
     cityData.nameGenitive || cityData.name,
-    geo,
+    cityPrep,
   );
 
   return {
@@ -59,11 +58,11 @@ export async function generateMetadata({
       absolute: title,
     },
     description: isLocalMarket(city)
-      ? `Антикоррозийная обработка в ${geo}: скрытые полости ${p1}, + днище ${p2}, комплекс с грунтом ${p3}. Dinitrol, Noxudol, Body. Гарантия до 3 лет. Nexton. +375 (29) 711-50-91`
+      ? `Антикор в ${cityPrep}: антикоррозийная обработка, скрытые полости ${p1}, + днище ${p2}, комплекс с грунтом ${p3}. Dinitrol, Noxudol, Body. Гарантия до 3 лет. Nexton. +375 (29) 711-50-91`
       : `Антикор для клиентов из ${cityData.nameGenitive || cityData.name}: скрытые полости ${p1}, + днище ${p2}, комплекс ${p3}. Работы в Полоцке. Nexton. +375 (29) 711-50-91`,
     keywords: landingKeywords(city, [
-      "антикоррозийная обработка",
       "антикор",
+      "антикоррозийная обработка",
       "антикор днища",
       "антикоррозийная обработка автомобиля",
       "антикоррозийная обработка авто",
@@ -117,8 +116,8 @@ export default async function AntikorrozijnayaObrabotkaPage({
 
   const faqItems = [
     {
-      question: `Сколько стоит антикор в ${cityName}?`,
-      answer: `В Nexton три фиксированных варианта антикора для ${cityName}: скрытые полости — ${p1}; полости + днище — ${p2}; грунт + полости + днище — ${p3}.`,
+      question: `Сколько стоит антикор в ${cityPrep}?`,
+      answer: `В Nexton три фиксированных варианта антикора в ${cityPrep}: скрытые полости — ${p1}; полости + днище — ${p2}; грунт + полости + днище — ${p3}.`,
     },
     {
       question: "Чем отличаются варианты?",
@@ -155,8 +154,8 @@ export default async function AntikorrozijnayaObrabotkaPage({
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "Service",
-            name: `Антикоррозийная обработка в ${geo}`,
-            description: `Антикоррозийная обработка кузова в ${geo}. Dinitrol, Noxudol, Body. Гарантия до 3 лет.`,
+            name: `Антикор в ${cityPrep}`,
+            description: `Антикор и антикоррозийная обработка кузова в ${cityPrep}. Dinitrol, Noxudol, Body. Гарантия до 3 лет.`,
             url: `https://nexton.vip${categoryLandingHref(city, "antikorrozijnaya-obrabotka")}`,
             provider: schemaProvider(),
             areaServed: schemaAreaServed(city, cityName),
@@ -235,7 +234,7 @@ export default async function AntikorrozijnayaObrabotkaPage({
             id="main-title"
             className="text-3xl sm:text-4xl md:text-5xl font-bold text-black dark:text-white mb-3"
           >
-            Антикоррозийная обработка в {geo}
+            Антикор в {cityPrep}
           </h1>
           <div className="overflow-x-auto mb-3">
             <table className="w-full min-w-[320px] text-sm sm:text-base border-collapse border border-gray-200 dark:border-gray-800">
@@ -297,7 +296,7 @@ export default async function AntikorrozijnayaObrabotkaPage({
         <div className="relative w-full aspect-video rounded-2xl overflow-hidden mb-8 border border-gray-200 dark:border-gray-800 bg-gray-900">
           <Image
             src="/images/categories/antikor.jpg"
-            alt={`Антикоррозийная обработка автомобиля в ${cityPrep}`}
+            alt={`Антикор в ${cityPrep}`}
             fill
             className="object-cover"
             sizes="(max-width: 896px) 100vw, 896px"
@@ -307,7 +306,7 @@ export default async function AntikorrozijnayaObrabotkaPage({
           <div className="absolute inset-0 flex items-center justify-center">
             <div className="text-center text-white px-4">
               <p className="text-xl sm:text-2xl font-bold">
-                Антикор в {geo}
+                Антикор в {cityPrep}
               </p>
               <p className="text-sm sm:text-lg text-white/85">
                 Премиум-материалы · прозрачные цены в BYN
@@ -317,7 +316,7 @@ export default async function AntikorrozijnayaObrabotkaPage({
         </div>
 
         <article className="prose prose-lg max-w-none dark:prose-invert mb-10">
-          <h2>Антикоррозийная обработка в {geo}: защита на годы</h2>
+          <h2>Антикор в {cityPrep}: защита на годы</h2>
           <p>
             Зимой соль и реагенты ускоряют коррозию днища и арок. В{" "}
             <Link
@@ -326,14 +325,14 @@ export default async function AntikorrozijnayaObrabotkaPage({
             >
               автосервисе Nexton
             </Link>{" "}
-            в {geo} делаем антикор составами Dinitrol и Noxudol: скрытые
+            в {cityPrep} делаем антикор составами Dinitrol и Noxudol: скрытые
             полости, днище и арки. Смету озвучиваем до старта.
             {isTwin
               ? " Адрес: Полоцк, ул. Строительная 21в/3."
               : null}
           </p>
 
-          <h3>Варианты антикора в {geo}</h3>
+          <h3>Варианты антикора в {cityPrep}</h3>
           <ul>
             <li>
               <strong>
@@ -462,7 +461,7 @@ export default async function AntikorrozijnayaObrabotkaPage({
             id="services-title"
             className="text-2xl font-bold text-black dark:text-white mb-6"
           >
-            Услуги антикоррозийной обработки в {geo}
+            Антикор в {cityPrep}: услуги
           </h2>
           <div className="grid sm:grid-cols-2 gap-6 mb-10" role="list">
             {antikorServices.map((service) => {
@@ -550,7 +549,7 @@ export default async function AntikorrozijnayaObrabotkaPage({
         </section>
 
         <article className="prose prose-lg max-w-none dark:prose-invert mb-10">
-          <h2>Как проходит антикоррозийная обработка в {geo}</h2>
+          <h2>Как проходит антикор в {cityPrep}</h2>
           <ol>
             <li>
               <strong>Осмотр и смета</strong> — оцениваем состояние днища и
@@ -566,7 +565,7 @@ export default async function AntikorrozijnayaObrabotkaPage({
               <strong>Контроль и рекомендации</strong> — гарантия и уход
             </li>
           </ol>
-          <h3>Сколько стоит антикор в {geo}</h3>
+          <h3>Сколько стоит антикор в {cityPrep}</h3>
           <p>
             Вариант 1 — {p1} (только скрытые полости). Вариант 2 — {p2} (скрытые
             + антикор по днищу). Вариант 3 — {p3} (грунтование + скрытые +
@@ -580,7 +579,7 @@ export default async function AntikorrozijnayaObrabotkaPage({
           aria-labelledby="contact-title"
         >
           <h2 id="contact-title" className="text-2xl font-bold mb-4">
-            Запишитесь на антикоррозийную обработку в {geo}
+            Запишитесь на антикор в {cityPrep}
           </h2>
           <p className="text-white/80 mb-6">
             Оценим состояние кузова и подберём материалы. Цены в BYN, без
@@ -609,7 +608,7 @@ export default async function AntikorrozijnayaObrabotkaPage({
       </div>
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
-        <ReviewsSection />
+        <ReviewsSection topic="antikor" />
       </div>
     </main>
   );

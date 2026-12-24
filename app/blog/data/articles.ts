@@ -839,7 +839,7 @@ export const articles: Article[] = [
     <h2>Виды кузовного ремонта</h2>
     <ul>
       <li>Восстановление геометрии кузова на стапеле</li>
-      <li><a href="/usluga/bespokrasochnoe-udalenie-vmyatin" class="font-semibold text-[#1e3a5f] dark:text-[#7a9bcb] underline hover:no-underline">Удаление вмятин без покраски методом PDR</a></li>
+      <li><a href="/usluga/bespokrasochnoe-udalenie-vmyatin" class="font-semibold text-[#1e3a5f] dark:text-[#7a9bcb] underline hover:no-underline">Беспокрасочное удаление вмятин</a></li>
       <li>Удаление вмятин споттером под покраску</li>
       <li><a href="/usluga/lokalnaya-pokraska" class="font-semibold text-[#1e3a5f] dark:text-[#7a9bcb] underline hover:no-underline">Локальная покраска</a></li>
       <li><a href="/usluga/pokraska-kuzova" class="font-semibold text-[#1e3a5f] dark:text-[#7a9bcb] underline hover:no-underline">Покраска кузова</a></li>
@@ -899,9 +899,9 @@ export const articles: Article[] = [
   {
     id: 13,
     slug: "udalenie-vmyatin-bez-pokraski-pdr-polotsk",
-    title: "Удаление вмятин без покраски методом PDR в Полоцке",
+    title: "Когда подходит беспокрасочное удаление вмятин",
     description:
-      "PDR в Полоцке: град, парковочные удары и заломы с сохранением заводского ЛКП. Оценка по фото, гарантия на работы.",
+      "Когда в Полоцке можно убрать вмятину без покраски: PDR, град, парковочные удары и заломы с сохранением заводского ЛКП. Оценка по фото.",
     category: "Кузовные работы",
     categorySlug: "kuzovnye-raboty",
     date: "2026-05-07",
@@ -927,8 +927,8 @@ export const articles: Article[] = [
       },
     ],
     content: `
-    <h1>Удаление вмятин без покраски методом PDR в Полоцке</h1>
-    <p>Восстанавливаем геометрию кузова без шпаклёвки и перекраса в сервисе <a href="/polotsk" class="font-semibold text-[#1e3a5f] dark:text-[#7a9bcb] underline hover:no-underline">Nexton в Полоцке</a>. Метод PDR сохраняет заводское ЛКП — это важно и для вида авто, и при продаже.</p>
+    <h1>Когда подходит беспокрасочное удаление вмятин</h1>
+    <p>Беспокрасочное удаление вмятин в сервисе <a href="/polotsk" class="font-semibold text-[#1e3a5f] dark:text-[#7a9bcb] underline hover:no-underline">Nexton в Полоцке</a>: восстанавливаем геометрию кузова без шпаклёвки и перекраса. Метод PDR сохраняет заводское ЛКП — это важно и для вида авто, и при продаже.</p>
     <h2>С какими вмятинами работаем</h2>
     <ul>
       <li>Парковочные удары дверью и тележкой</li>
@@ -941,7 +941,7 @@ export const articles: Article[] = [
     <div class="bg-green-50 dark:bg-gray-800 p-4 rounded-lg my-4 border-l-4 border-[#1e3a5f] dark:border-[#7a9bcb]">
       <p class="font-semibold text-[#1e3a5f] dark:text-[#7a9bcb]">🔧 PDR в Nexton</p>
       <p class="text-gray-700 dark:text-gray-300">
-        <a href="/usluga/bespokrasochnoe-udalenie-vmyatin" class="font-semibold text-[#1e3a5f] dark:text-[#7a9bcb] underline hover:no-underline">Удаление вмятин без покраски методом PDR</a> — оценка по фото, фиксация цены до старта, гарантия 12 месяцев.
+        <a href="/usluga/bespokrasochnoe-udalenie-vmyatin" class="font-semibold text-[#1e3a5f] dark:text-[#7a9bcb] underline hover:no-underline">Беспокрасочное удаление вмятин</a> — оценка по фото, фиксация цены до старта, гарантия 12 месяцев.
       </p>
     </div>
   `,

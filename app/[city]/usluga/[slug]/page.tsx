@@ -9,6 +9,7 @@ import { getCategoryVideo } from "@/data/categoryMedia";
 import CategoryCover from "@/components/CategoryCover";
 import ServiceCard from "@/components/ServiceCard";
 import PaymentInfo from "@/components/PaymentInfo"; // 👈 ДОБАВИТЬ ИМПОРТ
+import ReviewsSection from "@/components/ReviewsSection";
 import {
   getExchangeRates,
   localizePricesInHtml,
@@ -132,13 +133,13 @@ export async function generateMetadata({
     "avtokondicionery",
   ];
 
-  const pageTitle = prioritySeo?.title ?? `${service.name} в ${geo}`;
+  const pageTitle = prioritySeo?.title ?? `${service.name} в ${cityPrep}`;
   const absoluteTitle = landingTitle(
     pageTitle,
     city,
     cityData.name,
     cityData.nameGenitive || cityData.name,
-    geo,
+    cityPrep,
   );
   return {
     title: { absolute: absoluteTitle },
@@ -205,7 +206,7 @@ export default async function CityServicePage({
   const cityPrep = cityData.namePrepositional || cityName;
   const geo = geoPhrase(city, cityPrep);
   const prioritySeo = serviceSeoForSlug(service.slug, geo, city, cityPrep);
-  const pageH1 = prioritySeo?.h1 ?? `${service.name} в ${geo}`;
+  const pageH1 = prioritySeo?.h1 ?? `${service.name} в ${cityPrep}`;
 
   const categoryNames: Record<string, string> = {
     avtokondicionery: "Заправка и ремонт автокондиционеров",
@@ -714,6 +715,12 @@ export default async function CityServicePage({
               {/* 👆👆👆 КОНЕЦ ВСТАВКИ 👆👆👆 */}
             </div>
           </div>
+
+          {service.slug === "bespokrasochnoe-udalenie-vmyatin" ? (
+            <div className="mt-16">
+              <ReviewsSection topic="pdr" />
+            </div>
+          ) : null}
 
           <div className="mt-16">
             <h2 className="text-2xl font-bold mb-6 text-black dark:text-white">

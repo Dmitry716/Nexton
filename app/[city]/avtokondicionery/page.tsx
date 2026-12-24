@@ -32,20 +32,18 @@ export async function generateMetadata({
   if (!cityData) return { title: "Страница не найдена" };
 
   const cityPrep = cityData.namePrepositional || cityData.name;
-  const geo = geoPhrase(city, cityPrep);
-  // Хаб направления — широкий интент; узкие запросы → /usluga/...
   const title = landingTitle(
-    "Автокондиционеры — заправка, ремонт, обслуживание",
+    "Автоклимат — заправка и ремонт автокондиционера",
     city,
     cityData.name,
     cityData.nameGenitive || cityData.name,
-    geo,
+    cityPrep,
   );
 
   return {
     title: { absolute: title },
     description: isLocalMarket(city)
-      ? `Автокондиционеры в ${geo}: заправка от 50 Br, поиск утечек фреона, пайка трубок, обслуживание. Nexton. +375 (29) 711-50-91`
+      ? `Автоклимат в ${cityPrep}: заправка автокондиционера от 50 Br, поиск утечек фреона, пайка трубок, обслуживание. Nexton. +375 (29) 711-50-91`
       : `Автокондиционеры для клиентов из ${cityData.nameGenitive || cityData.name}: заправка и ремонт в Полоцке. Nexton. +375 (29) 711-50-91`,
     keywords: landingKeywords(city, [
       "автокондиционер",
@@ -59,7 +57,7 @@ export async function generateMetadata({
     openGraph: {
       title,
       description: isLocalMarket(city)
-        ? `Заправка, ремонт и обслуживание автокондиционеров в ${geo}. Nexton.`
+        ? `Автоклимат в ${cityPrep}: заправка и ремонт автокондиционеров. Nexton.`
         : `Заправка и ремонт автокондиционеров в Полоцке для клиентов из ${cityData.name}.`,
       url: `https://nexton.vip${categoryLandingHref(city, "avtokondicionery")}`,
       images: [{ url: "/og-image.jpg", width: 1200, height: 630 }],
@@ -79,7 +77,7 @@ export default async function AvtokondicioneryPage({ params }: PageProps) {
   const cityPrep = cityData.namePrepositional || cityData.name;
   const cityName = cityData.name;
   const geo = geoPhrase(city, cityPrep);
-  const h1 = `Автокондиционеры в ${geo} — заправка, ремонт, обслуживание`;
+  const h1 = `Автоклимат в ${cityPrep} — заправка и ремонт автокондиционера`;
 
   const acServices = services.filter((s) => s.category === "avtokondicionery");
 

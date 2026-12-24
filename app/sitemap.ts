@@ -42,7 +42,8 @@ const ANTIKOR_TIER_SLUGS = new Set([
 ]);
 
 function cityPriority(slug: string): number {
-  if (slug === "polotsk" || slug === "novopolotsk") return 1.0;
+  if (slug === "novopolotsk") return 1.0;
+  if (slug === "polotsk") return 0.85;
   if (isLocalMarket(slug)) return 0.85;
   return 0.3; // не должны попадать в sitemap
 }
@@ -60,8 +61,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: BASE_URL,
       lastModified,
       changeFrequency: "daily",
-      // Чуть ниже twin-хабов: «автосервис Полоцк» → /polotsk
-      priority: 0.9,
+      priority: 1.0,
     },
     {
       url: `${BASE_URL}/privacy`,

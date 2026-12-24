@@ -57,16 +57,18 @@ export const metadata: Metadata = {
     absolute: "Автосервис Полоцк | Nexton",
   },
   description:
-    "Автосервис в Полоцке: ремонт вебасто, заправка автокондиционера, кузовной, вибростенд. Ул. Строительная 21в/3. С 2010. +375 (29) 711-50-91",
+    "Автосервис в Полоцке: ремонт вебасто, автоклимат, кузовной, детейлинг, вибростенд. Ул. Строительная 21в/3. С 2010. +375 (29) 711-50-91",
   keywords: [
     "автосервис Полоцк",
     "автосервис в Полоцке",
+    "СТО Полоцк",
     "автосервис Новополоцк",
     "ремонт вебасто Полоцк",
+    "автоклимат Полоцк",
     "ремонт автокондиционеров Полоцк",
     "заправка автокондиционера Полоцк",
     "ремонт автономных отопителей",
-    "антикор Полоцк",
+    "детейлинг Полоцк",
     "вибростенд Полоцк",
     "кузовной ремонт Полоцк",
     "Nexton",
@@ -77,7 +79,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Автосервис Полоцк | Nexton",
     description:
-      "Автосервис в Полоцке: ремонт вебасто, заправка автокондиционера, кузовной, вибростенд. С 2010. +375 (29) 711-50-91",
+      "Автосервис в Полоцке: ремонт вебасто, автоклимат, кузовной, детейлинг, вибростенд. С 2010. +375 (29) 711-50-91",
     url: "https://nexton.vip",
     siteName: "Nexton",
     images: [
@@ -218,7 +220,7 @@ export default function Home() {
               href="/polotsk"
               className="inline-flex items-center rounded-lg border border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-gray-950 px-3 py-1.5 text-sm font-medium text-black dark:text-white hover:border-gray-400 dark:hover:border-gray-600 transition-colors"
             >
-              Автосервис Полоцк
+              Полоцк
             </Link>
             <Link
               href="/novopolotsk"
@@ -240,8 +242,12 @@ export default function Home() {
               },
               { name: "Кузовной ремонт", href: "/kuzovnoy-remont" },
               {
-                name: "Антикоррозийная обработка",
+                name: "Антикор",
                 href: "/antikorrozijnaya-obrabotka",
+              },
+              {
+                name: "Беспокрасочное удаление вмятин",
+                href: "/usluga/bespokrasochnoe-udalenie-vmyatin",
               },
               { name: "Детейлинг", href: "/detailing" },
               {

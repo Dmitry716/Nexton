@@ -35,7 +35,7 @@ const mobileSections = [
   {
     title: "Ещё",
     items: [
-      { name: "Автосервис Полоцк", href: "/polotsk" },
+      { name: "Автосервис Полоцк", href: "/" },
       { name: "Автосервис Новополоцк", href: "/novopolotsk" },
       { name: "Блог", href: "/blog" },
       { name: "О нас", href: "/#about" },

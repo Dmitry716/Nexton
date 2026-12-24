@@ -204,7 +204,7 @@ export default async function CityPage({
                     href="/polotsk"
                     className="font-semibold text-[#1e3a5f] dark:text-[#7a9bcb] underline-offset-4 hover:underline"
                   >
-                    автосервис Полоцк
+                    автосервис в Полоцке
                   </Link>
                   .
                 </>
@@ -233,7 +233,7 @@ export default async function CityPage({
                 href={categoryLandingHref(city, "antikorrozijnaya-obrabotka")}
                 className="font-semibold text-[#1e3a5f] dark:text-[#7a9bcb] underline-offset-4 hover:underline"
               >
-                Антикоррозийная обработка
+                Антикор
               </Link>
               <Link
                 href={detailingCityHref(city)}

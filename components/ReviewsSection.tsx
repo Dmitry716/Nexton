@@ -149,9 +149,75 @@ const reviews: Review[] = [
     date: "12.12.2025",
     service: "Промывка системы автокондиционера",
   },
+  {
+    id: 16,
+    name: "Владимир",
+    car: "Ford Focus",
+    text: "Делал антикор днища перед зимой. Весной ни одного очага коррозии. Скрытые полости тоже пролили. Отлично.",
+    rating: 5,
+    date: "12.11.2025",
+    service: "Антикор",
+  },
+  {
+    id: 17,
+    name: "Дмитрий",
+    car: "Nissan X-Trail",
+    text: "Обработали арки и скрытые полости. Шума стало меньше, ржавчина не появляется. Антикор в Полоцке сделали аккуратно.",
+    rating: 5,
+    date: "03.11.2025",
+    service: "Антикор",
+  },
+  {
+    id: 18,
+    name: "Сергей",
+    car: "Lada Vesta",
+    text: "Новая машина — сразу на антикор. Сделали за день, всё аккуратно. Рекомендую.",
+    rating: 5,
+    date: "21.10.2025",
+    service: "Антикор",
+  },
+  {
+    id: 19,
+    name: "Игорь",
+    car: "Volkswagen Polo",
+    text: "Беспокрасочное удаление вмятин на двери после парковки. Краску не трогали, следа не осталось. Оценку дали по фото.",
+    rating: 5,
+    date: "08.04.2026",
+    service: "Беспокрасочное удаление вмятин",
+  },
+  {
+    id: 20,
+    name: "Анна",
+    car: "Kia Rio",
+    text: "После града убрали вмятины на крыше без покраски. Заводское покрытие сохранили, машину не пришлось перекрашивать.",
+    rating: 5,
+    date: "19.07.2025",
+    service: "Беспокрасочное удаление вмятин",
+  },
+  {
+    id: 21,
+    name: "Павел",
+    car: "Toyota RAV4",
+    text: "Залом на крыле выправили методом PDR. Беспокрасочное удаление вмятин заняло несколько часов, цена совпала с оценкой.",
+    rating: 5,
+    date: "02.02.2026",
+    service: "Беспокрасочное удаление вмятин",
+  },
 ];
 
-export default function ReviewsSection() {
+export default function ReviewsSection({
+  topic,
+}: {
+  topic?: "antikor" | "pdr";
+} = {}) {
+  const visibleReviews =
+    topic === "antikor"
+      ? reviews.filter((review) => /антикор/i.test(review.service || review.text))
+      : topic === "pdr"
+        ? reviews.filter((review) =>
+            /беспокрасочн|PDR/i.test(`${review.service || ""} ${review.text}`),
+          )
+        : reviews;
   const [currentIndex, setCurrentIndex] = useState(0);
   const [visibleCount, setVisibleCount] = useState(3);
   const [touchStart, setTouchStart] = useState(0);
@@ -175,7 +241,7 @@ export default function ReviewsSection() {
 
     autoPlayInterval.current = setInterval(() => {
       setCurrentIndex((prev) => {
-        if (prev + visibleCount >= reviews.length) return 0;
+        if (prev + visibleCount >= visibleReviews.length) return 0;
         return prev + 1;
       });
     }, 5000);
@@ -194,7 +260,7 @@ export default function ReviewsSection() {
 
   const nextSlide = () => {
     stopAutoPlay();
-    if (currentIndex + visibleCount < reviews.length) {
+    if (currentIndex + visibleCount < visibleReviews.length) {
       setCurrentIndex(currentIndex + 1);
     } else {
       setCurrentIndex(0);
@@ -206,7 +272,7 @@ export default function ReviewsSection() {
     if (currentIndex > 0) {
       setCurrentIndex(currentIndex - 1);
     } else {
-      setCurrentIndex(reviews.length - visibleCount);
+      setCurrentIndex(Math.max(0, visibleReviews.length - visibleCount));
     }
   };
 
@@ -236,7 +302,7 @@ export default function ReviewsSection() {
     setTouchEnd(0);
   };
 
-  const totalDots = Math.ceil(reviews.length / visibleCount);
+  const totalDots = Math.ceil(visibleReviews.length / visibleCount);
   const currentDot = Math.floor(currentIndex / visibleCount);
 
   return (
@@ -271,7 +337,7 @@ export default function ReviewsSection() {
 
         <div className="relative">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {reviews
+            {visibleReviews
               .slice(currentIndex, currentIndex + visibleCount)
               .map((review) => (
                 <div
@@ -315,7 +381,7 @@ export default function ReviewsSection() {
               ))}
           </div>
 
-          {reviews.length > visibleCount && (
+          {visibleReviews.length > visibleCount && (
             <div className="flex justify-center gap-6 mt-8">
               <button
                 onClick={prevSlide}

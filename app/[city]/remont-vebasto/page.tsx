@@ -32,14 +32,12 @@ export async function generateMetadata({
   if (!cityData) return { title: "Страница не найдена" };
 
   const cityPrep = cityData.namePrepositional || cityData.name;
-  const geo = geoPhrase(city, cityPrep);
-  // Хаб направления — широкий интент; узкий «ремонт вебасто» → /usluga/remont-otopiteley
   const title = landingTitle(
-    "Вебасто — установка, ремонт, диагностика",
+    "Ремонт вебасто",
     city,
     cityData.name,
     cityData.nameGenitive || cityData.name,
-    geo,
+    cityPrep,
   );
 
   return {
@@ -47,7 +45,7 @@ export async function generateMetadata({
       absolute: title,
     },
     description: isLocalMarket(city)
-      ? `Вебасто в ${geo}: установка, диагностика и ремонт автономных отопителей Webasto, Eberspacher, Планар, Бинар. Гарантия до 6 месяцев. +375 (29) 711-50-91`
+      ? `Ремонт вебасто в ${cityPrep}: Webasto, Eberspacher, Планар, Бинар. Диагностика, свечи, камера, блоки. Гарантия до 6 месяцев. +375 (29) 711-50-91`
       : `Вебасто для клиентов из ${cityData.nameGenitive || cityData.name}: установка и ремонт в Полоцке. Webasto, Eberspacher, Планар. +375 (29) 711-50-91`,
     keywords: landingKeywords(city, [
       "вебасто",
@@ -65,7 +63,7 @@ export async function generateMetadata({
     openGraph: {
       title,
       description: isLocalMarket(city)
-        ? `Вебасто в ${geo}: установка, ремонт, диагностика. Webasto, Eberspacher, Планар, Бинар.`
+        ? `Ремонт вебасто в ${cityPrep}: Webasto, Eberspacher, Планар, Бинар.`
         : `Вебасто в Полоцке для клиентов из ${cityData.name}: установка и ремонт.`,
       url: `https://nexton.vip${categoryLandingHref(city, "remont-vebasto")}`,
       images: [{ url: "/og-image.jpg", width: 1200, height: 630 }],
@@ -133,7 +131,7 @@ export default async function RemontVebastoPage({ params }: PageProps) {
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "Service",
-            name: `Ремонт вебасто в ${geo}`,
+            name: `Ремонт вебасто в ${cityPrep}`,
             description: `Диагностика и ремонт автономных отопителей Webasto, Eberspacher, Планар, Бинар в ${geo}.`,
             url: `https://nexton.vip${categoryLandingHref(city, "remont-vebasto")}`,
             provider: schemaProvider(),
@@ -214,7 +212,7 @@ export default async function RemontVebastoPage({ params }: PageProps) {
             className="text-3xl sm:text-4xl md:text-5xl font-bold text-black dark:text-white mb-3"
             itemProp="headline"
           >
-            Ремонт вебасто в {geo}
+            Ремонт вебасто в {cityPrep}
           </h1>
           <p className="text-lg sm:text-xl text-gray-600 dark:text-gray-400 leading-relaxed">
             Диагностика и ремонт автономных отопителей: Webasto, Eberspacher,
@@ -249,7 +247,7 @@ export default async function RemontVebastoPage({ params }: PageProps) {
                 🔥
               </span>
               <p className="text-xl sm:text-2xl font-bold">
-                Ремонт вебасто в {geo}
+                Ремонт вебасто в {cityPrep}
               </p>
               <p className="text-sm sm:text-lg text-white/80">
                 Сначала диагностика — потом смета без сюрпризов
@@ -263,7 +261,7 @@ export default async function RemontVebastoPage({ params }: PageProps) {
           itemScope
           itemType="https://schema.org/Article"
         >
-          <h2>Ремонт вебасто в {geo}: диагностика и восстановление</h2>
+          <h2>Ремонт вебасто в {cityPrep}: диагностика и восстановление</h2>
           <p>
             Вебасто не запускается, дымит или глохнет через несколько минут? В{" "}
             <a

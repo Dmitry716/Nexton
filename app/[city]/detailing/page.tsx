@@ -10,7 +10,6 @@ import DetailingContacts from "@/components/DetailingContacts";
 import DetailingServiceCard from "@/components/DetailingServiceCard";
 import {
   isLocalMarket,
-  isTwinCity,
   landingTitle,
   POLOTSK_ADDRESS,
   remoteGeoRobots,
@@ -38,12 +37,9 @@ export async function generateMetadata({
   if (!cityData) return { title: "Страница не найдена" };
 
   const cityPrep = cityData.namePrepositional || cityData.name;
-  const isTwin = isTwinCity(city);
   const local = isLocalMarket(city);
   const title = landingTitle(
-    isTwin
-      ? "Детейлинг — оклейка от 660, тонировка от 330, химчистка"
-      : "Детейлинг — оклейка, тонировка, химчистка",
+    "Детейлинг",
     city,
     cityData.name,
     cityData.nameGenitive || cityData.name,
@@ -53,7 +49,7 @@ export async function generateMetadata({
   return {
     title: { absolute: title },
     description: local
-      ? `Детейлинг в ${cityPrep}: оклейка плёнкой от 660 BYN, тонировка авто от 330 BYN, химчистка салона, полировка, керамика. Студия Nexton. +375 (29) 711-50-91`
+      ? `Детейлинг в ${cityPrep}: оклейка плёнкой от 660 BYN, тонировка авто от 150 BYN, химчистка салона от 200 BYN, полировка, керамика. Студия Nexton. +375 (29) 711-50-91`
       : `Детейлинг для клиентов из ${cityData.nameGenitive || cityData.name}: оклейка, тонировка, химчистка в студии Nexton в Полоцке. +375 (29) 711-50-91`,
     keywords: [
       `детейлинг ${cityData.name}`,

@@ -50,11 +50,14 @@ export async function generateMetadata({
   const cityPrep = cityData.namePrepositional || cityData.name;
   const isHimchistka = service.slug === "himchistka";
   const isTonirovka = service.slug === "tonirovka";
+  const isAntikor = service.slug === "antikor";
   const serviceLabel = isHimchistka
-    ? `Химчистка салона авто — от ${service.priceFrom} ${cityData.currency}`
+    ? "Химчистка салона авто"
     : isTonirovka
       ? `Тонировка авто — от ${service.priceFrom} ${cityData.currency}`
-      : `${service.name} — от ${service.priceFrom} ${cityData.currency}`;
+      : isAntikor
+        ? "Антикор DINITROL"
+        : `${service.name} — от ${service.priceFrom} ${cityData.currency}`;
   const title = landingTitle(
     serviceLabel,
     city,
@@ -65,6 +68,8 @@ export async function generateMetadata({
     ? `Химчистка салона авто в ${cityPrep}: ткань, кожа, алькантара — пятна, запахи, бактерии. От ${service.priceFrom} ${cityData.currency}. Студия Nexton. +375 (29) 711-50-91`
     : isTonirovka
       ? `Тонировка авто в ${cityPrep}: атермальная плёнка, задняя полусфера, снятие старой тонировки. От ${service.priceFrom} ${cityData.currency}. Гарантия до 5 лет. Nexton. +375 (29) 711-50-91`
+      : isAntikor
+      ? `Антикор DINITROL в ${cityPrep}: днище, арки и скрытые полости. От ${service.priceFrom} ${cityData.currency}. Полный антикор — на странице антикоррозийной обработки. Nexton. +375 (29) 711-50-91`
       : `${service.description} Цена от ${service.priceFrom} ${cityData.currency}. Гарантия до 5 лет. Звоните: +375297115091`;
 
   return {
@@ -90,6 +95,7 @@ export async function generateMetadata({
             `атермальная тонировка ${cityData.name}`,
             `тонировка задней полусферы ${cityData.name}`,
             `тонировка автомобиля ${cityData.name}`,
+            `тонировка ${cityData.name}`,
           ]
         : []),
       ...service.keywords
@@ -132,6 +138,7 @@ export default async function DetailingServicePage({ params }: PageProps) {
   }
 
   const cityPrep = cityData.namePrepositional || cityData.name;
+  const isAntikor = service.slug === "antikor";
   const heroSrc = `${getDetailingServiceHero(service.slug)}?v=1`;
 
   const faq =
@@ -306,7 +313,7 @@ export default async function DetailingServicePage({ params }: PageProps) {
             lang="ru"
             className="text-[1.75rem] sm:text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-4 leading-[1.08] tracking-tight text-balance hero-slide-in"
           >
-            {service.name} в {cityPrep}
+            {isAntikor ? "Антикор DINITROL" : service.name} в {cityPrep}
           </h1>
           <p
             className="mt-3 text-base sm:text-lg md:text-xl text-white/90 max-w-3xl mx-auto leading-relaxed hero-fade-in"

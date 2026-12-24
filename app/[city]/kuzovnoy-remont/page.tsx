@@ -30,13 +30,12 @@ export async function generateMetadata({
   if (!cityData) return { title: "Страница не найдена" };
 
   const cityPrep = cityData.namePrepositional || cityData.name;
-  const geo = geoPhrase(city, cityPrep);
   const title = landingTitle(
-    "Кузовной ремонт — покраска авто, PDR, рихтовка",
+    "Кузовной ремонт",
     city,
     cityData.name,
     cityData.nameGenitive || cityData.name,
-    geo,
+    cityPrep,
   );
 
   return {
@@ -44,7 +43,7 @@ export async function generateMetadata({
       absolute: title,
     },
     description: isLocalMarket(city)
-      ? `Кузовной ремонт и покраска авто в ${geo}: стапель, PDR, споттер, алюминий. Гарантия 12 месяцев. Nexton. +375 (29) 711-50-91`
+      ? `Кузовной ремонт и покраска авто в ${cityPrep}: стапель, беспокрасочное удаление вмятин, споттер, алюминий. Гарантия 12 месяцев. Nexton. +375 (29) 711-50-91`
       : `Кузовной ремонт для клиентов из ${cityData.nameGenitive || cityData.name}: стапель, PDR, покраска в Полоцке. Nexton. +375 (29) 711-50-91`,
     keywords: landingKeywords(city, [
       "кузовной ремонт",
@@ -60,7 +59,7 @@ export async function generateMetadata({
     ]),
     openGraph: {
       title,
-      description: `Кузовной ремонт в ${geo}: геометрия, PDR, покраска. Гарантия 12 месяцев.`,
+      description: `Кузовной ремонт в ${cityPrep}: геометрия, PDR, покраска. Гарантия 12 месяцев.`,
       url: `https://nexton.vip${categoryLandingHref(city, "kuzovnoy-remont")}`,
       images: [{ url: "/og-image.jpg", width: 1200, height: 630 }],
     },
@@ -83,7 +82,7 @@ export default async function KuzovnoyRemontPage({ params }: PageProps) {
 
   const serviceIcons: Record<string, React.ElementType> = {
     "Восстановление геометрии кузова на стапеле": Hammer,
-    "Удаление вмятин без покраски методом PDR": Sparkles,
+    "Беспокрасочное удаление вмятин": Sparkles,
     "Удаление вмятин споттером под покраску": Car,
     "Ремонт алюминиевых кузовных панелей": Wrench,
     "Локальная покраска": Paintbrush,
@@ -107,9 +106,9 @@ export default async function KuzovnoyRemontPage({ params }: PageProps) {
         "Принимаем автомобили не старше 15 лет (с 2010 г. выпуска). Это связано с геометрией кузова и доступностью запчастей.",
     },
     {
-      question: "Делаете ли удаление вмятин без покраски методом PDR?",
+      question: "Делаете ли беспокрасочное удаление вмятин?",
       answer:
-        "Да. PDR — если лакокрасочное покрытие целое и металл ремонтопригоден. Оценка по фото бесплатно. Если краска повреждена — рихтовка споттером и покраска.",
+        "Да. Беспокрасочное удаление вмятин методом PDR — если лакокрасочное покрытие целое и металл ремонтопригоден. Оценка по фото бесплатно. Если краска повреждена — рихтовка споттером и покраска.",
     },
     {
       question: "Есть ли гарантия на кузовные работы?",
@@ -198,7 +197,7 @@ export default async function KuzovnoyRemontPage({ params }: PageProps) {
             className="text-3xl sm:text-4xl md:text-5xl font-bold text-black dark:text-white mb-3"
             itemProp="headline"
           >
-            Кузовной ремонт в {geo}
+            Кузовной ремонт в {cityPrep}
           </h1>
           <p className="text-lg sm:text-xl text-gray-600 dark:text-gray-400 leading-relaxed">
             Профессиональное восстановление кузова любой сложности. Работаем с
@@ -261,7 +260,7 @@ export default async function KuzovnoyRemontPage({ params }: PageProps) {
           itemScope
           itemType="https://schema.org/Article"
         >
-          <h2>Кузовной ремонт в {geo}: профессиональное восстановление</h2>
+          <h2>Кузовной ремонт в {cityPrep}: профессиональное восстановление</h2>
           <p>
             Кузовной ремонт — один из самых сложных видов ремонта автомобиля. Мы
             в{" "}
@@ -294,10 +293,10 @@ export default async function KuzovnoyRemontPage({ params }: PageProps) {
                   href={uslugaHref(city, "bespokrasochnoe-udalenie-vmyatin")}
                   className="text-[#1e3a5f] dark:text-[#7a9bcb] underline hover:no-underline"
                 >
-                  Удаление вмятин без покраски методом PDR
+                  Беспокрасочное удаление вмятин
                 </Link>
               </strong>{" "}
-              — град, парковочные удары и заломы с сохранением заводского ЛКП
+              — град, парковочные удары и заломы с сохранением заводского ЛКП, метод PDR
             </li>
             <li>
               <strong>
@@ -444,7 +443,7 @@ export default async function KuzovnoyRemontPage({ params }: PageProps) {
                 text: "Споттер, обратный молоток и рихтовка — готовим стальную деталь под покраску",
               },
               {
-                title: "Удаление вмятин без покраски (PDR)",
+                title: "Беспокрасочное удаление вмятин",
                 text: "Град, парковочные удары и локальные заломы без потери заводского ЛКП",
               },
               {
@@ -521,7 +520,7 @@ export default async function KuzovnoyRemontPage({ params }: PageProps) {
               необходимости)
             </li>
             <li>
-              <strong>Рихтовка кузова</strong> — удаление вмятин без покраски
+              <strong>Рихтовка кузова</strong> — беспокрасочное удаление вмятин
               методом PDR, споттер на стали или ремонт алюминиевых панелей
             </li>
             <li>
